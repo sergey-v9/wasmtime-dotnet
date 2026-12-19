@@ -58,6 +58,13 @@ jobs:
         EXAMPLES: externref funcref global hello memory table consumefuel component
       run: |
         for e in $EXAMPLES; do cd examples/$e && dotnet run -c ${{ matrix.config }} && cd ../..; done
+    - name: Publish an example with native AOT
+      if: matrix.config == 'release'
+      run: dotnet publish examples/hello -c ${{ matrix.config }} -p:WasmtimeStaticLink=true -o aot
+    - name: Run the native AOT example
+      if: matrix.config == 'release'
+      working-directory: aot
+      run: ./hello
     - name: Create package
       run: |
         cd src

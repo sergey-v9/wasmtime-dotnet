@@ -99,6 +99,24 @@ $ dotnet run
 
 This should print `Hello from C#!`.
 
+## Native AOT
+
+An application that uses Wasmtime can be published with [native AOT](https://learn.microsoft.com/dotnet/core/deploying/native-aot/). The Wasmtime library is then deployed next to the executable, as it is for any other application.
+
+To link Wasmtime into the executable instead, set `WasmtimeStaticLink` in the project file:
+
+```xml
+<PropertyGroup>
+  <PublishAot>true</PublishAot>
+  <WasmtimeStaticLink>true</WasmtimeStaticLink>
+</PropertyGroup>
+```
+
+Some things to be aware of:
+
+* The overloads of `Function.FromCallback`, `Linker.DefineFunction`, `Function.WrapFunc`, `Function.WrapAction`, `Instance.GetFunction` and `Instance.GetAction` that take type parameters are marked as requiring dynamic code, so using them produces warnings when publishing. They do work with native AOT for parameters and a single result, but wrapping a function that returns several values in a tuple, as in `GetFunction<(int, int)>`, fails at run time. `Function.Invoke` has no such limit.
+* On Windows x64 a trap ends the process unless `CETCompat` is set to `false` in the project file or signals-based traps are turned off with `Config.WithSignalsBasedTraps(false)`. This is not specific to native AOT; see [#374](https://github.com/bytecodealliance/wasmtime-dotnet/issues/374).
+
 ## Contributing
 
 ### Building

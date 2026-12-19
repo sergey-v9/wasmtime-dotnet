@@ -20,9 +20,6 @@ namespace Wasmtime
         /// </summary>
         /// <returns>A <c>Action</c> to invoke this function, or <c>null</c> if the type signature is incompatible.</returns>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action? WrapAction()
         {
             if (store is null || IsNull)

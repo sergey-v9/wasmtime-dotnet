@@ -69,9 +69,6 @@ namespace Wasmtime
         /// </summary>
         /// <param name="name">The name of the exported function.</param>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action? GetAction(string name)
         {
             return GetFunction(name)

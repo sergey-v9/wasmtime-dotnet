@@ -24,9 +24,6 @@ namespace Wasmtime
         /// <param name="name">The name of the function.</param>
         /// <param name="callback">The callback for when the function is invoked.</param>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Defining functions may require runtime code generation for parameter and result types.")]
-#endif
         public void DefineFunction(string module, string name, Action callback)
         {
             if (module is null)
@@ -7751,9 +7748,6 @@ namespace Wasmtime
         /// <param name="name">The name of the function.</param>
         /// <param name="callback">The callback for when the function is invoked.</param>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Defining functions may require runtime code generation for parameter and result types.")]
-#endif
         public void DefineFunction(string module, string name, CallerAction callback)
         {
             if (module is null)

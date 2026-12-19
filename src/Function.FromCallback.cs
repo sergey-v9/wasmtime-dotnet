@@ -21,9 +21,6 @@ namespace Wasmtime
         /// <param name="store">The store to create the function in.</param>
         /// <param name="callback">The callback for when the function is invoked.</param>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Creating functions from callbacks may require runtime code generation for parameter and result types.")]
-#endif
         public static Function FromCallback(Store store, Action callback)
         {
             if (store is null)
@@ -5278,9 +5275,6 @@ namespace Wasmtime
         /// <param name="store">The store to create the function in.</param>
         /// <param name="callback">The callback for when the function is invoked.</param>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Creating functions from callbacks may require runtime code generation for parameter and result types.")]
-#endif
         public static Function FromCallback(Store store, CallerAction callback)
         {
             if (store is null)

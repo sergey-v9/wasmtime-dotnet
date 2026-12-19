@@ -46,7 +46,7 @@ foreach (var (_, returnTypeCount, parameterCount, methodGenerics, delegateType, 
         [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
         [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
 #endif
-<# } else { #>
+<# } else if (parameterCount > 0) { #>
 #if NET5_0_OR_GREATER
         [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
 #endif

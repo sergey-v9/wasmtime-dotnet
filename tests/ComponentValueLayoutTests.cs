@@ -215,6 +215,22 @@ namespace Wasmtime.Tests
             }));
         }
 
+        /// <summary>
+        /// A byte list is written and read without going through its elements, so it has its
+        /// own code for the layout of a list.
+        /// </summary>
+        [Fact]
+        public void ByteListsSurviveACloneThroughWasmtime()
+        {
+            Survives(ComponentValue.ByteList(ReadOnlySpan<byte>.Empty));
+            Survives(ComponentValue.ByteList(new byte[] { 0, 1, 127, 128, 255 }));
+
+            var bytes = new byte[1000];
+            new Random(1).NextBytes(bytes);
+
+            Clone(ComponentValue.ByteList(bytes)).AsByteList().ToArray().Should().Equal(bytes);
+        }
+
         [Fact]
         public void NestedListsSurviveACloneThroughWasmtime()
         {
@@ -310,6 +326,9 @@ namespace Wasmtime.Tests
                 ComponentValue.Enum("warning"),
                 ComponentValue.List([]),
                 ComponentValue.List(new[] { ComponentValue.String("a"), ComponentValue.String("b") }),
+                ComponentValue.ByteList(ReadOnlySpan<byte>.Empty),
+                ComponentValue.ByteList(new byte[] { 0, 1, 127, 128, 255 }),
+                ComponentValue.Some(ComponentValue.ByteList(new byte[] { 1, 2, 3 })),
                 ComponentValue.Tuple(new[] { ComponentValue.S32(3), ComponentValue.String("tuple") }),
                 ComponentValue.Record(new[]
                 {

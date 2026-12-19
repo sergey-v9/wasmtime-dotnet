@@ -90,8 +90,20 @@ public sealed class ComponentValue
     /// <summary>String contents, or the case name of an enum.</summary>
     internal string? Text { get; private set; }
 
+    private IReadOnlyList<ComponentValue>? items;
+
     /// <summary>Elements of a list or tuple.</summary>
-    internal IReadOnlyList<ComponentValue> Items { get; private set; } = Array.Empty<ComponentValue>();
+    internal IReadOnlyList<ComponentValue> Items
+    {
+        get => items ??= Bytes is null ? Array.Empty<ComponentValue>() : Expand(Bytes);
+        private set => items = value;
+    }
+
+    /// <summary>
+    /// Contents of a <c>list&lt;u8&gt;</c> held as bytes, whose <see cref="Items"/> are only
+    /// created on demand.
+    /// </summary>
+    internal byte[]? Bytes { get; private set; }
 
     internal IReadOnlyList<string> Names { get; private set; } = Array.Empty<string>();
 
@@ -294,6 +306,17 @@ public sealed class ComponentValue
         return new ComponentValue(ComponentValueKind.List) { Items = Copy(items) };
     }
 
+    /// <summary>Creates a <c>list&lt;u8&gt;</c> value from bytes.</summary>
+    /// <param name="bytes">The elements of the list, which are copied.</param>
+    /// <returns>The component value.</returns>
+    /// <remarks>
+    /// The value is the same as a <see cref="List"/> of <see cref="U8"/> values, but it holds
+    /// and marshals its contents as bytes rather than as one <see cref="ComponentValue"/> per
+    /// element.
+    /// </remarks>
+    public static ComponentValue ByteList(ReadOnlySpan<byte> bytes) =>
+        new ComponentValue(ComponentValueKind.List) { Bytes = bytes.ToArray() };
+
     /// <summary>Creates a tuple value.</summary>
     /// <param name="items">The elements of the tuple, which are copied.</param>
     /// <returns>The component value.</returns>
@@ -326,11 +349,25 @@ public sealed class ComponentValue
     internal static ComponentValue OwnedList(List<ComponentValue> items) =>
         new ComponentValue(ComponentValueKind.List) { Items = items };
 
+    internal static ComponentValue OwnedByteList(byte[] bytes) =>
+        new ComponentValue(ComponentValueKind.List) { Bytes = bytes };
+
     internal static ComponentValue OwnedTuple(List<ComponentValue> items) =>
         new ComponentValue(ComponentValueKind.Tuple) { Items = items };
 
     internal static ComponentValue OwnedRecord(List<KeyValuePair<string, ComponentValue>> fields) =>
         new ComponentValue(ComponentValueKind.Record) { Fields = fields };
+
+    private static ComponentValue[] Expand(byte[] bytes)
+    {
+        var items = new ComponentValue[bytes.Length];
+        for (var i = 0; i < items.Length; i++)
+        {
+            items[i] = U8(bytes[i]);
+        }
+
+        return items;
+    }
 
     private static T[] Copy<T>(IReadOnlyList<T> source)
     {
@@ -452,6 +489,32 @@ public sealed class ComponentValue
     /// <summary>Gets the elements of a list.</summary>
     /// <returns>The elements.</returns>
     public IReadOnlyList<ComponentValue> AsList() => Expect(ComponentValueKind.List, Items);
+
+    /// <summary>Gets the elements of a <c>list&lt;u8&gt;</c> as bytes.</summary>
+    /// <returns>The elements.</returns>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown if this is not a list, or if an element is not a <see cref="ComponentValueKind.U8"/>.
+    /// </exception>
+    /// <remarks>
+    /// A <c>list&lt;u8&gt;</c> received from a component is held as bytes, so this does not
+    /// create a <see cref="ComponentValue"/> per element as <see cref="AsList"/> does.
+    /// </remarks>
+    public ReadOnlyMemory<byte> AsByteList()
+    {
+        if (Bytes is not null)
+        {
+            return Bytes;
+        }
+
+        var items = AsList();
+        var bytes = new byte[items.Count];
+        for (var i = 0; i < bytes.Length; i++)
+        {
+            bytes[i] = items[i].AsU8();
+        }
+
+        return bytes;
+    }
 
     /// <summary>Gets the elements of a tuple.</summary>
     /// <returns>The elements.</returns>

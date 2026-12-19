@@ -119,6 +119,10 @@ internal static class ComponentValueMarshaller
                 WriteName(value.Text ?? string.Empty, payload, scope);
                 break;
 
+            case ComponentValueKind.List when value.Bytes is not null:
+                WriteBytes(value.Bytes, payload, scope);
+                break;
+
             case ComponentValueKind.List:
             case ComponentValueKind.Tuple:
                 WriteVector(value.Items, payload, scope);
@@ -248,6 +252,10 @@ internal static class ComponentValueMarshaller
                 WriteOwnedName(value.Text ?? string.Empty, payload);
                 break;
 
+            case ComponentValueKind.List when value.Bytes is not null:
+                WriteOwnedBytes(value.Bytes, destination);
+                break;
+
             case ComponentValueKind.List:
             case ComponentValueKind.Tuple:
                 WriteOwnedVector(value.Items, destination, value.Kind);
@@ -354,6 +362,14 @@ internal static class ComponentValueMarshaller
         {
             WriteOwned(items[i], element + (i * ValueSize));
         }
+    }
+
+    private static void WriteOwnedBytes(byte[] bytes, IntPtr destination)
+    {
+        Marshal.WriteByte(destination, (byte)ComponentValueKind.List);
+        var vector = destination + ValuePayloadOffset;
+        ComponentValueNative.wasmtime_component_vallist_new_uninit(vector, (nuint)bytes.Length);
+        WriteByteElements(bytes, Marshal.ReadIntPtr(vector + VectorDataOffset));
     }
 
     private static void WriteOwnedRecord(
@@ -478,7 +494,10 @@ internal static class ComponentValueMarshaller
                 return ComponentValue.Enum(ReadName(payload));
 
             case ComponentValueKind.List:
-                return ComponentValue.OwnedList(ReadVector(payload));
+                var bytes = ReadBytes(payload);
+                return bytes is null
+                    ? ComponentValue.OwnedList(ReadVector(payload))
+                    : ComponentValue.OwnedByteList(bytes);
 
             case ComponentValueKind.Tuple:
                 return ComponentValue.OwnedTuple(ReadVector(payload));
@@ -561,6 +580,34 @@ internal static class ComponentValueMarshaller
         Marshal.WriteIntPtr(destination + VectorDataOffset, buffer);
     }
 
+    private static void WriteBytes(byte[] bytes, IntPtr destination, AllocationScope scope)
+    {
+        // checked: an overflowing size would otherwise under-allocate and be written past.
+        var buffer = scope.Allocate(Math.Max(checked(bytes.Length * ValueSize), 1));
+        WriteByteElements(bytes, buffer);
+
+        Marshal.WriteIntPtr(destination, (IntPtr)bytes.Length);
+        Marshal.WriteIntPtr(destination + VectorDataOffset, buffer);
+    }
+
+    /// <summary>
+    /// Writes each byte as a <c>u8</c> value. The C API has no more compact form for the elements
+    /// of a list, so a byte still occupies <see cref="ValueSize"/> bytes of native storage.
+    /// </summary>
+    private static void WriteByteElements(byte[] bytes, IntPtr elements)
+    {
+        unsafe
+        {
+            var element = (byte*)elements;
+            for (var i = 0; i < bytes.Length; i++)
+            {
+                element[0] = (byte)ComponentValueKind.U8;
+                element[ValuePayloadOffset] = bytes[i];
+                element += ValueSize;
+            }
+        }
+    }
+
     private static void WriteRecord(
         IReadOnlyList<KeyValuePair<string, ComponentValue>> fields,
         IntPtr destination,
@@ -602,6 +649,38 @@ internal static class ComponentValueMarshaller
         }
 
         return items;
+    }
+
+    /// <summary>
+    /// Reads a list of <c>u8</c> values as bytes, or returns null for any other list. An empty
+    /// list has no elements to tell its type by, so it is not read as bytes.
+    /// </summary>
+    private static byte[]? ReadBytes(IntPtr source)
+    {
+        var size = ReadLength(source);
+
+        unsafe
+        {
+            var element = (byte*)Marshal.ReadIntPtr(source + VectorDataOffset);
+            if (size == 0 || element[0] != (byte)ComponentValueKind.U8)
+            {
+                return null;
+            }
+
+            var bytes = new byte[size];
+            for (var i = 0; i < size; i++)
+            {
+                if (element[0] != (byte)ComponentValueKind.U8)
+                {
+                    return null;
+                }
+
+                bytes[i] = element[ValuePayloadOffset];
+                element += ValueSize;
+            }
+
+            return bytes;
+        }
     }
 
     private static List<KeyValuePair<string, ComponentValue>> ReadRecord(IntPtr source)

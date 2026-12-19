@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FluentAssertions;
 using Wasmtime.Components;
 using Xunit;
@@ -194,6 +195,53 @@ namespace Wasmtime.Tests
             result[0].AsS32().Should().Be(1);
             result[1].AsS32().Should().Be(-2);
             result[2].AsS32().Should().Be(int.MaxValue);
+        }
+
+        [Fact]
+        public void ItRoundTripsByteList()
+        {
+            var bytes = new byte[] { 0, 1, 127, 128, 255 };
+
+            var result = RoundTrip(ComponentValue.ByteList(bytes));
+
+            result.Kind.Should().Be(ComponentValueKind.List);
+            result.Bytes.Should().Equal(bytes);
+            result.AsByteList().ToArray().Should().Equal(bytes);
+
+            RoundTrip(ComponentValue.ByteList(ReadOnlySpan<byte>.Empty)).AsByteList().IsEmpty.Should().BeTrue();
+        }
+
+        /// <summary>
+        /// A byte list is an ordinary list of <c>u8</c> values held differently, so a list
+        /// created either way can be read either way, before and after marshalling.
+        /// </summary>
+        [Fact]
+        public void ItReadsByteListsAndListsOfU8Interchangeably()
+        {
+            var bytes = new byte[] { 3, 2, 1 };
+            var fromBytes = ComponentValue.ByteList(bytes);
+            var fromItems = ComponentValue.List(new[]
+            {
+                ComponentValue.U8(3),
+                ComponentValue.U8(2),
+                ComponentValue.U8(1),
+            });
+
+            fromBytes.AsList().Select(item => item.AsU8()).Should().Equal(bytes);
+            fromItems.AsByteList().ToArray().Should().Equal(bytes);
+            RoundTrip(fromBytes).AsList().Select(item => item.AsU8()).Should().Equal(bytes);
+            RoundTrip(fromItems).AsByteList().ToArray().Should().Equal(bytes);
+            RoundTrip(ComponentValue.List([])).AsByteList().IsEmpty.Should().BeTrue();
+        }
+
+        [Fact]
+        public void ItOnlyReadsListsOfU8AsBytes()
+        {
+            var mixed = ComponentValue.List(new[] { ComponentValue.U8(1), ComponentValue.S32(2) });
+
+            RoundTrip(mixed).AsList()[1].AsS32().Should().Be(2);
+            mixed.Invoking(v => v.AsByteList()).Should().Throw<InvalidOperationException>();
+            ComponentValue.String("abc").Invoking(v => v.AsByteList()).Should().Throw<InvalidOperationException>();
         }
 
         [Fact]
@@ -408,6 +456,17 @@ namespace Wasmtime.Tests
             list.AsList().Should().ContainSingle();
             tuple.AsTuple().Should().ContainSingle();
             record.AsRecord().Should().ContainSingle();
+        }
+
+        [Fact]
+        public void ItCopiesTheCallersBytes()
+        {
+            var bytes = new byte[] { 1, 2, 3 };
+
+            var list = ComponentValue.ByteList(bytes);
+            bytes[0] = 9;
+
+            list.AsByteList().ToArray().Should().Equal(1, 2, 3);
         }
 
         [Fact]

@@ -56,7 +56,7 @@
           <a href="../index.html">Overview</a>
           <a href="concepts.html">How it fits together</a>
           <h2>Examples</h2>
-          <a href="intro.html" aria-current="page">Host functions</a>
+          <a href="host-functions.html" aria-current="page">Host functions</a>
           <a href="memory.html">Linear memory</a>
           <a href="globals.html">Globals</a>
           <a href="tables.html">Tables</a>
@@ -111,8 +111,7 @@ dotnet add package Wasmtime
 <span class="line"><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Define</span><span class="__shiki_21fdqs">(</span></span>
 <span class="line"><span class="__shiki_pq9eft">    ""</span><span class="__shiki_21fdqs">,</span></span>
 <span class="line"><span class="__shiki_pq9eft">    "hello"</span><span class="__shiki_21fdqs">,</span></span>
-<span class="line"><span class="__shiki_1mdqd5">    Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, () =&gt;</span></span>
-<span class="line"><span class="__shiki_1mdqd5">        Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"Hello from C#, WebAssembly!"</span><span class="__shiki_21fdqs">))</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, () =&gt; </span><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"Hello from C#, WebAssembly!"</span><span class="__shiki_21fdqs">))</span></span>
 <span class="line"><span class="__shiki_21fdqs">);</span></span>
 <span class="line"></span>
 <span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> instance</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Instantiate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">module</span><span class="__shiki_21fdqs">);</span></span>

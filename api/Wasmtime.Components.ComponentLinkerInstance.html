@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class ComponentLinkerInstance | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -101,7 +103,7 @@ a namespace.</p>
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> sealed</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> ComponentLinkerInstance</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">sealed</span> <span class="cs-keyword">class</span> <span class="cs-type">ComponentLinkerInstance</span> : <span class="cs-type">IDisposable</span></code></pre>
   </div>
 
 
@@ -160,7 +162,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
 </h2>
 
 
-  <a id="Wasmtime_Components_ComponentLinkerInstance_AddInstance_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddInstance*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentLinkerInstance_AddInstance_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddInstance*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentLinkerInstance_AddInstance_System_String_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddInstance(System.String)">
     <span dir="auto">AddInstance(string)</span>
@@ -172,7 +174,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> ComponentLinkerInstance</span><span class="__shiki_1pcyq4"> AddInstance</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">ComponentLinkerInstance</span> <span class="cs-function">AddInstance</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -205,7 +207,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentLinkerInstance_AddModule_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddModule*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentLinkerInstance_AddModule_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddModule*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentLinkerInstance_AddModule_System_String_Wasmtime_Module_" data-uid="Wasmtime.Components.ComponentLinkerInstance.AddModule(System.String,Wasmtime.Module)">
     <span dir="auto">AddModule(string, Module)</span>
@@ -217,7 +219,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> AddModule</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Module</span><span class="__shiki_1mdqd5"> module</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">AddModule</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">Module</span> <span class="cs-variable">module</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -247,7 +249,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentLinkerInstance_DefineFunction_" data-uid="Wasmtime.Components.ComponentLinkerInstance.DefineFunction*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentLinkerInstance_DefineFunction_" data-uid="Wasmtime.Components.ComponentLinkerInstance.DefineFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentLinkerInstance_DefineFunction_System_String_Wasmtime_Components_ComponentFunctionCallback_" data-uid="Wasmtime.Components.ComponentLinkerInstance.DefineFunction(System.String,Wasmtime.Components.ComponentFunctionCallback)">
     <span dir="auto">DefineFunction(string, ComponentFunctionCallback)</span>
@@ -259,7 +261,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> DefineFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ComponentFunctionCallback</span><span class="__shiki_1mdqd5"> callback</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">DefineFunction</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">ComponentFunctionCallback</span> <span class="cs-variable">callback</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -289,7 +291,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentLinkerInstance_Dispose_" data-uid="Wasmtime.Components.ComponentLinkerInstance.Dispose*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentLinkerInstance_Dispose_" data-uid="Wasmtime.Components.ComponentLinkerInstance.Dispose*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentLinkerInstance_Dispose" data-uid="Wasmtime.Components.ComponentLinkerInstance.Dispose">
     <span dir="auto">Dispose()</span>
@@ -301,7 +303,7 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">Dispose</span>()</code></pre>
   </div>
 
 
@@ -324,11 +326,10 @@ throwing rather than allowing the undefined behaviour the C API warns about.</p>
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class Store | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">Store</span> : <span class="cs-type">IDisposable</span></code></pre>
   </div>
 
 
@@ -161,7 +163,7 @@ simultaneously.</p>
 </h2>
 
 
-  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Store__ctor_Wasmtime_Engine_" data-uid="Wasmtime.Store.#ctor(Wasmtime.Engine)">
     <span dir="auto">Store(Engine)</span>
@@ -173,7 +175,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Store</span>(<span class="cs-variable">Engine</span> <span class="cs-variable">engine</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -194,7 +196,7 @@ simultaneously.</p>
 
 
 
-  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Store__ctor_Wasmtime_Engine_System_Object_" data-uid="Wasmtime.Store.#ctor(Wasmtime.Engine,System.Object)">
     <span dir="auto">Store(Engine, object?)</span>
@@ -206,7 +208,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">data</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Store</span>(<span class="cs-variable">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">object</span>? <span class="cs-variable">data</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -234,7 +236,7 @@ simultaneously.</p>
 </h2>
 
 
-  <a id="Wasmtime_Store_Fuel_" data-uid="Wasmtime.Store.Fuel*" data-overload=""></a>
+  <a id="Wasmtime_Store_Fuel_" data-uid="Wasmtime.Store.Fuel*" data-overload></a>
 
   <h3 id="Wasmtime_Store_Fuel" data-uid="Wasmtime.Store.Fuel">
     <span dir="auto">Fuel</span>
@@ -246,7 +248,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1mdqd5"> Fuel</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; </span><span class="__shiki_1mdqd5">set</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">ulong</span> <span class="cs-variable">Fuel</span> { <span class="cs-variable">get</span>; <span class="cs-variable">set</span>; }</code></pre>
   </div>
 
 
@@ -280,7 +282,7 @@ to account for relative costs of host functions, for example.
 </h2>
 
 
-  <a id="Wasmtime_Store_Dispose_" data-uid="Wasmtime.Store.Dispose*" data-overload=""></a>
+  <a id="Wasmtime_Store_Dispose_" data-uid="Wasmtime.Store.Dispose*" data-overload></a>
 
   <h3 id="Wasmtime_Store_Dispose" data-uid="Wasmtime.Store.Dispose">
     <span dir="auto">Dispose()</span>
@@ -292,7 +294,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">Dispose</span>()</code></pre>
   </div>
 
 
@@ -307,7 +309,7 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_GC_" data-uid="Wasmtime.Store.GC*" data-overload=""></a>
+  <a id="Wasmtime_Store_GC_" data-uid="Wasmtime.Store.GC*" data-overload></a>
 
   <h3 id="Wasmtime_Store_GC" data-uid="Wasmtime.Store.GC">
     <span dir="auto">GC()</span>
@@ -319,7 +321,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> GC</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">GC</span>()</code></pre>
   </div>
 
 
@@ -334,7 +336,7 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_GetData_" data-uid="Wasmtime.Store.GetData*" data-overload=""></a>
+  <a id="Wasmtime_Store_GetData_" data-uid="Wasmtime.Store.GetData*" data-overload></a>
 
   <h3 id="Wasmtime_Store_GetData" data-uid="Wasmtime.Store.GetData">
     <span dir="auto">GetData()</span>
@@ -346,7 +348,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetData</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">object</span>? <span class="cs-function">GetData</span>()</code></pre>
   </div>
 
 
@@ -366,7 +368,7 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetData_" data-uid="Wasmtime.Store.SetData*" data-overload=""></a>
+  <a id="Wasmtime_Store_SetData_" data-uid="Wasmtime.Store.SetData*" data-overload></a>
 
   <h3 id="Wasmtime_Store_SetData_System_Object_" data-uid="Wasmtime.Store.SetData(System.Object)">
     <span dir="auto">SetData(object?)</span>
@@ -378,7 +380,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetData</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">data</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetData</span>(<span class="cs-keyword">object</span>? <span class="cs-variable">data</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -398,7 +400,7 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetEpochDeadline_" data-uid="Wasmtime.Store.SetEpochDeadline*" data-overload=""></a>
+  <a id="Wasmtime_Store_SetEpochDeadline_" data-uid="Wasmtime.Store.SetEpochDeadline*" data-overload></a>
 
   <h3 id="Wasmtime_Store_SetEpochDeadline_System_UInt64_" data-uid="Wasmtime.Store.SetEpochDeadline(System.UInt64)">
     <span dir="auto">SetEpochDeadline(ulong)</span>
@@ -410,7 +412,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetEpochDeadline</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> ticksBeyondCurrent</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetEpochDeadline</span>(<span class="cs-keyword">ulong</span> <span class="cs-variable">ticksBeyondCurrent</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -430,7 +432,7 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetEpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback*" data-overload=""></a>
+  <a id="Wasmtime_Store_SetEpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback*" data-overload></a>
 
   <h3 id="Wasmtime_Store_SetEpochDeadlineCallback_Wasmtime_Store_EpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback(Wasmtime.Store.EpochDeadlineCallback)">
     <span dir="auto">SetEpochDeadlineCallback(EpochDeadlineCallback)</span>
@@ -443,7 +445,7 @@ deadline, instead of trapping. Replaces any previously set callback.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetEpochDeadlineCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Store</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">EpochDeadlineCallback</span><span class="__shiki_1mdqd5"> callback</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetEpochDeadlineCallback</span>(<span class="cs-type">Store</span>.<span class="cs-type">EpochDeadlineCallback</span> <span class="cs-variable">callback</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -479,7 +481,7 @@ captures this store keeps the store alive as well; prefer the store passed to th
 
 
 
-  <a id="Wasmtime_Store_SetLimits_" data-uid="Wasmtime.Store.SetLimits*" data-overload=""></a>
+  <a id="Wasmtime_Store_SetLimits_" data-uid="Wasmtime.Store.SetLimits*" data-overload></a>
 
   <h3 id="Wasmtime_Store_SetLimits_System_Nullable_System_Int64__System_Nullable_System_UInt32__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__" data-uid="Wasmtime.Store.SetLimits(System.Nullable{System.Int64},System.Nullable{System.UInt32},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64})">
     <span dir="auto">SetLimits(long?, uint?, long?, long?, long?)</span>
@@ -492,7 +494,7 @@ this does not retroactively attempt to apply limits to the store.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetLimits</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">memorySize</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">tableElements</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">instances</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">tables</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">memories</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetLimits</span>(<span class="cs-keyword">long</span>? <span class="cs-variable">memorySize</span> = <span class="cs-keyword">null</span>, <span class="cs-keyword">uint</span>? <span class="cs-variable">tableElements</span> = <span class="cs-keyword">null</span>, <span class="cs-keyword">long</span>? <span class="cs-variable">instances</span> = <span class="cs-keyword">null</span>, <span class="cs-keyword">long</span>? <span class="cs-variable">tables</span> = <span class="cs-keyword">null</span>, <span class="cs-keyword">long</span>? <span class="cs-variable">memories</span> = <span class="cs-keyword">null</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -530,7 +532,7 @@ Pass in a null value to use the default value (10000)</p>
 
 
 
-  <a id="Wasmtime_Store_SetWasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration*" data-overload=""></a>
+  <a id="Wasmtime_Store_SetWasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration*" data-overload></a>
 
   <h3 id="Wasmtime_Store_SetWasiConfiguration_Wasmtime_WasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration(Wasmtime.WasiConfiguration)">
     <span dir="auto">SetWasiConfiguration(WasiConfiguration)</span>
@@ -542,7 +544,7 @@ Pass in a null value to use the default value (10000)</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetWasiConfiguration</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">WasiConfiguration</span><span class="__shiki_1mdqd5"> config</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetWasiConfiguration</span>(<span class="cs-type">WasiConfiguration</span> <span class="cs-variable">config</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -571,11 +573,10 @@ Pass in a null value to use the default value (10000)</p>
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class Table | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Table</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">Table</span></code></pre>
   </div>
 
 
@@ -151,7 +153,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Table__ctor_" data-uid="Wasmtime.Table.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Table__ctor_" data-uid="Wasmtime.Table.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Table__ctor_Wasmtime_Store_Wasmtime_TableKind_System_Object_System_UInt32_System_UInt32_" data-uid="Wasmtime.Table.#ctor(Wasmtime.Store,Wasmtime.TableKind,System.Object,System.UInt32,System.UInt32)">
     <span dir="auto">Table(Store, TableKind, object?, uint, uint)</span>
@@ -163,7 +165,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Table</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Store</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">TableKind</span><span class="__shiki_1mdqd5"> kind</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">initialValue</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> initial</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> maximum</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_15zvqz">4294967295</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Table</span>(<span class="cs-variable">Store</span> <span class="cs-variable">store</span>, <span class="cs-variable">TableKind</span> <span class="cs-variable">kind</span>, <span class="cs-keyword">object</span>? <span class="cs-variable">initialValue</span>, <span class="cs-keyword">uint</span> <span class="cs-variable">initial</span>, <span class="cs-keyword">uint</span> <span class="cs-variable">maximum</span> = <span class="cs-number">4294967295</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -200,7 +202,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Table_Kind_" data-uid="Wasmtime.Table.Kind*" data-overload=""></a>
+  <a id="Wasmtime_Table_Kind_" data-uid="Wasmtime.Table.Kind*" data-overload></a>
 
   <h3 id="Wasmtime_Table_Kind" data-uid="Wasmtime.Table.Kind">
     <span dir="auto">Kind</span>
@@ -212,7 +214,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> TableKind</span><span class="__shiki_1mdqd5"> Kind</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">TableKind</span> <span class="cs-variable">Kind</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -232,7 +234,7 @@
 
 
 
-  <a id="Wasmtime_Table_Maximum_" data-uid="Wasmtime.Table.Maximum*" data-overload=""></a>
+  <a id="Wasmtime_Table_Maximum_" data-uid="Wasmtime.Table.Maximum*" data-overload></a>
 
   <h3 id="Wasmtime_Table_Maximum" data-uid="Wasmtime.Table.Maximum">
     <span dir="auto">Maximum</span>
@@ -244,7 +246,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> uint</span><span class="__shiki_1mdqd5"> Maximum</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">uint</span> <span class="cs-variable">Maximum</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -264,7 +266,7 @@
 
 
 
-  <a id="Wasmtime_Table_Minimum_" data-uid="Wasmtime.Table.Minimum*" data-overload=""></a>
+  <a id="Wasmtime_Table_Minimum_" data-uid="Wasmtime.Table.Minimum*" data-overload></a>
 
   <h3 id="Wasmtime_Table_Minimum" data-uid="Wasmtime.Table.Minimum">
     <span dir="auto">Minimum</span>
@@ -276,7 +278,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> uint</span><span class="__shiki_1mdqd5"> Minimum</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">uint</span> <span class="cs-variable">Minimum</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -300,7 +302,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Table_GetElement_" data-uid="Wasmtime.Table.GetElement*" data-overload=""></a>
+  <a id="Wasmtime_Table_GetElement_" data-uid="Wasmtime.Table.GetElement*" data-overload></a>
 
   <h3 id="Wasmtime_Table_GetElement_System_UInt32_" data-uid="Wasmtime.Table.GetElement(System.UInt32)">
     <span dir="auto">GetElement(uint)</span>
@@ -312,7 +314,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetElement</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> index</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">object</span>? <span class="cs-function">GetElement</span>(<span class="cs-keyword">uint</span> <span class="cs-variable">index</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -339,7 +341,7 @@
 
 
 
-  <a id="Wasmtime_Table_GetSize_" data-uid="Wasmtime.Table.GetSize*" data-overload=""></a>
+  <a id="Wasmtime_Table_GetSize_" data-uid="Wasmtime.Table.GetSize*" data-overload></a>
 
   <h3 id="Wasmtime_Table_GetSize" data-uid="Wasmtime.Table.GetSize">
     <span dir="auto">GetSize()</span>
@@ -351,7 +353,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1pcyq4"> GetSize</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">ulong</span> <span class="cs-function">GetSize</span>()</code></pre>
   </div>
 
 
@@ -372,7 +374,7 @@
 
 
 
-  <a id="Wasmtime_Table_Grow_" data-uid="Wasmtime.Table.Grow*" data-overload=""></a>
+  <a id="Wasmtime_Table_Grow_" data-uid="Wasmtime.Table.Grow*" data-overload></a>
 
   <h3 id="Wasmtime_Table_Grow_System_UInt32_System_Object_" data-uid="Wasmtime.Table.Grow(System.UInt32,System.Object)">
     <span dir="auto">Grow(uint, object?)</span>
@@ -384,7 +386,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1pcyq4"> Grow</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> delta</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">initialValue</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">ulong</span> <span class="cs-function">Grow</span>(<span class="cs-keyword">uint</span> <span class="cs-variable">delta</span>, <span class="cs-keyword">object</span>? <span class="cs-variable">initialValue</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -414,7 +416,7 @@
 
 
 
-  <a id="Wasmtime_Table_SetElement_" data-uid="Wasmtime.Table.SetElement*" data-overload=""></a>
+  <a id="Wasmtime_Table_SetElement_" data-uid="Wasmtime.Table.SetElement*" data-overload></a>
 
   <h3 id="Wasmtime_Table_SetElement_System_UInt32_System_Object_" data-uid="Wasmtime.Table.SetElement(System.UInt32,System.Object)">
     <span dir="auto">SetElement(uint, object?)</span>
@@ -426,7 +428,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetElement</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> index</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">SetElement</span>(<span class="cs-keyword">uint</span> <span class="cs-variable">index</span>, <span class="cs-keyword">object</span>? <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -458,11 +460,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

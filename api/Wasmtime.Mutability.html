@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Struct Mutability | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> readonly</span><span class="__shiki_bi6e0k"> struct</span><span class="__shiki_mswuar"> Mutability</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IEquatable</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">Mutability</span><span class="__shiki_21fdqs">&gt;</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">readonly</span> <span class="cs-keyword">struct</span> <span class="cs-type">Mutability</span> : <span class="cs-type">IEquatable</span>&lt;<span class="cs-type">Mutability</span>&gt;</code></pre>
   </div>
 
 
@@ -149,7 +151,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> readonly</span><span class="__shiki_1mdqd5"> Mutability</span><span class="__shiki_1mdqd5"> Immutable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">readonly</span> <span class="cs-variable">Mutability</span> <span class="cs-variable">Immutable</span></code></pre>
   </div>
 
 
@@ -180,7 +182,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> readonly</span><span class="__shiki_1mdqd5"> Mutability</span><span class="__shiki_1mdqd5"> Mutable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">readonly</span> <span class="cs-variable">Mutability</span> <span class="cs-variable">Mutable</span></code></pre>
   </div>
 
 
@@ -204,7 +206,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Mutability_Equals_" data-uid="Wasmtime.Mutability.Equals*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_Equals_" data-uid="Wasmtime.Mutability.Equals*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_Equals_System_Object_" data-uid="Wasmtime.Mutability.Equals(System.Object)">
     <span dir="auto">Equals(object?)</span>
@@ -216,7 +218,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> override</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1pcyq4"> Equals</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">obj</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">override</span> <span class="cs-keyword">bool</span> <span class="cs-function">Equals</span>(<span class="cs-keyword">object</span>? <span class="cs-variable">obj</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -243,7 +245,7 @@
 
 
 
-  <a id="Wasmtime_Mutability_Equals_" data-uid="Wasmtime.Mutability.Equals*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_Equals_" data-uid="Wasmtime.Mutability.Equals*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_Equals_Wasmtime_Mutability_" data-uid="Wasmtime.Mutability.Equals(Wasmtime.Mutability)">
     <span dir="auto">Equals(Mutability)</span>
@@ -255,7 +257,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1pcyq4"> Equals</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Mutability</span><span class="__shiki_1mdqd5"> other</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-function">Equals</span>(<span class="cs-type">Mutability</span> <span class="cs-variable">other</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -282,7 +284,7 @@
 
 
 
-  <a id="Wasmtime_Mutability_GetHashCode_" data-uid="Wasmtime.Mutability.GetHashCode*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_GetHashCode_" data-uid="Wasmtime.Mutability.GetHashCode*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_GetHashCode" data-uid="Wasmtime.Mutability.GetHashCode">
     <span dir="auto">GetHashCode()</span>
@@ -294,7 +296,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> override</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_1pcyq4"> GetHashCode</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">override</span> <span class="cs-keyword">int</span> <span class="cs-function">GetHashCode</span>()</code></pre>
   </div>
 
 
@@ -315,7 +317,7 @@
 
 
 
-  <a id="Wasmtime_Mutability_ToString_" data-uid="Wasmtime.Mutability.ToString*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_ToString_" data-uid="Wasmtime.Mutability.ToString*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_ToString" data-uid="Wasmtime.Mutability.ToString">
     <span dir="auto">ToString()</span>
@@ -327,7 +329,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> override</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> ToString</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">override</span> <span class="cs-keyword">string</span> <span class="cs-function">ToString</span>()</code></pre>
   </div>
 
 
@@ -352,7 +354,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Mutability_op_Equality_" data-uid="Wasmtime.Mutability.op_Equality*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_op_Equality_" data-uid="Wasmtime.Mutability.op_Equality*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_op_Equality_Wasmtime_Mutability_Wasmtime_Mutability_" data-uid="Wasmtime.Mutability.op_Equality(Wasmtime.Mutability,Wasmtime.Mutability)">
     <span dir="auto">operator ==(Mutability, Mutability)</span>
@@ -364,7 +366,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> operator</span><span class="__shiki_21fdqs"> ==(</span><span class="__shiki_1mdqd5">Mutability</span><span class="__shiki_1mdqd5"> a</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Mutability</span><span class="__shiki_1mdqd5"> b</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">bool</span> <span class="cs-variable">operator</span> ==(<span class="cs-variable">Mutability</span> <span class="cs-variable">a</span>, <span class="cs-variable">Mutability</span> <span class="cs-variable">b</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -393,7 +395,7 @@
 
 
 
-  <a id="Wasmtime_Mutability_op_Inequality_" data-uid="Wasmtime.Mutability.op_Inequality*" data-overload=""></a>
+  <a id="Wasmtime_Mutability_op_Inequality_" data-uid="Wasmtime.Mutability.op_Inequality*" data-overload></a>
 
   <h3 id="Wasmtime_Mutability_op_Inequality_Wasmtime_Mutability_Wasmtime_Mutability_" data-uid="Wasmtime.Mutability.op_Inequality(Wasmtime.Mutability,Wasmtime.Mutability)">
     <span dir="auto">operator !=(Mutability, Mutability)</span>
@@ -405,7 +407,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> operator</span><span class="__shiki_21fdqs"> !=(</span><span class="__shiki_1mdqd5">Mutability</span><span class="__shiki_1mdqd5"> a</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Mutability</span><span class="__shiki_1mdqd5"> b</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">bool</span> <span class="cs-variable">operator</span> !=(<span class="cs-variable">Mutability</span> <span class="cs-variable">a</span>, <span class="cs-variable">Mutability</span> <span class="cs-variable">b</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -442,11 +444,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

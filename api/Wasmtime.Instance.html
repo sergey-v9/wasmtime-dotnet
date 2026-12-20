@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class Instance | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Instance</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">Instance</span></code></pre>
   </div>
 
 
@@ -151,7 +153,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Instance__ctor_" data-uid="Wasmtime.Instance.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Instance__ctor_" data-uid="Wasmtime.Instance.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Instance__ctor_Wasmtime_Store_Wasmtime_Module_System_Object___" data-uid="Wasmtime.Instance.#ctor(Wasmtime.Store,Wasmtime.Module,System.Object[])">
     <span dir="auto">Instance(Store, Module, params object[])</span>
@@ -163,7 +165,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Instance</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Store</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Module</span><span class="__shiki_1mdqd5"> module</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">params</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1mdqd5">imports</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Instance</span>(<span class="cs-variable">Store</span> <span class="cs-variable">store</span>, <span class="cs-variable">Module</span> <span class="cs-variable">module</span>, <span class="cs-variable">params</span> <span class="cs-keyword">object</span>[] <span class="cs-variable">imports</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -194,7 +196,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction_System_String_" data-uid="Wasmtime.Instance.GetAction(System.String)">
     <span dir="auto">GetAction(string)</span>
@@ -206,7 +208,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Action</span>? <span class="cs-function">GetAction</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -233,7 +235,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction__1_System_String_" data-uid="Wasmtime.Instance.GetAction``1(System.String)">
     <span dir="auto">GetAction&lt;TA&gt;(string)</span>
@@ -245,7 +247,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Action</span>&lt;<span class="cs-type">TA</span>&gt;? <span class="cs-function">GetAction</span>&lt;<span class="cs-type">TA</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -278,7 +280,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction__2_System_String_" data-uid="Wasmtime.Instance.GetAction``2(System.String)">
     <span dir="auto">GetAction&lt;TA, TB&gt;(string)</span>
@@ -290,7 +292,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Action</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>&gt;? <span class="cs-function">GetAction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -326,7 +328,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction__3_System_String_" data-uid="Wasmtime.Instance.GetAction``3(System.String)">
     <span dir="auto">GetAction&lt;TA, TB, TC&gt;(string)</span>
@@ -338,8 +340,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Action</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>&gt;? <span class="cs-function">GetAction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -378,7 +380,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction__4_System_String_" data-uid="Wasmtime.Instance.GetAction``4(System.String)">
     <span dir="auto">GetAction&lt;TA, TB, TC, TD&gt;(string)</span>
@@ -390,8 +392,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Action</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>&gt;? <span class="cs-function">GetAction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -433,7 +435,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetAction_" data-uid="Wasmtime.Instance.GetAction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetAction__5_System_String_" data-uid="Wasmtime.Instance.GetAction``5(System.String)">
     <span dir="auto">GetAction&lt;TA, TB, TC, TD, TE&gt;(string)</span>
@@ -445,8 +447,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Action</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Action</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>&gt;? <span class="cs-function">GetAction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -491,7 +493,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction_System_String_" data-uid="Wasmtime.Instance.GetFunction(System.String)">
     <span dir="auto">GetFunction(string)</span>
@@ -503,7 +505,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Function</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Function</span>? <span class="cs-function">GetFunction</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -530,7 +532,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction_System_String_System_Type_System_Type___" data-uid="Wasmtime.Instance.GetFunction(System.String,System.Type,System.Type[])">
     <span dir="auto">GetFunction(string, Type?, params Type[])</span>
@@ -542,7 +544,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Function</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Type</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">returnType</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">params</span><span class="__shiki_mswuar"> Type</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1mdqd5">parameterTypes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Function</span>? <span class="cs-function">GetFunction</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">Type</span>? <span class="cs-variable">returnType</span>, <span class="cs-keyword">params</span> <span class="cs-type">Type</span>[] <span class="cs-variable">parameterTypes</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -575,7 +577,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__1_System_String_" data-uid="Wasmtime.Instance.GetFunction``1(System.String)">
     <span dir="auto">GetFunction&lt;TR&gt;(string)</span>
@@ -587,7 +589,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -620,7 +622,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__10_System_String_" data-uid="Wasmtime.Instance.GetFunction``10(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TR&gt;(string)</span>
@@ -632,8 +634,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -693,7 +695,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__11_System_String_" data-uid="Wasmtime.Instance.GetFunction``11(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TR&gt;(string)</span>
@@ -705,8 +707,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -769,7 +771,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__12_System_String_" data-uid="Wasmtime.Instance.GetFunction``12(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TR&gt;(string)</span>
@@ -781,8 +783,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -848,7 +850,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__13_System_String_" data-uid="Wasmtime.Instance.GetFunction``13(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TR&gt;(string)</span>
@@ -860,8 +862,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -930,7 +932,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__14_System_String_" data-uid="Wasmtime.Instance.GetFunction``14(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TR&gt;(string)</span>
@@ -942,8 +944,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1015,7 +1017,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__15_System_String_" data-uid="Wasmtime.Instance.GetFunction``15(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TR&gt;(string)</span>
@@ -1027,8 +1029,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1103,7 +1105,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__16_System_String_" data-uid="Wasmtime.Instance.GetFunction``16(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TR&gt;(string)</span>
@@ -1115,8 +1117,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TO</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TO</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TO</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TO</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1194,7 +1196,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__17_System_String_" data-uid="Wasmtime.Instance.GetFunction``17(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, TR&gt;(string)</span>
@@ -1206,8 +1208,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TO</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TP</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TI</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TJ</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TK</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TL</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TM</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TN</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TO</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TP</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TO</span>, <span class="cs-type">TP</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TI</span>, <span class="cs-type">TJ</span>, <span class="cs-type">TK</span>, <span class="cs-type">TL</span>, <span class="cs-type">TM</span>, <span class="cs-type">TN</span>, <span class="cs-type">TO</span>, <span class="cs-type">TP</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1288,7 +1290,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__2_System_String_" data-uid="Wasmtime.Instance.GetFunction``2(System.String)">
     <span dir="auto">GetFunction&lt;TA, TR&gt;(string)</span>
@@ -1300,7 +1302,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1336,7 +1338,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__3_System_String_" data-uid="Wasmtime.Instance.GetFunction``3(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TR&gt;(string)</span>
@@ -1348,7 +1350,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1387,7 +1389,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__4_System_String_" data-uid="Wasmtime.Instance.GetFunction``4(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TR&gt;(string)</span>
@@ -1399,7 +1401,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1441,7 +1443,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__5_System_String_" data-uid="Wasmtime.Instance.GetFunction``5(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TR&gt;(string)</span>
@@ -1453,8 +1455,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1499,7 +1501,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__6_System_String_" data-uid="Wasmtime.Instance.GetFunction``6(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TR&gt;(string)</span>
@@ -1511,8 +1513,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1560,7 +1562,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__7_System_String_" data-uid="Wasmtime.Instance.GetFunction``7(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TR&gt;(string)</span>
@@ -1572,8 +1574,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1624,7 +1626,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__8_System_String_" data-uid="Wasmtime.Instance.GetFunction``8(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TR&gt;(string)</span>
@@ -1636,8 +1638,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1691,7 +1693,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunction_" data-uid="Wasmtime.Instance.GetFunction*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunction__9_System_String_" data-uid="Wasmtime.Instance.GetFunction``9(System.String)">
     <span dir="auto">GetFunction&lt;TA, TB, TC, TD, TE, TF, TG, TH, TR&gt;(string)</span>
@@ -1703,8 +1705,8 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">ExcludeFromCodeCoverage</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Func</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">?&gt;? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">TA</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TB</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TC</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TD</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TE</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TF</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TG</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TH</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">TR</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">ExcludeFromCodeCoverage</span>]
+<span class="cs-keyword">public</span> <span class="cs-type">Func</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TR</span>?&gt;? <span class="cs-function">GetFunction</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>, <span class="cs-type">TH</span>, <span class="cs-type">TR</span>&gt;(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1761,7 +1763,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetFunctions_" data-uid="Wasmtime.Instance.GetFunctions*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetFunctions_" data-uid="Wasmtime.Instance.GetFunctions*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetFunctions" data-uid="Wasmtime.Instance.GetFunctions">
     <span dir="auto">GetFunctions()</span>
@@ -1773,7 +1775,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IEnumerable</span><span class="__shiki_21fdqs">&lt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> Name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Function</span><span class="__shiki_1mdqd5"> Function</span><span class="__shiki_21fdqs">)&gt; </span><span class="__shiki_1pcyq4">GetFunctions</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IEnumerable</span>&lt;(<span class="cs-keyword">string</span> <span class="cs-variable">Name</span>, <span class="cs-type">Function</span> <span class="cs-variable">Function</span>)&gt; <span class="cs-function">GetFunctions</span>()</code></pre>
   </div>
 
 
@@ -1794,7 +1796,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetGlobal_" data-uid="Wasmtime.Instance.GetGlobal*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetGlobal_" data-uid="Wasmtime.Instance.GetGlobal*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetGlobal_System_String_" data-uid="Wasmtime.Instance.GetGlobal(System.String)">
     <span dir="auto">GetGlobal(string)</span>
@@ -1806,7 +1808,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Global</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetGlobal</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Global</span>? <span class="cs-function">GetGlobal</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1833,7 +1835,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetGlobals_" data-uid="Wasmtime.Instance.GetGlobals*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetGlobals_" data-uid="Wasmtime.Instance.GetGlobals*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetGlobals" data-uid="Wasmtime.Instance.GetGlobals">
     <span dir="auto">GetGlobals()</span>
@@ -1845,7 +1847,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IEnumerable</span><span class="__shiki_21fdqs">&lt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> Name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Global</span><span class="__shiki_1mdqd5"> Global</span><span class="__shiki_21fdqs">)&gt; </span><span class="__shiki_1pcyq4">GetGlobals</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IEnumerable</span>&lt;(<span class="cs-keyword">string</span> <span class="cs-variable">Name</span>, <span class="cs-type">Global</span> <span class="cs-variable">Global</span>)&gt; <span class="cs-function">GetGlobals</span>()</code></pre>
   </div>
 
 
@@ -1866,7 +1868,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetMemories_" data-uid="Wasmtime.Instance.GetMemories*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetMemories_" data-uid="Wasmtime.Instance.GetMemories*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetMemories" data-uid="Wasmtime.Instance.GetMemories">
     <span dir="auto">GetMemories()</span>
@@ -1878,7 +1880,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IEnumerable</span><span class="__shiki_21fdqs">&lt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> Name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Memory</span><span class="__shiki_1mdqd5"> Memory</span><span class="__shiki_21fdqs">)&gt; </span><span class="__shiki_1pcyq4">GetMemories</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IEnumerable</span>&lt;(<span class="cs-keyword">string</span> <span class="cs-variable">Name</span>, <span class="cs-type">Memory</span> <span class="cs-variable">Memory</span>)&gt; <span class="cs-function">GetMemories</span>()</code></pre>
   </div>
 
 
@@ -1899,7 +1901,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetMemory_" data-uid="Wasmtime.Instance.GetMemory*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetMemory_" data-uid="Wasmtime.Instance.GetMemory*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetMemory_System_String_" data-uid="Wasmtime.Instance.GetMemory(System.String)">
     <span dir="auto">GetMemory(string)</span>
@@ -1911,7 +1913,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Memory</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetMemory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Memory</span>? <span class="cs-function">GetMemory</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1938,7 +1940,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetTable_" data-uid="Wasmtime.Instance.GetTable*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetTable_" data-uid="Wasmtime.Instance.GetTable*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetTable_System_String_" data-uid="Wasmtime.Instance.GetTable(System.String)">
     <span dir="auto">GetTable(string)</span>
@@ -1950,7 +1952,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Table</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetTable</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Table</span>? <span class="cs-function">GetTable</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1977,7 +1979,7 @@
 
 
 
-  <a id="Wasmtime_Instance_GetTables_" data-uid="Wasmtime.Instance.GetTables*" data-overload=""></a>
+  <a id="Wasmtime_Instance_GetTables_" data-uid="Wasmtime.Instance.GetTables*" data-overload></a>
 
   <h3 id="Wasmtime_Instance_GetTables" data-uid="Wasmtime.Instance.GetTables">
     <span dir="auto">GetTables()</span>
@@ -1989,7 +1991,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IEnumerable</span><span class="__shiki_21fdqs">&lt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> Name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Table</span><span class="__shiki_1mdqd5"> Table</span><span class="__shiki_21fdqs">)&gt; </span><span class="__shiki_1pcyq4">GetTables</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IEnumerable</span>&lt;(<span class="cs-keyword">string</span> <span class="cs-variable">Name</span>, <span class="cs-type">Table</span> <span class="cs-variable">Table</span>)&gt; <span class="cs-function">GetTables</span>()</code></pre>
   </div>
 
 
@@ -2018,11 +2020,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

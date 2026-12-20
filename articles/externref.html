@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Passing .NET objects | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html" aria-current="true">Guide</a>
         <a href="../api/index.html">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -88,36 +90,36 @@ dotnet run
 <div class="sample-files">
 <section id="host-source">
 <h2 id="programcs">Program.cs</h2>
-<pre><code class="shiki nohighlight"><span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Engine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_21fdqs">().</span><span class="__shiki_1pcyq4">WithReferenceTypes</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">true</span><span class="__shiki_21fdqs">));</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> module</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Module</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"externref.wat"</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> linker</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Linker</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Define</span><span class="__shiki_21fdqs">(</span></span>
-<span class="line"><span class="__shiki_pq9eft">    ""</span><span class="__shiki_21fdqs">,</span></span>
-<span class="line"><span class="__shiki_pq9eft">    "concat"</span><span class="__shiki_21fdqs">,</span></span>
-<span class="line"><span class="__shiki_1mdqd5">    Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> a</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> b</span><span class="__shiki_21fdqs">) =&gt; </span><span class="__shiki_pq9eft">$"</span><span class="__shiki_3rovn6">{</span><span class="__shiki_1mdqd5">a</span><span class="__shiki_3rovn6">}</span><span class="__shiki_3rovn6"> {</span><span class="__shiki_1mdqd5">b</span><span class="__shiki_3rovn6">}</span><span class="__shiki_pq9eft">"</span><span class="__shiki_21fdqs">)</span></span>
-<span class="line"><span class="__shiki_21fdqs">);</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> instance</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Instantiate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">module</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> run</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">instance</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_pq9eft">"run"</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">if</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_1mdqd5">run</span><span class="__shiki_bi6e0k"> is</span><span class="__shiki_bi6e0k"> null</span><span class="__shiki_21fdqs">)</span></span>
-<span class="line"><span class="__shiki_21fdqs">{</span></span>
-<span class="line"><span class="__shiki_1mdqd5">    Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"error: run export is missing"</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">    return</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_21fdqs">}</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1pcyq4">run</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"hello"</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"world!"</span><span class="__shiki_21fdqs">));</span></span>
-<span class="line"></span></code></pre></section>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>(<span class="cs-keyword">new</span> <span class="cs-type">Config</span>().<span class="cs-function">WithReferenceTypes</span>(<span class="cs-keyword">true</span>));
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">module</span> = <span class="cs-variable">Module</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;externref.wat&quot;</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">linker</span> = <span class="cs-keyword">new</span> <span class="cs-type">Linker</span>(<span class="cs-variable">engine</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+
+<span class="cs-variable">linker</span>.<span class="cs-function">Define</span>(
+    <span class="cs-string">&quot;&quot;</span>,
+    <span class="cs-string">&quot;concat&quot;</span>,
+    <span class="cs-variable">Function</span>.<span class="cs-function">FromCallback</span>(<span class="cs-variable">store</span>, (<span class="cs-keyword">string</span> <span class="cs-variable">a</span>, <span class="cs-keyword">string</span> <span class="cs-variable">b</span>) =&gt; <span class="cs-string">$&quot;</span>{<span class="cs-variable">a</span>}<span class="cs-string"> </span>{<span class="cs-variable">b</span>}<span class="cs-string">&quot;</span>)
+);
+
+<span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-variable">linker</span>.<span class="cs-function">Instantiate</span>(<span class="cs-variable">store</span>, <span class="cs-variable">module</span>);
+
+<span class="cs-keyword">var</span> <span class="cs-variable">run</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">string</span>, <span class="cs-keyword">string</span>, <span class="cs-keyword">string</span>&gt;(<span class="cs-string">&quot;run&quot;</span>);
+<span class="cs-control">if</span> (<span class="cs-variable">run</span> <span class="cs-keyword">is</span> <span class="cs-keyword">null</span>)
+{
+    <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">&quot;error: run export is missing&quot;</span>);
+    <span class="cs-control">return</span>;
+}
+
+<span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-function">run</span>(<span class="cs-string">&quot;hello&quot;</span>, <span class="cs-string">&quot;world!&quot;</span>));
+</code></pre></section>
 <section id="wasm-source">
 <h2 id="externrefwat">externref.wat</h2>
 <pre><code class="lang-wasm">(module
-  (import "" "concat" (func $.concat (param externref externref) (result externref)))
-  (func (export "run") (param externref externref) (result externref)
+  (import &quot;&quot; &quot;concat&quot; (func $.concat (param externref externref) (result externref)))
+  (func (export &quot;run&quot;) (param externref externref) (result externref)
     local.get 0
     local.get 1
     call $.concat
@@ -137,11 +139,10 @@ dotnet run
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

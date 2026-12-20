@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class Module | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">Module</span> : <span class="cs-type">IDisposable</span></code></pre>
   </div>
 
 
@@ -157,7 +159,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Module_Exports_" data-uid="Wasmtime.Module.Exports*" data-overload=""></a>
+  <a id="Wasmtime_Module_Exports_" data-uid="Wasmtime.Module.Exports*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Exports" data-uid="Wasmtime.Module.Exports">
     <span dir="auto">Exports</span>
@@ -169,7 +171,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_1mdqd5">Export</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">Exports</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">IReadOnlyList</span>&lt;<span class="cs-variable">Export</span>&gt; <span class="cs-variable">Exports</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -189,7 +191,7 @@
 
 
 
-  <a id="Wasmtime_Module_Imports_" data-uid="Wasmtime.Module.Imports*" data-overload=""></a>
+  <a id="Wasmtime_Module_Imports_" data-uid="Wasmtime.Module.Imports*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Imports" data-uid="Wasmtime.Module.Imports">
     <span dir="auto">Imports</span>
@@ -201,7 +203,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_1mdqd5">Import</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">Imports</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">IReadOnlyList</span>&lt;<span class="cs-variable">Import</span>&gt; <span class="cs-variable">Imports</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -221,7 +223,7 @@
 
 
 
-  <a id="Wasmtime_Module_Name_" data-uid="Wasmtime.Module.Name*" data-overload=""></a>
+  <a id="Wasmtime_Module_Name_" data-uid="Wasmtime.Module.Name*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Name" data-uid="Wasmtime.Module.Name">
     <span dir="auto">Name</span>
@@ -233,7 +235,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1mdqd5"> Name</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">string</span> <span class="cs-variable">Name</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -257,7 +259,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Module_ConvertText_" data-uid="Wasmtime.Module.ConvertText*" data-overload=""></a>
+  <a id="Wasmtime_Module_ConvertText_" data-uid="Wasmtime.Module.ConvertText*" data-overload></a>
 
   <h3 id="Wasmtime_Module_ConvertText_System_String_" data-uid="Wasmtime.Module.ConvertText(System.String)">
     <span dir="auto">ConvertText(string)</span>
@@ -269,7 +271,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> byte</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1pcyq4">ConvertText</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> wat</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">byte</span>[] <span class="cs-function">ConvertText</span>(<span class="cs-keyword">string</span> <span class="cs-variable">wat</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -305,7 +307,7 @@
 
 
 
-  <a id="Wasmtime_Module_Deserialize_" data-uid="Wasmtime.Module.Deserialize*" data-overload=""></a>
+  <a id="Wasmtime_Module_Deserialize_" data-uid="Wasmtime.Module.Deserialize*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Deserialize(Wasmtime.Engine,System.String,System.ReadOnlySpan{System.Byte})">
     <span dir="auto">Deserialize(Engine, string, ReadOnlySpan&lt;byte&gt;)</span>
@@ -317,7 +319,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> Deserialize</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">bytes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">Deserialize</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">ReadOnlySpan</span>&lt;<span class="cs-keyword">byte</span>&gt; <span class="cs-variable">bytes</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -353,7 +355,7 @@
 
 
 
-  <a id="Wasmtime_Module_DeserializeFile_" data-uid="Wasmtime.Module.DeserializeFile*" data-overload=""></a>
+  <a id="Wasmtime_Module_DeserializeFile_" data-uid="Wasmtime.Module.DeserializeFile*" data-overload></a>
 
   <h3 id="Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.DeserializeFile(Wasmtime.Engine,System.String,System.String)">
     <span dir="auto">DeserializeFile(Engine, string, string)</span>
@@ -365,7 +367,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> DeserializeFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">DeserializeFile</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-keyword">string</span> <span class="cs-variable">path</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -401,7 +403,7 @@
 
 
 
-  <a id="Wasmtime_Module_Dispose_" data-uid="Wasmtime.Module.Dispose*" data-overload=""></a>
+  <a id="Wasmtime_Module_Dispose_" data-uid="Wasmtime.Module.Dispose*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Dispose" data-uid="Wasmtime.Module.Dispose">
     <span dir="auto">Dispose()</span>
@@ -413,7 +415,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">Dispose</span>()</code></pre>
   </div>
 
 
@@ -428,7 +430,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromBytes_" data-uid="Wasmtime.Module.FromBytes*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromBytes_" data-uid="Wasmtime.Module.FromBytes*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromBytes_Wasmtime_Engine_System_String_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.FromBytes(Wasmtime.Engine,System.String,System.ReadOnlySpan{System.Byte})">
     <span dir="auto">FromBytes(Engine, string, ReadOnlySpan&lt;byte&gt;)</span>
@@ -440,7 +442,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromBytes</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">bytes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromBytes</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">ReadOnlySpan</span>&lt;<span class="cs-keyword">byte</span>&gt; <span class="cs-variable">bytes</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -473,7 +475,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromFile_" data-uid="Wasmtime.Module.FromFile*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromFile_" data-uid="Wasmtime.Module.FromFile*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromFile(Wasmtime.Engine,System.String)">
     <span dir="auto">FromFile(Engine, string)</span>
@@ -485,7 +487,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromFile</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">path</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -515,7 +517,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromStream_" data-uid="Wasmtime.Module.FromStream*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromStream_" data-uid="Wasmtime.Module.FromStream*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromStream_Wasmtime_Engine_System_String_System_IO_Stream_" data-uid="Wasmtime.Module.FromStream(Wasmtime.Engine,System.String,System.IO.Stream)">
     <span dir="auto">FromStream(Engine, string, Stream)</span>
@@ -527,7 +529,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromStream</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Stream</span><span class="__shiki_1mdqd5"> stream</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromStream</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">Stream</span> <span class="cs-variable">stream</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -560,7 +562,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromText_" data-uid="Wasmtime.Module.FromText*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromText_" data-uid="Wasmtime.Module.FromText*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromText_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.FromText(Wasmtime.Engine,System.String,System.String)">
     <span dir="auto">FromText(Engine, string, string)</span>
@@ -572,7 +574,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromText</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> text</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromText</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-keyword">string</span> <span class="cs-variable">text</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -605,7 +607,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromTextFile_" data-uid="Wasmtime.Module.FromTextFile*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromTextFile_" data-uid="Wasmtime.Module.FromTextFile*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromTextFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromTextFile(Wasmtime.Engine,System.String)">
     <span dir="auto">FromTextFile(Engine, string)</span>
@@ -617,7 +619,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromTextFile</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">path</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -647,7 +649,7 @@
 
 
 
-  <a id="Wasmtime_Module_FromTextStream_" data-uid="Wasmtime.Module.FromTextStream*" data-overload=""></a>
+  <a id="Wasmtime_Module_FromTextStream_" data-uid="Wasmtime.Module.FromTextStream*" data-overload></a>
 
   <h3 id="Wasmtime_Module_FromTextStream_Wasmtime_Engine_System_String_System_IO_Stream_" data-uid="Wasmtime.Module.FromTextStream(Wasmtime.Engine,System.String,System.IO.Stream)">
     <span dir="auto">FromTextStream(Engine, string, Stream)</span>
@@ -659,7 +661,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Module</span><span class="__shiki_1pcyq4"> FromTextStream</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Stream</span><span class="__shiki_1mdqd5"> stream</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">Module</span> <span class="cs-function">FromTextStream</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-type">Stream</span> <span class="cs-variable">stream</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -692,7 +694,7 @@
 
 
 
-  <a id="Wasmtime_Module_Serialize_" data-uid="Wasmtime.Module.Serialize*" data-overload=""></a>
+  <a id="Wasmtime_Module_Serialize_" data-uid="Wasmtime.Module.Serialize*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Serialize" data-uid="Wasmtime.Module.Serialize">
     <span dir="auto">Serialize()</span>
@@ -704,7 +706,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> byte</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1pcyq4">Serialize</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">byte</span>[] <span class="cs-function">Serialize</span>()</code></pre>
   </div>
 
 
@@ -725,7 +727,7 @@
 
 
 
-  <a id="Wasmtime_Module_Validate_" data-uid="Wasmtime.Module.Validate*" data-overload=""></a>
+  <a id="Wasmtime_Module_Validate_" data-uid="Wasmtime.Module.Validate*" data-overload></a>
 
   <h3 id="Wasmtime_Module_Validate_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Validate(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
     <span dir="auto">Validate(Engine, ReadOnlySpan&lt;byte&gt;)</span>
@@ -737,7 +739,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">Validate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">bytes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">string</span>? <span class="cs-function">Validate</span>(<span class="cs-type">Engine</span> <span class="cs-variable">engine</span>, <span class="cs-type">ReadOnlySpan</span>&lt;<span class="cs-keyword">byte</span>&gt; <span class="cs-variable">bytes</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -775,11 +777,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

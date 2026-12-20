@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Components | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html" aria-current="true">Guide</a>
         <a href="../api/index.html">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -89,34 +91,34 @@ dotnet run
 <div class="sample-files">
 <section id="host-source">
 <h2 id="programcs">Program.cs</h2>
-<pre><code class="shiki nohighlight"><span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">IO</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">Components</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Engine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_21fdqs">().</span><span class="__shiki_1pcyq4">WithComponentModel</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">true</span><span class="__shiki_21fdqs">));</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> component</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Component</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Path</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Combine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">AppContext</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1mdqd5">BaseDirectory</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"greeter.wat"</span><span class="__shiki_21fdqs">));</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> linker</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> ComponentLinker</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> root</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Root</span><span class="__shiki_21fdqs">())</span></span>
-<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> host</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">root</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">AddInstance</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"host"</span><span class="__shiki_21fdqs">))</span></span>
-<span class="line"><span class="__shiki_21fdqs">{</span></span>
-<span class="line"><span class="__shiki_1mdqd5">    host</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">DefineFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"name"</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_1mdqd5">arguments</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">results</span><span class="__shiki_21fdqs">) =&gt;</span></span>
-<span class="line"><span class="__shiki_1mdqd5">        results</span><span class="__shiki_21fdqs">[</span><span class="__shiki_15zvqz">0</span><span class="__shiki_21fdqs">] = </span><span class="__shiki_1mdqd5">ComponentValue</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">String</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"WebAssembly"</span><span class="__shiki_21fdqs">));</span></span>
-<span class="line"><span class="__shiki_21fdqs">}</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> instance</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Instantiate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">component</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> greet</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">instance</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"greet"</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">if</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_1mdqd5">greet</span><span class="__shiki_bi6e0k"> is</span><span class="__shiki_bi6e0k"> null</span><span class="__shiki_21fdqs">)</span></span>
-<span class="line"><span class="__shiki_21fdqs">{</span></span>
-<span class="line"><span class="__shiki_1mdqd5">    Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"error: greet export is missing"</span><span class="__shiki_21fdqs">);</span></span>
-<span class="line"><span class="__shiki_15waz9">    return</span><span class="__shiki_21fdqs">;</span></span>
-<span class="line"><span class="__shiki_21fdqs">}</span></span>
-<span class="line"></span>
-<span class="line"><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">greet</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Call</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">ComponentValue</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">String</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"Wasmtime"</span><span class="__shiki_21fdqs">))!.</span><span class="__shiki_1pcyq4">AsString</span><span class="__shiki_21fdqs">());</span></span>
-<span class="line"></span></code></pre></section>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">System</span>.<span class="cs-type">IO</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>.<span class="cs-type">Components</span>;
+
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>(<span class="cs-keyword">new</span> <span class="cs-type">Config</span>().<span class="cs-function">WithComponentModel</span>(<span class="cs-keyword">true</span>));
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">component</span> = <span class="cs-variable">Component</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-variable">Path</span>.<span class="cs-function">Combine</span>(<span class="cs-variable">AppContext</span>.<span class="cs-variable">BaseDirectory</span>, <span class="cs-string">&quot;greeter.wat&quot;</span>));
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">linker</span> = <span class="cs-keyword">new</span> <span class="cs-type">ComponentLinker</span>(<span class="cs-variable">engine</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+
+<span class="cs-control">using</span> (<span class="cs-keyword">var</span> <span class="cs-variable">root</span> = <span class="cs-variable">linker</span>.<span class="cs-function">Root</span>())
+<span class="cs-control">using</span> (<span class="cs-keyword">var</span> <span class="cs-variable">host</span> = <span class="cs-variable">root</span>.<span class="cs-function">AddInstance</span>(<span class="cs-string">&quot;host&quot;</span>))
+{
+    <span class="cs-variable">host</span>.<span class="cs-function">DefineFunction</span>(<span class="cs-string">&quot;name&quot;</span>, (<span class="cs-variable">arguments</span>, <span class="cs-variable">results</span>) =&gt;
+        <span class="cs-variable">results</span>[<span class="cs-number">0</span>] = <span class="cs-variable">ComponentValue</span>.<span class="cs-function">String</span>(<span class="cs-string">&quot;WebAssembly&quot;</span>));
+}
+
+<span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-variable">linker</span>.<span class="cs-function">Instantiate</span>(<span class="cs-variable">store</span>, <span class="cs-variable">component</span>);
+
+<span class="cs-keyword">var</span> <span class="cs-variable">greet</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>(<span class="cs-string">&quot;greet&quot;</span>);
+<span class="cs-control">if</span> (<span class="cs-variable">greet</span> <span class="cs-keyword">is</span> <span class="cs-keyword">null</span>)
+{
+    <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">&quot;error: greet export is missing&quot;</span>);
+    <span class="cs-control">return</span>;
+}
+
+<span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-variable">greet</span>.<span class="cs-function">Call</span>(<span class="cs-variable">ComponentValue</span>.<span class="cs-function">String</span>(<span class="cs-string">&quot;Wasmtime&quot;</span>))!.<span class="cs-function">AsString</span>());
+</code></pre></section>
 <section id="wasm-source">
 <h2 id="greeterwat">greeter.wat</h2>
 <pre><code class="lang-wasm">;; A component that combines a caller-provided string with a host-provided name.
@@ -127,14 +129,14 @@ dotnet run
 ;; The core module needs an exported memory and realloc so that strings can cross
 ;; the component boundary.
 (component
-  (import "host" (instance $h
-    (export "name" (func (result string)))))
-  (alias export $h "name" (func $name))
+  (import &quot;host&quot; (instance $h
+    (export &quot;name&quot; (func (result string)))))
+  (alias export $h &quot;name&quot; (func $name))
 
   (core module $libc
-    (memory (export "memory") 1)
+    (memory (export &quot;memory&quot;) 1)
     (global $bump (mut i32) (i32.const 1024))
-    (func (export "realloc") (param $old i32) (param $oldsz i32) (param $align i32) (param $n i32) (result i32)
+    (func (export &quot;realloc&quot;) (param $old i32) (param $oldsz i32) (param $align i32) (param $n i32) (result i32)
       (local $r i32)
       (local.set $r (global.get $bump))
       (global.set $bump
@@ -145,16 +147,16 @@ dotnet run
 
   (core func $name_core
     (canon lower (func $name)
-      (memory (core memory $libc_i "memory"))
-      (realloc (core func $libc_i "realloc"))
+      (memory (core memory $libc_i &quot;memory&quot;))
+      (realloc (core func $libc_i &quot;realloc&quot;))
       string-encoding=utf8))
 
   (core module $m
-    (import "libc" "memory" (memory 1))
-    (import "libc" "realloc" (func $realloc (param i32 i32 i32 i32) (result i32)))
-    (import "host" "name" (func $name (param i32)))
+    (import &quot;libc&quot; &quot;memory&quot; (memory 1))
+    (import &quot;libc&quot; &quot;realloc&quot; (func $realloc (param i32 i32 i32 i32) (result i32)))
+    (import &quot;host&quot; &quot;name&quot; (func $name (param i32)))
 
-    (func (export "greet") (param $ptr i32) (param $len i32) (result i32)
+    (func (export &quot;greet&quot;) (param $ptr i32) (param $len i32) (result i32)
       (local $host_result i32)
       (local $host_ptr i32)
       (local $host_len i32)
@@ -162,7 +164,7 @@ dotnet run
       (local $suffix i32)
       (local $ret i32)
 
-      ;; Ask the host for its name, then build "hello, " ++ name ++ " from " ++ host name.
+      ;; Ask the host for its name, then build &quot;hello, &quot; ++ name ++ &quot; from &quot; ++ host name.
       (local.set $host_result (call $realloc (i32.const 0) (i32.const 0) (i32.const 4) (i32.const 8)))
       (call $name (local.get $host_result))
       (local.set $host_ptr (i32.load (local.get $host_result)))
@@ -196,13 +198,13 @@ dotnet run
       (local.get $ret))
   )
   (core instance $i (instantiate $m
-    (with "libc" (instance $libc_i))
-    (with "host" (instance (export "name" (func $name_core))))))
+    (with &quot;libc&quot; (instance $libc_i))
+    (with &quot;host&quot; (instance (export &quot;name&quot; (func $name_core))))))
 
-  (func (export "greet") (param "name" string) (result string)
-    (canon lift (core func $i "greet")
-      (memory (core memory $libc_i "memory"))
-      (realloc (core func $libc_i "realloc"))
+  (func (export &quot;greet&quot;) (param &quot;name&quot; string) (result string)
+    (canon lift (core func $i &quot;greet&quot;)
+      (memory (core memory $libc_i &quot;memory&quot;))
+      (realloc (core func $libc_i &quot;realloc&quot;))
       string-encoding=utf8))
 )
 </code></pre></section>
@@ -219,11 +221,10 @@ dotnet run
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

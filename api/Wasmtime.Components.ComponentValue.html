@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class ComponentValue | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -101,7 +103,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> sealed</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> ComponentValue</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">sealed</span> <span class="cs-keyword">class</span> <span class="cs-type">ComponentValue</span></code></pre>
   </div>
 
 
@@ -152,7 +154,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
 </h2>
 
 
-  <a id="Wasmtime_Components_ComponentValue_IsOk_" data-uid="Wasmtime.Components.ComponentValue.IsOk*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_IsOk_" data-uid="Wasmtime.Components.ComponentValue.IsOk*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_IsOk" data-uid="Wasmtime.Components.ComponentValue.IsOk">
     <span dir="auto">IsOk</span>
@@ -164,7 +166,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> IsOk</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-variable">IsOk</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -184,7 +186,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_IsSome_" data-uid="Wasmtime.Components.ComponentValue.IsSome*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_IsSome_" data-uid="Wasmtime.Components.ComponentValue.IsSome*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_IsSome" data-uid="Wasmtime.Components.ComponentValue.IsSome">
     <span dir="auto">IsSome</span>
@@ -196,7 +198,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> IsSome</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-variable">IsSome</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -216,7 +218,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Kind_" data-uid="Wasmtime.Components.ComponentValue.Kind*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Kind_" data-uid="Wasmtime.Components.ComponentValue.Kind*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Kind" data-uid="Wasmtime.Components.ComponentValue.Kind">
     <span dir="auto">Kind</span>
@@ -228,7 +230,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> ComponentValueKind</span><span class="__shiki_1mdqd5"> Kind</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">ComponentValueKind</span> <span class="cs-variable">Kind</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -248,7 +250,7 @@ each of which throws if the value has a different <a class="xref" href="Wasmtime
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Payload_" data-uid="Wasmtime.Components.ComponentValue.Payload*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Payload_" data-uid="Wasmtime.Components.ComponentValue.Payload*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Payload" data-uid="Wasmtime.Components.ComponentValue.Payload">
     <span dir="auto">Payload</span>
@@ -262,7 +264,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> ComponentValue</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">Payload</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">ComponentValue</span>? <span class="cs-variable">Payload</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -286,7 +288,7 @@ or <code>null</code> when there is none.</p>
 </h2>
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsBool_" data-uid="Wasmtime.Components.ComponentValue.AsBool*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsBool_" data-uid="Wasmtime.Components.ComponentValue.AsBool*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsBool" data-uid="Wasmtime.Components.ComponentValue.AsBool">
     <span dir="auto">AsBool()</span>
@@ -298,7 +300,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1pcyq4"> AsBool</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-function">AsBool</span>()</code></pre>
   </div>
 
 
@@ -319,7 +321,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsChar_" data-uid="Wasmtime.Components.ComponentValue.AsChar*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsChar_" data-uid="Wasmtime.Components.ComponentValue.AsChar*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsChar" data-uid="Wasmtime.Components.ComponentValue.AsChar">
     <span dir="auto">AsChar()</span>
@@ -331,7 +333,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> uint</span><span class="__shiki_1pcyq4"> AsChar</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">uint</span> <span class="cs-function">AsChar</span>()</code></pre>
   </div>
 
 
@@ -352,7 +354,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsEnum_" data-uid="Wasmtime.Components.ComponentValue.AsEnum*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsEnum_" data-uid="Wasmtime.Components.ComponentValue.AsEnum*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsEnum" data-uid="Wasmtime.Components.ComponentValue.AsEnum">
     <span dir="auto">AsEnum()</span>
@@ -364,7 +366,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> AsEnum</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">string</span> <span class="cs-function">AsEnum</span>()</code></pre>
   </div>
 
 
@@ -385,7 +387,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsF32_" data-uid="Wasmtime.Components.ComponentValue.AsF32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsF32_" data-uid="Wasmtime.Components.ComponentValue.AsF32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsF32" data-uid="Wasmtime.Components.ComponentValue.AsF32">
     <span dir="auto">AsF32()</span>
@@ -397,7 +399,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> float</span><span class="__shiki_1pcyq4"> AsF32</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">float</span> <span class="cs-function">AsF32</span>()</code></pre>
   </div>
 
 
@@ -418,7 +420,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsF64_" data-uid="Wasmtime.Components.ComponentValue.AsF64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsF64_" data-uid="Wasmtime.Components.ComponentValue.AsF64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsF64" data-uid="Wasmtime.Components.ComponentValue.AsF64">
     <span dir="auto">AsF64()</span>
@@ -430,7 +432,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> double</span><span class="__shiki_1pcyq4"> AsF64</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">double</span> <span class="cs-function">AsF64</span>()</code></pre>
   </div>
 
 
@@ -451,7 +453,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsFlags_" data-uid="Wasmtime.Components.ComponentValue.AsFlags*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsFlags_" data-uid="Wasmtime.Components.ComponentValue.AsFlags*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsFlags" data-uid="Wasmtime.Components.ComponentValue.AsFlags">
     <span dir="auto">AsFlags()</span>
@@ -463,7 +465,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">AsFlags</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-keyword">string</span>&gt; <span class="cs-function">AsFlags</span>()</code></pre>
   </div>
 
 
@@ -484,7 +486,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsList_" data-uid="Wasmtime.Components.ComponentValue.AsList*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsList_" data-uid="Wasmtime.Components.ComponentValue.AsList*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsList" data-uid="Wasmtime.Components.ComponentValue.AsList">
     <span dir="auto">AsList()</span>
@@ -496,7 +498,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">AsList</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">ComponentValue</span>&gt; <span class="cs-function">AsList</span>()</code></pre>
   </div>
 
 
@@ -517,7 +519,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsRecord_" data-uid="Wasmtime.Components.ComponentValue.AsRecord*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsRecord_" data-uid="Wasmtime.Components.ComponentValue.AsRecord*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsRecord" data-uid="Wasmtime.Components.ComponentValue.AsRecord">
     <span dir="auto">AsRecord()</span>
@@ -529,7 +531,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">KeyValuePair</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt;&gt; </span><span class="__shiki_1pcyq4">AsRecord</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">KeyValuePair</span>&lt;<span class="cs-keyword">string</span>, <span class="cs-type">ComponentValue</span>&gt;&gt; <span class="cs-function">AsRecord</span>()</code></pre>
   </div>
 
 
@@ -550,7 +552,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsRune_" data-uid="Wasmtime.Components.ComponentValue.AsRune*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsRune_" data-uid="Wasmtime.Components.ComponentValue.AsRune*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsRune" data-uid="Wasmtime.Components.ComponentValue.AsRune">
     <span dir="auto">AsRune()</span>
@@ -562,7 +564,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Rune</span><span class="__shiki_1pcyq4"> AsRune</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">Rune</span> <span class="cs-function">AsRune</span>()</code></pre>
   </div>
 
 
@@ -583,7 +585,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsS16_" data-uid="Wasmtime.Components.ComponentValue.AsS16*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsS16_" data-uid="Wasmtime.Components.ComponentValue.AsS16*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsS16" data-uid="Wasmtime.Components.ComponentValue.AsS16">
     <span dir="auto">AsS16()</span>
@@ -595,7 +597,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> short</span><span class="__shiki_1pcyq4"> AsS16</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">short</span> <span class="cs-function">AsS16</span>()</code></pre>
   </div>
 
 
@@ -616,7 +618,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsS32_" data-uid="Wasmtime.Components.ComponentValue.AsS32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsS32_" data-uid="Wasmtime.Components.ComponentValue.AsS32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsS32" data-uid="Wasmtime.Components.ComponentValue.AsS32">
     <span dir="auto">AsS32()</span>
@@ -628,7 +630,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_1pcyq4"> AsS32</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">int</span> <span class="cs-function">AsS32</span>()</code></pre>
   </div>
 
 
@@ -649,7 +651,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsS64_" data-uid="Wasmtime.Components.ComponentValue.AsS64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsS64_" data-uid="Wasmtime.Components.ComponentValue.AsS64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsS64" data-uid="Wasmtime.Components.ComponentValue.AsS64">
     <span dir="auto">AsS64()</span>
@@ -661,7 +663,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1pcyq4"> AsS64</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">long</span> <span class="cs-function">AsS64</span>()</code></pre>
   </div>
 
 
@@ -682,7 +684,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsS8_" data-uid="Wasmtime.Components.ComponentValue.AsS8*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsS8_" data-uid="Wasmtime.Components.ComponentValue.AsS8*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsS8" data-uid="Wasmtime.Components.ComponentValue.AsS8">
     <span dir="auto">AsS8()</span>
@@ -694,7 +696,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> sbyte</span><span class="__shiki_1pcyq4"> AsS8</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">sbyte</span> <span class="cs-function">AsS8</span>()</code></pre>
   </div>
 
 
@@ -715,7 +717,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsString_" data-uid="Wasmtime.Components.ComponentValue.AsString*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsString_" data-uid="Wasmtime.Components.ComponentValue.AsString*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsString" data-uid="Wasmtime.Components.ComponentValue.AsString">
     <span dir="auto">AsString()</span>
@@ -727,7 +729,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> AsString</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">string</span> <span class="cs-function">AsString</span>()</code></pre>
   </div>
 
 
@@ -748,7 +750,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsTuple_" data-uid="Wasmtime.Components.ComponentValue.AsTuple*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsTuple_" data-uid="Wasmtime.Components.ComponentValue.AsTuple*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsTuple" data-uid="Wasmtime.Components.ComponentValue.AsTuple">
     <span dir="auto">AsTuple()</span>
@@ -760,7 +762,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">AsTuple</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">ComponentValue</span>&gt; <span class="cs-function">AsTuple</span>()</code></pre>
   </div>
 
 
@@ -781,7 +783,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsU16_" data-uid="Wasmtime.Components.ComponentValue.AsU16*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsU16_" data-uid="Wasmtime.Components.ComponentValue.AsU16*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsU16" data-uid="Wasmtime.Components.ComponentValue.AsU16">
     <span dir="auto">AsU16()</span>
@@ -793,7 +795,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ushort</span><span class="__shiki_1pcyq4"> AsU16</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">ushort</span> <span class="cs-function">AsU16</span>()</code></pre>
   </div>
 
 
@@ -814,7 +816,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsU32_" data-uid="Wasmtime.Components.ComponentValue.AsU32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsU32_" data-uid="Wasmtime.Components.ComponentValue.AsU32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsU32" data-uid="Wasmtime.Components.ComponentValue.AsU32">
     <span dir="auto">AsU32()</span>
@@ -826,7 +828,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> uint</span><span class="__shiki_1pcyq4"> AsU32</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">uint</span> <span class="cs-function">AsU32</span>()</code></pre>
   </div>
 
 
@@ -847,7 +849,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsU64_" data-uid="Wasmtime.Components.ComponentValue.AsU64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsU64_" data-uid="Wasmtime.Components.ComponentValue.AsU64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsU64" data-uid="Wasmtime.Components.ComponentValue.AsU64">
     <span dir="auto">AsU64()</span>
@@ -859,7 +861,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1pcyq4"> AsU64</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">ulong</span> <span class="cs-function">AsU64</span>()</code></pre>
   </div>
 
 
@@ -880,7 +882,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsU8_" data-uid="Wasmtime.Components.ComponentValue.AsU8*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsU8_" data-uid="Wasmtime.Components.ComponentValue.AsU8*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsU8" data-uid="Wasmtime.Components.ComponentValue.AsU8">
     <span dir="auto">AsU8()</span>
@@ -892,7 +894,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> byte</span><span class="__shiki_1pcyq4"> AsU8</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">byte</span> <span class="cs-function">AsU8</span>()</code></pre>
   </div>
 
 
@@ -913,7 +915,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_AsVariant_" data-uid="Wasmtime.Components.ComponentValue.AsVariant*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_AsVariant_" data-uid="Wasmtime.Components.ComponentValue.AsVariant*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_AsVariant" data-uid="Wasmtime.Components.ComponentValue.AsVariant">
     <span dir="auto">AsVariant()</span>
@@ -925,7 +927,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> AsVariant</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">string</span> <span class="cs-function">AsVariant</span>()</code></pre>
   </div>
 
 
@@ -946,7 +948,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Bool_" data-uid="Wasmtime.Components.ComponentValue.Bool*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Bool_" data-uid="Wasmtime.Components.ComponentValue.Bool*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Bool_System_Boolean_" data-uid="Wasmtime.Components.ComponentValue.Bool(System.Boolean)">
     <span dir="auto">Bool(bool)</span>
@@ -958,7 +960,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Bool</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Bool</span>(<span class="cs-keyword">bool</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -985,7 +987,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Char_System_Char_" data-uid="Wasmtime.Components.ComponentValue.Char(System.Char)">
     <span dir="auto">Char(char)</span>
@@ -997,7 +999,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Char</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">char</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Char</span>(<span class="cs-keyword">char</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1030,7 +1032,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Char_System_Text_Rune_" data-uid="Wasmtime.Components.ComponentValue.Char(System.Text.Rune)">
     <span dir="auto">Char(Rune)</span>
@@ -1042,7 +1044,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Char</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Rune</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Char</span>(<span class="cs-type">Rune</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1069,7 +1071,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Char_System_UInt32_" data-uid="Wasmtime.Components.ComponentValue.Char(System.UInt32)">
     <span dir="auto">Char(uint)</span>
@@ -1081,7 +1083,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Char</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Char</span>(<span class="cs-keyword">uint</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1114,7 +1116,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Enum_" data-uid="Wasmtime.Components.ComponentValue.Enum*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Enum_" data-uid="Wasmtime.Components.ComponentValue.Enum*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Enum_System_String_" data-uid="Wasmtime.Components.ComponentValue.Enum(System.String)">
     <span dir="auto">Enum(string)</span>
@@ -1126,7 +1128,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Enum</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> caseName</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Enum</span>(<span class="cs-keyword">string</span> <span class="cs-variable">caseName</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1162,7 +1164,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Err_" data-uid="Wasmtime.Components.ComponentValue.Err*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Err_" data-uid="Wasmtime.Components.ComponentValue.Err*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Err_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Err(Wasmtime.Components.ComponentValue)">
     <span dir="auto">Err(ComponentValue?)</span>
@@ -1174,7 +1176,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Err</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Err</span>(<span class="cs-type">ComponentValue</span>? <span class="cs-variable">value</span> = <span class="cs-keyword">null</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1201,7 +1203,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_F32_" data-uid="Wasmtime.Components.ComponentValue.F32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_F32_" data-uid="Wasmtime.Components.ComponentValue.F32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_F32_System_Single_" data-uid="Wasmtime.Components.ComponentValue.F32(System.Single)">
     <span dir="auto">F32(float)</span>
@@ -1213,7 +1215,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> F32</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">float</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">F32</span>(<span class="cs-keyword">float</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1240,7 +1242,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_F64_" data-uid="Wasmtime.Components.ComponentValue.F64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_F64_" data-uid="Wasmtime.Components.ComponentValue.F64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_F64_System_Double_" data-uid="Wasmtime.Components.ComponentValue.F64(System.Double)">
     <span dir="auto">F64(double)</span>
@@ -1252,7 +1254,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> F64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">double</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">F64</span>(<span class="cs-keyword">double</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1279,7 +1281,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Field_" data-uid="Wasmtime.Components.ComponentValue.Field*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Field_" data-uid="Wasmtime.Components.ComponentValue.Field*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Field_System_String_" data-uid="Wasmtime.Components.ComponentValue.Field(System.String)">
     <span dir="auto">Field(string)</span>
@@ -1291,7 +1293,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Field</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Field</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1324,7 +1326,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Flags_" data-uid="Wasmtime.Components.ComponentValue.Flags*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Flags_" data-uid="Wasmtime.Components.ComponentValue.Flags*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Flags_System_Collections_Generic_IReadOnlyList_System_String__" data-uid="Wasmtime.Components.ComponentValue.Flags(System.Collections.Generic.IReadOnlyList{System.String})">
     <span dir="auto">Flags(IReadOnlyList&lt;string&gt;)</span>
@@ -1336,7 +1338,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Flags</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">names</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Flags</span>(<span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-keyword">string</span>&gt; <span class="cs-variable">names</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1369,7 +1371,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_List_" data-uid="Wasmtime.Components.ComponentValue.List*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_List_" data-uid="Wasmtime.Components.ComponentValue.List*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_List_System_Collections_Generic_IReadOnlyList_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.List(System.Collections.Generic.IReadOnlyList{Wasmtime.Components.ComponentValue})">
     <span dir="auto">List(IReadOnlyList&lt;ComponentValue&gt;)</span>
@@ -1381,7 +1383,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> List</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">items</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">List</span>(<span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">ComponentValue</span>&gt; <span class="cs-variable">items</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1414,7 +1416,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_None_" data-uid="Wasmtime.Components.ComponentValue.None*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_None_" data-uid="Wasmtime.Components.ComponentValue.None*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_None" data-uid="Wasmtime.Components.ComponentValue.None">
     <span dir="auto">None()</span>
@@ -1426,7 +1428,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> None</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">None</span>()</code></pre>
   </div>
 
 
@@ -1447,7 +1449,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Ok_" data-uid="Wasmtime.Components.ComponentValue.Ok*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Ok_" data-uid="Wasmtime.Components.ComponentValue.Ok*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Ok_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Ok(Wasmtime.Components.ComponentValue)">
     <span dir="auto">Ok(ComponentValue?)</span>
@@ -1459,7 +1461,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Ok</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Ok</span>(<span class="cs-type">ComponentValue</span>? <span class="cs-variable">value</span> = <span class="cs-keyword">null</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1486,7 +1488,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Record_" data-uid="Wasmtime.Components.ComponentValue.Record*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Record_" data-uid="Wasmtime.Components.ComponentValue.Record*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Record_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_KeyValuePair_System_String_Wasmtime_Components_ComponentValue___" data-uid="Wasmtime.Components.ComponentValue.Record(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.KeyValuePair{System.String,Wasmtime.Components.ComponentValue}})">
     <span dir="auto">Record(IReadOnlyList&lt;KeyValuePair&lt;string, ComponentValue&gt;&gt;)</span>
@@ -1498,7 +1500,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Record</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">KeyValuePair</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt;&gt; </span><span class="__shiki_1mdqd5">fields</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Record</span>(<span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">KeyValuePair</span>&lt;<span class="cs-keyword">string</span>, <span class="cs-type">ComponentValue</span>&gt;&gt; <span class="cs-variable">fields</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1531,7 +1533,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_S16_" data-uid="Wasmtime.Components.ComponentValue.S16*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_S16_" data-uid="Wasmtime.Components.ComponentValue.S16*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_S16_System_Int16_" data-uid="Wasmtime.Components.ComponentValue.S16(System.Int16)">
     <span dir="auto">S16(short)</span>
@@ -1543,7 +1545,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> S16</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">short</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">S16</span>(<span class="cs-keyword">short</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1570,7 +1572,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_S32_" data-uid="Wasmtime.Components.ComponentValue.S32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_S32_" data-uid="Wasmtime.Components.ComponentValue.S32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_S32_System_Int32_" data-uid="Wasmtime.Components.ComponentValue.S32(System.Int32)">
     <span dir="auto">S32(int)</span>
@@ -1582,7 +1584,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> S32</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">S32</span>(<span class="cs-keyword">int</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1609,7 +1611,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_S64_" data-uid="Wasmtime.Components.ComponentValue.S64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_S64_" data-uid="Wasmtime.Components.ComponentValue.S64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_S64_System_Int64_" data-uid="Wasmtime.Components.ComponentValue.S64(System.Int64)">
     <span dir="auto">S64(long)</span>
@@ -1621,7 +1623,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> S64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">S64</span>(<span class="cs-keyword">long</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1648,7 +1650,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_S8_" data-uid="Wasmtime.Components.ComponentValue.S8*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_S8_" data-uid="Wasmtime.Components.ComponentValue.S8*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_S8_System_SByte_" data-uid="Wasmtime.Components.ComponentValue.S8(System.SByte)">
     <span dir="auto">S8(sbyte)</span>
@@ -1660,7 +1662,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> S8</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">sbyte</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">S8</span>(<span class="cs-keyword">sbyte</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1687,7 +1689,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Some_" data-uid="Wasmtime.Components.ComponentValue.Some*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Some_" data-uid="Wasmtime.Components.ComponentValue.Some*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Some_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Some(Wasmtime.Components.ComponentValue)">
     <span dir="auto">Some(ComponentValue)</span>
@@ -1699,7 +1701,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Some</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Some</span>(<span class="cs-type">ComponentValue</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1732,7 +1734,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_String_" data-uid="Wasmtime.Components.ComponentValue.String*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_String_" data-uid="Wasmtime.Components.ComponentValue.String*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_String_System_String_" data-uid="Wasmtime.Components.ComponentValue.String(System.String)">
     <span dir="auto">String(string)</span>
@@ -1744,7 +1746,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> String</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">String</span>(<span class="cs-keyword">string</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1777,7 +1779,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_ToString_" data-uid="Wasmtime.Components.ComponentValue.ToString*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_ToString_" data-uid="Wasmtime.Components.ComponentValue.ToString*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_ToString" data-uid="Wasmtime.Components.ComponentValue.ToString">
     <span dir="auto">ToString()</span>
@@ -1789,7 +1791,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> override</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> ToString</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">override</span> <span class="cs-keyword">string</span> <span class="cs-function">ToString</span>()</code></pre>
   </div>
 
 
@@ -1810,7 +1812,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_TryGetField_" data-uid="Wasmtime.Components.ComponentValue.TryGetField*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_TryGetField_" data-uid="Wasmtime.Components.ComponentValue.TryGetField*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_TryGetField_System_String_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.TryGetField(System.String,Wasmtime.Components.ComponentValue@)">
     <span dir="auto">TryGetField(string, out ComponentValue?)</span>
@@ -1822,7 +1824,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1pcyq4"> TryGetField</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">out</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-function">TryGetField</span>(<span class="cs-keyword">string</span> <span class="cs-variable">name</span>, <span class="cs-keyword">out</span> <span class="cs-type">ComponentValue</span>? <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1858,7 +1860,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Tuple_" data-uid="Wasmtime.Components.ComponentValue.Tuple*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Tuple_" data-uid="Wasmtime.Components.ComponentValue.Tuple*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Tuple_System_Collections_Generic_IReadOnlyList_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.Tuple(System.Collections.Generic.IReadOnlyList{Wasmtime.Components.ComponentValue})">
     <span dir="auto">Tuple(IReadOnlyList&lt;ComponentValue&gt;)</span>
@@ -1870,7 +1872,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Tuple</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">items</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Tuple</span>(<span class="cs-type">IReadOnlyList</span>&lt;<span class="cs-type">ComponentValue</span>&gt; <span class="cs-variable">items</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1903,7 +1905,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_U16_" data-uid="Wasmtime.Components.ComponentValue.U16*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_U16_" data-uid="Wasmtime.Components.ComponentValue.U16*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_U16_System_UInt16_" data-uid="Wasmtime.Components.ComponentValue.U16(System.UInt16)">
     <span dir="auto">U16(ushort)</span>
@@ -1915,7 +1917,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> U16</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ushort</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">U16</span>(<span class="cs-keyword">ushort</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1942,7 +1944,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_U32_" data-uid="Wasmtime.Components.ComponentValue.U32*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_U32_" data-uid="Wasmtime.Components.ComponentValue.U32*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_U32_System_UInt32_" data-uid="Wasmtime.Components.ComponentValue.U32(System.UInt32)">
     <span dir="auto">U32(uint)</span>
@@ -1954,7 +1956,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> U32</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">U32</span>(<span class="cs-keyword">uint</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1981,7 +1983,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_U64_" data-uid="Wasmtime.Components.ComponentValue.U64*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_U64_" data-uid="Wasmtime.Components.ComponentValue.U64*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_U64_System_UInt64_" data-uid="Wasmtime.Components.ComponentValue.U64(System.UInt64)">
     <span dir="auto">U64(ulong)</span>
@@ -1993,7 +1995,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> U64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">U64</span>(<span class="cs-keyword">ulong</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -2020,7 +2022,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_U8_" data-uid="Wasmtime.Components.ComponentValue.U8*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_U8_" data-uid="Wasmtime.Components.ComponentValue.U8*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_U8_System_Byte_" data-uid="Wasmtime.Components.ComponentValue.U8(System.Byte)">
     <span dir="auto">U8(byte)</span>
@@ -2032,7 +2034,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> U8</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">U8</span>(<span class="cs-keyword">byte</span> <span class="cs-variable">value</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -2059,7 +2061,7 @@ or <code>null</code> when there is none.</p>
 
 
 
-  <a id="Wasmtime_Components_ComponentValue_Variant_" data-uid="Wasmtime.Components.ComponentValue.Variant*" data-overload=""></a>
+  <a id="Wasmtime_Components_ComponentValue_Variant_" data-uid="Wasmtime.Components.ComponentValue.Variant*" data-overload></a>
 
   <h3 id="Wasmtime_Components_ComponentValue_Variant_System_String_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Variant(System.String,Wasmtime.Components.ComponentValue)">
     <span dir="auto">Variant(string, ComponentValue?)</span>
@@ -2071,7 +2073,7 @@ or <code>null</code> when there is none.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> ComponentValue</span><span class="__shiki_1pcyq4"> Variant</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> caseName</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ComponentValue</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-type">ComponentValue</span> <span class="cs-function">Variant</span>(<span class="cs-keyword">string</span> <span class="cs-variable">caseName</span>, <span class="cs-type">ComponentValue</span>? <span class="cs-variable">value</span> = <span class="cs-keyword">null</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -2109,11 +2111,10 @@ or <code>null</code> when there is none.</p>
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

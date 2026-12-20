@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class WasmtimeException | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,8 +102,8 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_21fdqs">[</span><span class="__shiki_mswuar">Serializable</span><span class="__shiki_21fdqs">]</span></span>
-<span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> WasmtimeException</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">Exception</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ISerializable</span></span></code></pre>
+    <pre><code class="nohighlight hljs">[<span class="cs-type">Serializable</span>]
+<span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">WasmtimeException</span> : <span class="cs-type">Exception</span>, <span class="cs-type">ISerializable</span></code></pre>
   </div>
 
 
@@ -195,7 +197,7 @@
 </h2>
 
 
-  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_WasmtimeException__ctor" data-uid="Wasmtime.WasmtimeException.#ctor">
     <span dir="auto">WasmtimeException()</span>
@@ -207,7 +209,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> WasmtimeException</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">WasmtimeException</span>()</code></pre>
   </div>
 
 
@@ -222,7 +224,7 @@
 
 
 
-  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_WasmtimeException__ctor_System_String_" data-uid="Wasmtime.WasmtimeException.#ctor(System.String)">
     <span dir="auto">WasmtimeException(string)</span>
@@ -234,7 +236,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> WasmtimeException</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> message</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">WasmtimeException</span>(<span class="cs-keyword">string</span> <span class="cs-variable">message</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -255,7 +257,7 @@
 
 
 
-  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_WasmtimeException__ctor_" data-uid="Wasmtime.WasmtimeException.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_WasmtimeException__ctor_System_String_System_Exception_" data-uid="Wasmtime.WasmtimeException.#ctor(System.String,System.Exception)">
     <span dir="auto">WasmtimeException(string, Exception?)</span>
@@ -267,7 +269,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> WasmtimeException</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> message</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Exception</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">inner</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">WasmtimeException</span>(<span class="cs-keyword">string</span> <span class="cs-variable">message</span>, <span class="cs-variable">Exception</span>? <span class="cs-variable">inner</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -294,7 +296,7 @@
 </h2>
 
 
-  <a id="Wasmtime_WasmtimeException_ExitCode_" data-uid="Wasmtime.WasmtimeException.ExitCode*" data-overload=""></a>
+  <a id="Wasmtime_WasmtimeException_ExitCode_" data-uid="Wasmtime.WasmtimeException.ExitCode*" data-overload></a>
 
   <h3 id="Wasmtime_WasmtimeException_ExitCode" data-uid="Wasmtime.WasmtimeException.ExitCode">
     <span dir="auto">ExitCode</span>
@@ -307,7 +309,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">ExitCode</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">int</span>? <span class="cs-variable">ExitCode</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -327,7 +329,7 @@
 
 
 
-  <a id="Wasmtime_WasmtimeException_Frames_" data-uid="Wasmtime.WasmtimeException.Frames*" data-overload=""></a>
+  <a id="Wasmtime_WasmtimeException_Frames_" data-uid="Wasmtime.WasmtimeException.Frames*" data-overload></a>
 
   <h3 id="Wasmtime_WasmtimeException_Frames" data-uid="Wasmtime.WasmtimeException.Frames">
     <span dir="auto">Frames</span>
@@ -339,7 +341,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> IReadOnlyList</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_1mdqd5">TrapFrame</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1mdqd5">Frames</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-variable">IReadOnlyList</span>&lt;<span class="cs-variable">TrapFrame</span>&gt;? <span class="cs-variable">Frames</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -367,11 +369,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

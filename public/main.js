@@ -74,7 +74,7 @@ function configureHljs(hljs) {
     { match: /\b(?:component|instance|core|alias|canon|lift|lower|instantiate|with|declare)\b/, scope: 'keyword' },
     { match: /\b(?:funcref|externref|string)\b/, scope: 'type' },
   );
-  for (const module of article.querySelectorAll('.shiki .language-wasm')) {
+  for (const module of article.querySelectorAll('span.language-wasm')) {
     hljs.highlightElement(module);
   }
 }

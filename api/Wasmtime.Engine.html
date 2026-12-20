@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Class Engine | Wasmtime for .NET</title>
@@ -8,8 +10,8 @@
   <meta name="docfx:rel" content="../">
   <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
   <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
-  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../public/main.css">
   <link rel="stylesheet" href="../public/api.css">
   <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
@@ -25,22 +27,22 @@
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap top">
-      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
       </button>
       <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
       <nav aria-label="Main">
         <a href="../index.html">Guide</a>
         <a href="../api/index.html" aria-current="true">API reference</a>
       </nav>
-      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
         <span>Search docs</span><kbd aria-hidden="true">/</kbd>
       </button>
       <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
-      <button id="theme" aria-label="Dark mode" disabled="">
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
       </button>
     </div>
   </header>
@@ -100,7 +102,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Engine</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">class</span> <span class="cs-type">Engine</span> : <span class="cs-type">IDisposable</span></code></pre>
   </div>
 
 
@@ -157,7 +159,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Engine__ctor_" data-uid="Wasmtime.Engine.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Engine__ctor_" data-uid="Wasmtime.Engine.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Engine__ctor" data-uid="Wasmtime.Engine.#ctor">
     <span dir="auto">Engine()</span>
@@ -169,7 +171,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Engine</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Engine</span>()</code></pre>
   </div>
 
 
@@ -184,7 +186,7 @@
 
 
 
-  <a id="Wasmtime_Engine__ctor_" data-uid="Wasmtime.Engine.#ctor*" data-overload=""></a>
+  <a id="Wasmtime_Engine__ctor_" data-uid="Wasmtime.Engine.#ctor*" data-overload></a>
 
   <h3 id="Wasmtime_Engine__ctor_Wasmtime_Config_" data-uid="Wasmtime.Engine.#ctor(Wasmtime.Config)">
     <span dir="auto">Engine(Config)</span>
@@ -196,7 +198,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Engine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Config</span><span class="__shiki_1mdqd5"> config</span><span class="__shiki_21fdqs">)</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-function">Engine</span>(<span class="cs-variable">Config</span> <span class="cs-variable">config</span>)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -230,7 +232,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Engine_IsPulleyInterpreter_" data-uid="Wasmtime.Engine.IsPulleyInterpreter*" data-overload=""></a>
+  <a id="Wasmtime_Engine_IsPulleyInterpreter_" data-uid="Wasmtime.Engine.IsPulleyInterpreter*" data-overload></a>
 
   <h3 id="Wasmtime_Engine_IsPulleyInterpreter" data-uid="Wasmtime.Engine.IsPulleyInterpreter">
     <span dir="auto">IsPulleyInterpreter</span>
@@ -242,7 +244,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> IsPulleyInterpreter</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">bool</span> <span class="cs-variable">IsPulleyInterpreter</span> { <span class="cs-variable">get</span>; }</code></pre>
   </div>
 
 
@@ -266,7 +268,7 @@
 </h2>
 
 
-  <a id="Wasmtime_Engine_Dispose_" data-uid="Wasmtime.Engine.Dispose*" data-overload=""></a>
+  <a id="Wasmtime_Engine_Dispose_" data-uid="Wasmtime.Engine.Dispose*" data-overload></a>
 
   <h3 id="Wasmtime_Engine_Dispose" data-uid="Wasmtime.Engine.Dispose">
     <span dir="auto">Dispose()</span>
@@ -278,7 +280,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">Dispose</span>()</code></pre>
   </div>
 
 
@@ -293,7 +295,7 @@
 
 
 
-  <a id="Wasmtime_Engine_IncrementEpoch_" data-uid="Wasmtime.Engine.IncrementEpoch*" data-overload=""></a>
+  <a id="Wasmtime_Engine_IncrementEpoch_" data-uid="Wasmtime.Engine.IncrementEpoch*" data-overload></a>
 
   <h3 id="Wasmtime_Engine_IncrementEpoch" data-uid="Wasmtime.Engine.IncrementEpoch">
     <span dir="auto">IncrementEpoch()</span>
@@ -305,7 +307,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> IncrementEpoch</span><span class="__shiki_21fdqs">()</span></span></code></pre>
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">void</span> <span class="cs-function">IncrementEpoch</span>()</code></pre>
   </div>
 
 
@@ -328,11 +330,10 @@
   </dialog>
   <dialog id="lookup" aria-label="Search documentation">
     <form method="dialog">
-      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
       <button>Esc</button>
     </form>
     <div id="results"></div>
   </dialog>
-
-
-</body></html>
+</body>
+</html>

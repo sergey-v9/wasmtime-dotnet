@@ -1,6 +1,6 @@
 - name: Guide
-  href: articles/toc.yml
+  href: articles/
   homepage: index.md
 - name: API reference
-  href: api/toc.yml
+  href: api/
   homepage: api/index.md

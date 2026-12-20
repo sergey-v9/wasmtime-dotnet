@@ -14,17 +14,13 @@ dotnet add package Wasmtime
 
 Replace `Program.cs` with the code below. It defines a Wasm module in a C# raw string, then calls the module's `add` function.
 
+<div class="filename">Program.cs</div>
+
 [!code-csharp[](../examples/add/Program.cs)]
 
 Run the program with `dotnet run`. You should see the sum of 40 and 2.
 
 [!code-text[](../examples/add/output.txt)]
-
-The first two type arguments to [GetFunction](xref:Wasmtime.Instance.GetFunction``3(System.String)) describe the inputs. The last one describes the return value.
-
-## Call back into C\#
-
-A module can also import a function from its host. [Define a C# callback](articles/intro.md) and call it from WebAssembly, or see how to [read a string from guest memory](articles/memory.md).
 
 <div class="used">
 
@@ -37,3 +33,9 @@ A module can also import a function from its host. [Define a C# callback](articl
 - [Instance.GetFunction](xref:Wasmtime.Instance.GetFunction``3(System.String))
 
 </div>
+
+The first two type arguments to [GetFunction](xref:Wasmtime.Instance.GetFunction``3(System.String)) describe the inputs. The last one describes the return value.
+
+## Call back into C\#
+
+A module can also import a function from its host. [Define a C# callback](articles/intro.md) and call it from WebAssembly, or see how to [read a string from guest memory](articles/memory.md).

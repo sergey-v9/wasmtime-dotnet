@@ -92,7 +92,7 @@ export function initSearch() {
     }
   }
 
-  button.hidden = false;
+  button.disabled = false;
   button.onclick = () => {
     input.value = '';
     dialog.showModal();

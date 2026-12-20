@@ -3,18 +3,11 @@ import { initSearch } from './search.js';
 const article = document.querySelector('article');
 const main = document.querySelector('main');
 const topics = document.querySelector('#topics');
-const outline = document.querySelector('#outline');
-
-function element(tag, text) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  return node;
-}
 
 function navigation() {
   const drawer = document.querySelector('#drawer');
   const menu = document.querySelector('#menu');
-  menu.hidden = false;
+  menu.disabled = false;
   menu.onclick = () => {
     drawer.append(topics);
     drawer.showModal();
@@ -26,7 +19,7 @@ function navigation() {
 
   const theme = document.querySelector('#theme');
   const root = document.documentElement;
-  theme.hidden = false;
+  theme.disabled = false;
   theme.setAttribute('aria-pressed', root.dataset.bsTheme === 'dark');
   theme.onclick = () => {
     const dark = root.dataset.bsTheme !== 'dark';
@@ -36,27 +29,11 @@ function navigation() {
   };
 }
 
-async function guideNavigation() {
-  const toc = new URL('../articles/toc.json', import.meta.url);
-  const response = await fetch(toc);
-  if (!response.ok) return;
-  const { items } = await response.json();
-  const links = [];
-  const content = document.createDocumentFragment();
-  for (const section of items) {
-    content.append(element('h2', section.name));
-    for (const item of section.items) {
-      const link = element('a', item.name);
-      link.href = new URL(item.href, toc);
-      content.append(link);
-      links.push(link);
-    }
-  }
-  document.querySelector('#guide').replaceChildren(content);
-
+function guideNavigation() {
+  const links = [...document.querySelectorAll('#guide a')];
   const index = links.findIndex(isCurrent);
   if (index <= 0) return;
-  const pager = element('nav');
+  const pager = document.createElement('nav');
   pager.className = 'pager';
   pager.setAttribute('aria-label', 'Adjacent pages');
   const next = links[index + 1] || document.querySelector('header nav a:last-child');
@@ -73,39 +50,10 @@ function markCurrentPage() {
   if (current) current.setAttribute('aria-current', 'page');
 }
 
-function sectionLinks() {
-  const headings = [...article.querySelectorAll(
-    ':scope > h2[id], :scope > h3[id]:not([data-uid]), .api-overloads > h3, .sample-files h2'
-  )];
-  if (!headings.length) return;
-  const links = headings.map(heading => {
-    const link = element('a', heading.textContent.trim());
-    link.href = '#' + heading.id;
-    return link;
-  });
-  outline.append(element('h2', 'On this page'), ...links);
-  if (article.querySelector('.sample-files')) article.prepend(outline);
-  function update() {
-    const last = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const active = last ? headings.length - 1 : Math.max(0,
-      headings.findLastIndex(h => h.getBoundingClientRect().top <= 110));
-    links.forEach((link, index) => {
-      if (index === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-}
-
 // Match the links in the overview to the sample, even if its line numbers change.
 function overview(used) {
   const code = article.querySelector('code.lang-csharp');
   const source = code.textContent.split('\n');
-  const title = element('div', 'Program.cs');
-  title.className = 'filename';
-  code.parentElement.before(title);
-  code.parentElement.classList.add('listing');
   for (const link of used.querySelectorAll('a')) {
     const name = link.textContent.split('.').pop();
     const line = source.findIndex(value => value.includes(name));
@@ -115,26 +63,48 @@ function overview(used) {
     link.onmouseenter = link.onfocus = show;
     link.onmouseleave = link.onblur = clear;
   }
-  const wide = matchMedia('(min-width: 1191px)');
-  const place = () => (wide.matches ? outline : article).append(used);
-  wide.onchange = place;
-  place();
 }
 
-// DocFX's modern template supplies highlighting, copy buttons and the search index.
+// Extend the grammars bundled with DocFX. Keep the built-in rules for strings,
+// comments and declarations, and distinguish calls from other member accesses.
+function configureHljs(hljs) {
+  const csharp = hljs.getLanguage('csharp');
+  csharp.contains.unshift({
+    begin: /"""(?=\s*\((?:module|component)\b)/,
+    end: /"""/,
+    excludeBegin: true,
+    excludeEnd: true,
+    subLanguage: 'wasm',
+  });
+  csharp.contains.push(
+    { match: [/\./, /\w+(?=\s*(?:<[^;(){}]*>)?\s*\()/], scope: { 2: 'title.function' } },
+    { match: [/\./, /[A-Z]\w*/], scope: { 2: 'property' } },
+    { match: /\b[A-Z]\w*\b/, scope: 'type' },
+    { match: /=>|[-+*/%!=<>?&|]+/, scope: 'operator' },
+  );
+
+  const wasm = hljs.getLanguage('wasm');
+  wasm.contains.unshift(
+    { match: /\$[^\s()]+/, scope: 'variable' },
+    { match: /\b(?:i32|i64|f32|f64|local|global|table|memory|ref)\.\w+/, scope: 'built_in' },
+    { match: /\b(?:component|instance|core|alias|canon|lift|lower|instantiate|with|declare)\b/, scope: 'keyword' },
+    { match: /\b(?:funcref|externref|string)\b/, scope: 'type' },
+  );
+}
+
 export default {
+  configureHljs,
   start() {
     navigation();
     initSearch();
+    markCurrentPage();
     if (main.classList.contains('api')) {
-      markCurrentPage();
       // DocFX otherwise inserts anchor links inside the interactive summaries.
       for (const heading of article.querySelectorAll('h3[data-uid]')) heading.classList.add('no-anchor');
-      import('./api.js').then(({ initApi }) => initApi(article)).then(sectionLinks);
+      import('./api.js').then(({ initApi }) => initApi(article));
       return;
     }
-    guideNavigation().then(markCurrentPage).catch(console.error);
-    sectionLinks();
+    guideNavigation();
     const used = article.querySelector('.used');
     if (used) overview(used);
   },

@@ -1,0 +1,41 @@
+/* The project has no logo of its own; hide the default docfx one. */
+#logo {
+  display: none;
+}
+
+/* The install command on the landing page: set it off from the tinted
+   background and keep its copy button visible. */
+.install pre {
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+}
+
+@media (min-width: 768px) {
+  .install pre {
+    font-size: 1rem;
+  }
+}
+
+/* Leave room for the copy button so it never covers the command. */
+.install pre code.hljs {
+  background-color: transparent;
+  padding-right: 3rem;
+}
+
+.install pre > .code-action {
+  display: block;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* The link cards on the landing page: show that they can be clicked. */
+.home-cards .card {
+  transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+
+.home-cards .card:hover,
+.home-cards .card:focus-within {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--bs-primary-border-subtle);
+}

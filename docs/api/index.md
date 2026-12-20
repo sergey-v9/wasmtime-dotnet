@@ -1,7 +1,6 @@
-# .NET embedding of Wasmtime
+# API reference
 
-This is the [.NET API](https://github.com/bytecodealliance/wasmtime-dotnet) for [Wasmtime](https://github.com/bytecodealliance/wasmtime).
+The API is in two namespaces:
 
-See the [documentation](/api/Wasmtime.html) for the various .NET classes.
-
-See the [introduction](/articles/intro.html) for a simple walkthrough of using the .NET embedding for Wasmtime.
+- [Wasmtime](Wasmtime.yml) has the engine, modules, stores, linkers and everything else for core WebAssembly.
+- [Wasmtime.Components](Wasmtime.Components.yml) has the types for the component model.

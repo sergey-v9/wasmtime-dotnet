@@ -50,8 +50,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
-            Wasmtime for .NET
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
+            Wasmtime 51.0.2 for .NET
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -95,7 +95,7 @@
 
 <p>Fuel is a way to stop a guest that runs for too long. When fuel consumption is on, the guest burns fuel as it runs and traps when the store has none left.</p>
 <p>Turn it on with <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithFuelConsumption_System_Boolean_">WithFuelConsumption(bool)</a> and give the store some fuel through <a class="xref" href="../api/Wasmtime.Store.html#Wasmtime_Store_Fuel">Fuel</a>. A host function can also charge for its own work through <a class="xref" href="../api/Wasmtime.Caller.html#Wasmtime_Caller_Fuel">Fuel</a>.</p>
-<p>Here the host charges 1000 units of fuel for each call. The store starts with 5000 and the guest's own instructions use a little as well, so the fifth call fails.</p>
+<p>Here the host charges fuel for each call, and the last call fails because the store doesn't have enough left.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">(module
   (import &quot;&quot; &quot;expensive&quot; (func $.expensive))
@@ -156,15 +156,6 @@ catch (WasmtimeException ex)
     Console.WriteLine(&quot;Exception caught with the following message:&quot;);
     Console.WriteLine(ex.Message);
 }
-</code></pre><h2 id="output">Output</h2>
-<pre><code class="lang-text">Added 5000 units of fuel
-Called an expensive function which consumed 1000 fuel. 3998 units of fuel remaining.
-Called an expensive function which consumed 1000 fuel. 2996 units of fuel remaining.
-Called an expensive function which consumed 1000 fuel. 1994 units of fuel remaining.
-Called an expensive function which consumed 1000 fuel. 992 units of fuel remaining.
-Calling the expensive function one more time, which will throw an exception.
-Exception caught with the following message:
-...
 </code></pre>
 <p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/consumefuel">examples/consumefuel</a>.</p>
 
@@ -188,7 +179,7 @@ Exception caught with the following message:
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          Documentation for Wasmtime 51.0.2
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>

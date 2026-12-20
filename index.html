@@ -50,8 +50,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="index.html">
-            <img id="logo" class="svg" src="logo.svg" alt="Wasmtime for .NET">
-            Wasmtime for .NET
+            <img id="logo" class="svg" src="logo.svg" alt="Wasmtime 51.0.2 for .NET">
+            Wasmtime 51.0.2 for .NET
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -82,7 +82,6 @@
 <p><a href="https://github.com/bytecodealliance/wasmtime">Wasmtime</a> is a standalone runtime for <a href="https://webassembly.org/">WebAssembly</a>. This package lets .NET code load WebAssembly modules and components and call them in-process.</p>
 <pre><code class="lang-text">dotnet add package Wasmtime
 </code></pre>
-<p>The package targets .NET Standard 2.0, .NET Standard 2.1 and .NET 10, and includes Wasmtime for Windows, Linux and macOS on x64 and Arm64.</p>
 <h2 id="a-first-look">A first look</h2>
 <pre><code class="lang-csharp">using System;
 using Wasmtime;
@@ -112,7 +111,7 @@ run();
 <ul>
 <li><a href="articles/intro.html">Getting started</a> walks through loading a module, giving it a host function and calling it.</li>
 <li><a href="articles/concepts.html">How it fits together</a> explains engines, modules, stores, linkers and instances, and which of them can be shared between threads.</li>
-<li><a href="articles/memory.html">Examples</a> are short programs for memory, globals, tables, references, store data, fuel and components.</li>
+<li><a href="articles/memory.html">Examples</a> are short programs, one for each feature.</li>
 <li>The <a href="api/Wasmtime.html">API reference</a> lists every public type in the package.</li>
 </ul>
 
@@ -136,7 +135,7 @@ run();
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          Documentation for Wasmtime 51.0.2
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>

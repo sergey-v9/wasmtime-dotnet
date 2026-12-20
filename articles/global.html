@@ -50,8 +50,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
-            Wasmtime for .NET
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
+            Wasmtime 51.0.2 for .NET
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -93,7 +93,7 @@
         <article data-uid="">
 <h1 id="globals">Globals</h1>
 
-<p>The host can create a <a class="xref" href="../api/Wasmtime.Global.html">Global</a> and give it to a module as an import. Here the guest doubles a mutable global in a loop and calls back into the host, which prints the value each time.</p>
+<p>The host can create a <a class="xref" href="../api/Wasmtime.Global.html">Global</a> and give it to a module as an import. Here the guest changes a mutable global in a loop and calls back into the host, which prints the value each time.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">(module
   (import &quot;&quot; &quot;print_global&quot; (func $.print_global))
@@ -149,12 +149,6 @@ if (run is null)
 }
 
 run(20);
-</code></pre><h2 id="output">Output</h2>
-<pre><code class="lang-text">The value of the global is: 1.
-The value of the global is: 2.
-The value of the global is: 4.
-...
-The value of the global is: 1048576.
 </code></pre>
 <p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/global">examples/global</a>.</p>
 
@@ -178,7 +172,7 @@ The value of the global is: 1048576.
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          Documentation for Wasmtime 51.0.2
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>

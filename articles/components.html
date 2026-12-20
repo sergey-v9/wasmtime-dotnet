@@ -50,8 +50,8 @@
       <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
         <div class="container-xxl flex-nowrap">
           <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
-            Wasmtime for .NET
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
+            Wasmtime 51.0.2 for .NET
           </a>
           <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-three-dots"></i>
@@ -94,7 +94,7 @@
 <h1 id="components">Components</h1>
 
 <p>The types in <a class="xref" href="../api/Wasmtime.Components.html">Wasmtime.Components</a> load and call WebAssembly components.</p>
-<p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. <code>name</code> returns a string, and <code>greet</code> takes one and returns one. The host defines <code>name</code> on a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
+<p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. The host defines <code>name</code> on a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">;; A component that combines a caller-provided string with a host-provided name.
 ;;
@@ -210,8 +210,6 @@ if (greet is null)
 }
 
 Console.WriteLine(greet.Call(ComponentValue.String(&quot;Wasmtime&quot;))!.AsString());
-</code></pre><h2 id="output">Output</h2>
-<pre><code class="lang-text">hello, Wasmtime from WebAssembly
 </code></pre>
 <p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/component">examples/component</a>.</p>
 
@@ -235,7 +233,7 @@ Console.WriteLine(greet.Call(ComponentValue.String(&quot;Wasmtime&quot;))!.AsStr
     <footer class="border-top text-secondary">
       <div class="container-xxl">
         <div class="flex-fill">
-          Documentation for Wasmtime 51.0.2
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
         </div>
       </div>
     </footer>

@@ -156,6 +156,20 @@ catch (WasmtimeException ex)
     Console.WriteLine(&quot;Exception caught with the following message:&quot;);
     Console.WriteLine(ex.Message);
 }
+</code></pre><h2 id="output">Output</h2>
+<pre><code class="lang-text">Added 5000 units of fuel
+Called an expensive function which consumed 1000 fuel. 3998 units of fuel remaining.
+Called an expensive function which consumed 1000 fuel. 2996 units of fuel remaining.
+Called an expensive function which consumed 1000 fuel. 1994 units of fuel remaining.
+Called an expensive function which consumed 1000 fuel. 992 units of fuel remaining.
+Calling the expensive function one more time, which will throw an exception.
+Exception caught with the following message:
+error while executing at wasm backtrace:
+    0:     0x36 - &lt;unknown&gt;!expensive
+
+Caused by:
+    Arithmetic operation resulted in an overflow.
+
 </code></pre>
 <p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/consumefuel">examples/consumefuel</a>.</p>
 

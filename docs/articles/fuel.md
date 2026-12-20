@@ -14,4 +14,8 @@ Here the host function takes 1000 units of fuel on each call. When less than tha
 
 [!code-csharp[](../../examples/consumefuel/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/consumefuel/output.txt)]
+
 The program is in the repository as [examples/consumefuel](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/consumefuel).

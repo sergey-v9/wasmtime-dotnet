@@ -12,4 +12,8 @@ Only reference types can be passed this way. To pass a struct, box it and use `o
 
 [!code-csharp[](../../examples/externref/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/externref/output.txt)]
+
 The program is in the repository as [examples/externref](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/externref).

@@ -120,6 +120,12 @@ Use `dotnet` to run the unit tests:
 $ dotnet test Wasmtime.sln
 ```
 
+### Running the examples
+
+Each example in `examples/` has an `output.txt` with what it prints. CI runs the
+examples and fails if the output differs, so update the file when an example's
+output changes. The documentation shows it too.
+
 ### Building the documentation
 
 The documentation site is built with [docfx](https://dotnet.github.io/docfx/):

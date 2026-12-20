@@ -10,4 +10,8 @@ A <xref:Wasmtime.Table> holds references, such as references to functions. Here 
 
 [!code-csharp[](../../examples/table/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/table/output.txt)]
+
 The program is in the repository as [examples/table](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/table).

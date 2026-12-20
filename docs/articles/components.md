@@ -12,4 +12,8 @@ This component imports a `name` function from the host and exports a `greet` fun
 
 [!code-csharp[](../../examples/component/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/component/output.txt)]
+
 The program is in the repository as [examples/component](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/component).

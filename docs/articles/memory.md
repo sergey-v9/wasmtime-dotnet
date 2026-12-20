@@ -10,4 +10,8 @@ A host function reaches the memory of the instance that called it through <xref:
 
 [!code-csharp[](../../examples/memory/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/memory/output.txt)]
+
 The program is in the repository as [examples/memory](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/memory).

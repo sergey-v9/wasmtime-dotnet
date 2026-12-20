@@ -10,4 +10,8 @@ Functions can be passed as values in both directions. Here the host hands the gu
 
 [!code-csharp[](../../examples/funcref/Program.cs)]
 
+## Output
+
+[!code-text[](../../examples/funcref/output.txt)]
+
 The program is in the repository as [examples/funcref](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/funcref).

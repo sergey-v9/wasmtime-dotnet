@@ -43,6 +43,8 @@ An <xref:Wasmtime.Engine> holds the compiler settings and is shared by everythin
 dotnet run
 ```
 
-This prints the message from the host function.
+It prints:
+
+[!code-text[](../../examples/hello/output.txt)]
 
 The same program is in the repository as [examples/hello](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/hello).

@@ -131,14 +131,19 @@ output changes. The documentation shows it too.
 The documentation site is built with [docfx](https://dotnet.github.io/docfx/):
 
 ```
-$ dotnet tool install --global docfx
+$ dotnet tool install --global docfx --version 2.82.0
 $ docfx docs/docfx.json --serve
 ```
 
 This will build the site into `docs/_site` and serve it at
 `http://localhost:8080`.
 
-The `Docs` workflow publishes the site when a release is tagged.
+Edit the guide in `docs/articles` and the API comments in `src`. The template
+in `docs/template` extends DocFX's modern template. The examples on the site
+come from the same source and output files that CI checks.
+
+The `Docs` workflow uploads the built site as the `site` artifact on pull
+requests and publishes it when a release is tagged.
 
 ### Creating the NuGet package
 

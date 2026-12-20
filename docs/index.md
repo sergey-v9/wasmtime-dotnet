@@ -1,59 +1,39 @@
----
-_disableAffix: true
----
-
-<div class="p-4 p-md-5 pb-md-4 mb-5 bg-body-tertiary rounded-3 text-center">
-
 # Wasmtime for .NET
 
-<p class="lead">Run WebAssembly modules and components inside your .NET application, with the <a href="https://github.com/bytecodealliance/wasmtime">Wasmtime</a> runtime.</p>
+Run WebAssembly modules and components from C#. The [NuGet package](https://www.nuget.org/packages/Wasmtime) includes the native Wasmtime runtime.
 
-<div class="install col-md-7 col-lg-5 mx-auto mt-4 text-start">
+## Installation
+
+Run this command in your .NET console project.
 
 ```text
 dotnet add package Wasmtime
 ```
 
-</div>
+## Call a Wasm function
 
-</div>
+Replace `Program.cs` with the code below. It defines a Wasm module in a C# raw string, then calls the module's `add` function.
 
-<div class="home-cards row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-5">
-<div class="col"><div class="card h-100"><div class="card-body">
-<h5 class="card-title"><i class="bi bi-play-circle me-2"></i>Getting started</h5>
-<p class="card-text">Load a module, give it a host function and call it.</p>
-<a class="stretched-link" href="articles/intro.md" aria-label="Getting started"></a>
-</div></div></div>
-<div class="col"><div class="card h-100"><div class="card-body">
-<h5 class="card-title"><i class="bi bi-diagram-3 me-2"></i>How it fits together</h5>
-<p class="card-text">Engines, modules, stores, linkers and instances, and which of them can be shared between threads.</p>
-<a class="stretched-link" href="articles/concepts.md" aria-label="How it fits together"></a>
-</div></div></div>
-<div class="col"><div class="card h-100"><div class="card-body">
-<h5 class="card-title"><i class="bi bi-code-slash me-2"></i>Examples</h5>
-<p class="card-text">Short programs that each show one feature.</p>
-<a class="stretched-link" href="articles/memory.md" aria-label="Examples"></a>
-</div></div></div>
-<div class="col"><div class="card h-100"><div class="card-body">
-<h5 class="card-title"><i class="bi bi-book me-2"></i>API reference</h5>
-<p class="card-text">Every public type in the package.</p>
-<a class="stretched-link" href="api/Wasmtime.yml" aria-label="API reference"></a>
-</div></div></div>
-</div>
+[!code-csharp[](../examples/add/Program.cs)]
 
-## A first look
+Run the program with `dotnet run`. You should see the sum of 40 and 2.
 
-A WebAssembly module imports a `hello` function and exports `run`. The host defines `hello` in C# and calls `run`.
+[!code-text[](../examples/add/output.txt)]
 
-<div class="row g-4">
-<div class="col-lg-5">
+The first two type arguments to [GetFunction](xref:Wasmtime.Instance.GetFunction``3(System.String)) describe the inputs. The last one describes the return value.
 
-[!code-wasm[](../examples/hello/hello.wat)]
+## Call back into C\#
 
-</div>
-<div class="col-lg-7">
+A module can also import a function from its host. [Define a C# callback](articles/intro.md) and call it from WebAssembly, or see how to [read a string from guest memory](articles/memory.md).
 
-[!code-csharp[](../examples/hello/Program.cs)]
+<div class="used">
 
-</div>
+## Types and methods
+
+- [Engine](xref:Wasmtime.Engine)
+- [Store](xref:Wasmtime.Store)
+- [Module.FromText](xref:Wasmtime.Module.FromText(Wasmtime.Engine,System.String,System.String))
+- [Instance](xref:Wasmtime.Instance)
+- [Instance.GetFunction](xref:Wasmtime.Instance.GetFunction``3(System.String))
+
 </div>

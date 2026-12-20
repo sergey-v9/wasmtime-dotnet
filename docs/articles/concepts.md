@@ -1,17 +1,8 @@
 # How it fits together
 
-These types do most of the work.
+A module holds compiled code. An instance connects that code to the memory, functions and other state it uses when it runs.
 
-```mermaid
-flowchart LR
-    Config --> Engine
-    Engine --> Module
-    Engine --> Linker
-    Engine --> Store
-    Module --> Instance
-    Linker --> Instance
-    Store --> Instance
-```
+## From engine to instance
 
 - An <xref:Wasmtime.Engine> compiles and runs WebAssembly. It is created from a <xref:Wasmtime.Config>, and one engine per process is usually enough.
 - A <xref:Wasmtime.Module> is compiled WebAssembly code. Compiling is the expensive step, so keep the module and instantiate it as often as you need. A compiled module can also be saved with `Serialize` and loaded again with `Deserialize`.
@@ -31,7 +22,7 @@ So a host that handles many requests can share one engine and one compiled modul
 
 A package has the same version number as the Wasmtime release it contains. A new major version of Wasmtime can change the API, and so can a new major version of this package.
 
-The version these pages describe is shown at the top of every page.
+The NuGet link in the navigation shows which version the published site documents.
 
 ## Reading more
 

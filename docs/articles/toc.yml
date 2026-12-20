@@ -1,22 +1,26 @@
 - name: Getting started
-  href: intro.md
-- name: How it fits together
-  href: concepts.md
+  items:
+  - name: Overview
+    href: ../index.md
+  - name: How it fits together
+    href: concepts.md
 - name: Examples
   items:
-  - name: Using linear memory
+  - name: Host functions
+    href: intro.md
+  - name: Linear memory
     href: memory.md
   - name: Globals
     href: global.md
   - name: Tables
     href: table.md
-  - name: Passing .NET objects with externref
+  - name: Passing .NET objects
     href: externref.md
   - name: Function references
     href: funcref.md
   - name: Store data
     href: storedata.md
-  - name: Limiting execution with fuel
+  - name: Fuel limits
     href: fuel.md
   - name: Components
     href: components.md

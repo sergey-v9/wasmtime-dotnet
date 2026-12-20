@@ -1,19 +1,40 @@
-# Passing .NET objects with externref
+# Passing .NET objects
 
-An `externref` lets a .NET object travel through WebAssembly without the guest being able to look inside it. Here two strings go into the guest and come back to a host function that joins them.
+An `externref` lets a guest hold a reference to a .NET object. The guest can pass it back to C# without inspecting its contents.
 
-Only reference types can be passed this way. To pass a struct, box it and use `object` as the parameter type.
+## Pass the references back
 
-## Wasm source
+The guest passes two strings to a [C# callback](xref:Wasmtime.Function.FromCallback*) that joins them. Only reference types can travel this way. To pass a struct, box it and use `object` as the parameter type.
 
-[!code-wasm[](../../examples/externref/externref.wat)]
+## Run the example
 
-## Host source
+In a local copy of [wasmtime-dotnet](https://github.com/bytecodealliance/wasmtime-dotnet), run these commands from the repository root.
+
+```text
+cd examples/externref
+dotnet run
+```
+
+[View examples/externref on GitHub](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/externref)
+
+<div class="sample-files">
+
+<a id="host-source"></a>
+
+## Program.cs
 
 [!code-csharp[](../../examples/externref/Program.cs)]
 
-## Output
+<a id="wasm-source"></a>
+
+## externref.wat
+
+[!code-wasm[](../../examples/externref/externref.wat)]
+
+<a id="output"></a>
+
+## Expected output
 
 [!code-text[](../../examples/externref/output.txt)]
 
-The program is in the repository as [examples/externref](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/externref).
+</div>

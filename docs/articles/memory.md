@@ -1,17 +1,42 @@
-# Using linear memory
+# Linear memory
 
-A host function reaches the memory of the instance that called it through <xref:Wasmtime.Caller>. Here the guest passes the address and length of a string, and the host reads it out of the guest's memory with <xref:Wasmtime.Memory>.
+To send a string to C#, the guest passes its address in linear memory and its length in bytes.
 
-## Wasm source
+## Read the bytes
 
-[!code-wasm[](../../examples/memory/memory.wat)]
+In [memory.wat](#wasm-source), the guest writes `Hello World` at offset zero and calls `log` with the values `0` and `11`.
 
-## Host source
+The <xref:Wasmtime.Caller> gives the host access to the exported <xref:Wasmtime.Memory> named `mem`. [Memory.ReadString](xref:Wasmtime.Memory.ReadString(System.Int64,System.Int32,System.Text.Encoding)) decodes those 11 bytes as UTF-8.
+
+## Run the example
+
+In a local copy of [wasmtime-dotnet](https://github.com/bytecodealliance/wasmtime-dotnet), run these commands from the repository root.
+
+```text
+cd examples/memory
+dotnet run
+```
+
+[View examples/memory on GitHub](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/memory)
+
+<div class="sample-files">
+
+<a id="host-source"></a>
+
+## Program.cs
 
 [!code-csharp[](../../examples/memory/Program.cs)]
 
-## Output
+<a id="wasm-source"></a>
+
+## memory.wat
+
+[!code-wasm[](../../examples/memory/memory.wat)]
+
+<a id="output"></a>
+
+## Expected output
 
 [!code-text[](../../examples/memory/output.txt)]
 
-The program is in the repository as [examples/memory](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/memory).
+</div>

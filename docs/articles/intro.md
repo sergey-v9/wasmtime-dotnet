@@ -1,16 +1,8 @@
-# Getting started
+# Host functions
 
-This walkthrough loads a small WebAssembly module, gives it a function implemented in C#, and calls it.
+A WebAssembly [module](xref:Wasmtime.Module) can call a C# method by importing it. Here the module calls `hello` whenever the host invokes `run`.
 
-## The module
-
-The module imports a `hello` function from the host and exports a `run` function that calls it. Save it as `hello.wat`:
-
-[!code-wasm[](../../examples/hello/hello.wat)]
-
-## The project
-
-Create a console project and add the [Wasmtime package](https://www.nuget.org/packages/Wasmtime):
+## Create a console project
 
 ```text
 mkdir hello
@@ -19,32 +11,47 @@ dotnet new console
 dotnet add package Wasmtime
 ```
 
-Copy `hello.wat` to the output directory by adding this to the project file:
+## Add the module
+
+Save [hello.wat](#wasm-source) beside `hello.csproj`. Add this item group inside the project's `<Project>` element so the build copies the module to the output directory.
 
 ```xml
 <ItemGroup>
-  <None Update="hello.wat" CopyToOutputDirectory="PreserveNewest" />
+  <None Update="hello.wat"
+        CopyToOutputDirectory="PreserveNewest" />
 </ItemGroup>
 ```
 
-## The code
+## Define the callback
 
-Replace the contents of `Program.cs` with:
-
-[!code-csharp[](../../examples/hello/Program.cs)]
-
-An <xref:Wasmtime.Engine> holds the compiler settings and is shared by everything else. A <xref:Wasmtime.Module> is the compiled code. A <xref:Wasmtime.Store> owns the state of the instances created in it. The <xref:Wasmtime.Linker> is where the host defines what the module imports, here a `hello` function that prints a message.
-
-`Instantiate` creates an <xref:Wasmtime.Instance> of the module. `GetAction` looks up the exported `run` function and returns it as a delegate, or `null` if there is no export with that name and signature.
-
-## Running it
+Replace [Program.cs](#host-source) with the host code. [Function.FromCallback](xref:Wasmtime.Function.FromCallback*) wraps the C# delegate. The [linker](xref:Wasmtime.Linker) registers it under the name the guest imports.
 
 ```text
 dotnet run
 ```
 
-It prints:
+For the roles of the <xref:Wasmtime.Engine>, <xref:Wasmtime.Store> and <xref:Wasmtime.Instance>, see [How it fits together](concepts.md).
+
+[View examples/hello on GitHub](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/hello)
+
+<div class="sample-files">
+
+<a id="host-source"></a>
+
+## Program.cs
+
+[!code-csharp[](../../examples/hello/Program.cs)]
+
+<a id="wasm-source"></a>
+
+## hello.wat
+
+[!code-wasm[](../../examples/hello/hello.wat)]
+
+<a id="output"></a>
+
+## Expected output
 
 [!code-text[](../../examples/hello/output.txt)]
 
-The same program is in the repository as [examples/hello](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/hello).
+</div>

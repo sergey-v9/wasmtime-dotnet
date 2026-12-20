@@ -1,17 +1,40 @@
 # Function references
 
-Functions can be passed as values in both directions. Here the host hands the guest a <xref:Wasmtime.Function> to call, and the guest hands the host a reference to one of its own functions.
+The host passes a C# callback to the guest. The guest then passes one of its own functions back to the host.
 
-## Wasm source
+## Call a function by reference
 
-[!code-wasm[](../../examples/funcref/funcref.wat)]
+The guest calls each <xref:Wasmtime.Function> it receives. When the guest passes a function to the host, C# calls it with `Invoke()`.
 
-## Host source
+## Run the example
+
+In a local copy of [wasmtime-dotnet](https://github.com/bytecodealliance/wasmtime-dotnet), run these commands from the repository root.
+
+```text
+cd examples/funcref
+dotnet run
+```
+
+[View examples/funcref on GitHub](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/funcref)
+
+<div class="sample-files">
+
+<a id="host-source"></a>
+
+## Program.cs
 
 [!code-csharp[](../../examples/funcref/Program.cs)]
 
-## Output
+<a id="wasm-source"></a>
+
+## funcref.wat
+
+[!code-wasm[](../../examples/funcref/funcref.wat)]
+
+<a id="output"></a>
+
+## Expected output
 
 [!code-text[](../../examples/funcref/output.txt)]
 
-The program is in the repository as [examples/funcref](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/funcref).
+</div>

@@ -8,7 +8,6 @@ on:
     tags:
     - 'v*'
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -30,14 +29,13 @@ jobs:
     - name: Build site
       run: |
         version=$(dotnet msbuild src/Wasmtime.csproj -getProperty:WasmtimePackageVersion)
-        docfx docs/docfx.json --warningsAsErrors --metadata _appName="Wasmtime $version for .NET"
+        docfx docs/docfx.json --warningsAsErrors --metadata _packageVersion="$version"
     - name: Find the newest release tag
       id: newest
       run: |
         newest=$(git -c versionsort.suffix=- ls-remote --tags --refs --sort=-version:refname origin 'v*' | head -n 1)
         echo "tag=${newest##*/}" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      if: github.event_name != 'pull_request'
       with:
         name: site
         path: docs/_site

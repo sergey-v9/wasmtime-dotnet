@@ -1,8 +1,6 @@
-- name: Docs
-  href: articles/
-- name: API
-  href: api/
-- name: NuGet
-  href: https://www.nuget.org/packages/Wasmtime
-- name: GitHub
-  href: https://github.com/bytecodealliance/wasmtime-dotnet
+- name: Guide
+  href: articles/toc.yml
+  homepage: index.md
+- name: API reference
+  href: api/toc.yml
+  homepage: api/index.md

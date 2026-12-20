@@ -24,6 +24,10 @@
     ],
     "dest": "_site",
     "template": [ "default", "modern", "template" ],
+    "fileMetadata": {
+      "isApi": { "api/**": true },
+      "isHome": { "index.md": true }
+    },
     "globalMetadata": {
       "_appName": "Wasmtime for .NET",
       "_appTitle": "Wasmtime for .NET",

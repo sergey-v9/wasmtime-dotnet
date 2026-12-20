@@ -1,17 +1,40 @@
 # Store data
 
-A <xref:Wasmtime.Store> can carry one object of your own. Host functions get at it through <xref:Wasmtime.Caller>, so they don't need to capture state themselves.
+A store can hold an object that all its host functions can use. This example replaces that object during a call.
 
-## Wasm source
+## Read and replace the data
 
-[!code-wasm[](../../examples/storedata/storedata.wat)]
+Inside the callback, use <xref:Wasmtime.Caller> to get or replace the data. After the call, read the same object from the <xref:Wasmtime.Store>.
 
-## Host source
+## Run the example
+
+In a local copy of [wasmtime-dotnet](https://github.com/bytecodealliance/wasmtime-dotnet), run these commands from the repository root.
+
+```text
+cd examples/storedata
+dotnet run
+```
+
+[View examples/storedata on GitHub](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/storedata)
+
+<div class="sample-files">
+
+<a id="host-source"></a>
+
+## Program.cs
 
 [!code-csharp[](../../examples/storedata/Program.cs)]
 
-## Output
+<a id="wasm-source"></a>
+
+## storedata.wat
+
+[!code-wasm[](../../examples/storedata/storedata.wat)]
+
+<a id="output"></a>
+
+## Expected output
 
 [!code-text[](../../examples/storedata/output.txt)]
 
-The program is in the repository as [examples/storedata](https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/storedata).
+</div>

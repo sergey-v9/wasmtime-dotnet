@@ -16,7 +16,7 @@
       <img src="https://img.shields.io/nuget/v/wasmtime" alt="Latest Version"/>
     </a>
     <a href="https://bytecodealliance.github.io/wasmtime-dotnet/">
-      <img src="https://img.shields.io/badge/docs-main-green" alt="Documentation"/>
+      <img src="https://img.shields.io/badge/docs-latest-green" alt="Documentation"/>
     </a>
   </p>
 
@@ -29,6 +29,9 @@ You can add a package reference with the [.NET SDK](https://dotnet.microsoft.com
 ```text
 $ dotnet add package wasmtime
 ```
+
+The [documentation](https://bytecodealliance.github.io/wasmtime-dotnet/) has
+walkthroughs and the API reference.
 
 ## Introduction
 
@@ -113,7 +116,7 @@ This will download the Wasmtime release set in `Directory.Build.props` for your
 platform.
 
 To build against the latest development snapshot of Wasmtime instead, add
-`-p:DevBuild=true`. The package version then has a `-dev` suffix.
+`/p:DevBuild=true`. The package version then has a `-dev` suffix.
 
 ### Testing
 
@@ -122,6 +125,20 @@ Use `dotnet` to run the unit tests:
 ```
 $ dotnet test Wasmtime.sln
 ```
+
+### Building the documentation
+
+The documentation site is built with [docfx](https://dotnet.github.io/docfx/):
+
+```
+$ dotnet tool install --global docfx
+$ docfx docs/docfx.json --serve
+```
+
+This will build the site into `docs/_site` and serve it at
+`http://localhost:8080`.
+
+The `Docs` workflow publishes the site when a release is tagged.
 
 ### Creating the NuGet package
 

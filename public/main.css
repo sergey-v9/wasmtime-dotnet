@@ -28,3 +28,14 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+/* The link cards on the landing page: show that they can be clicked. */
+.home-cards .card {
+  transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+}
+
+.home-cards .card:hover,
+.home-cards .card:focus-within {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--bs-primary-border-subtle);
+}

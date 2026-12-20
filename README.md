@@ -128,15 +128,19 @@ output changes. The documentation shows it too.
 
 ### Building the documentation
 
-The documentation site is built with [docfx](https://dotnet.github.io/docfx/):
+Building the documentation requires [DocFX](https://dotnet.github.io/docfx/)
+and Node.js 22 or later. From the repository root, run these commands.
 
 ```
 $ dotnet tool install --global docfx --version 2.82.0
-$ docfx docs/docfx.json --serve
+$ npm ci --prefix docs --ignore-scripts
+$ npm run build --prefix docs
+$ docfx serve docs/_site
 ```
 
-This will build the site into `docs/_site` and serve it at
-`http://localhost:8080`.
+Open `http://localhost:8080`. The build runs DocFX and then uses Shiki to
+highlight C# in the generated HTML. DocFX's bundled Highlight.js handles
+WebAssembly, including the module inside the overview's C# example.
 
 Edit the guide in `docs/articles` and the API comments in `src`. The template
 in `docs/template` extends DocFX's modern template. The examples on the site

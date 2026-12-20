@@ -192,6 +192,8 @@ pre code {
   padding: 13px 46px 13px 15px;
 }
 .api pre code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.shiki .line span { color: var(--shiki-light); }
+[data-bs-theme="dark"] .shiki .line span { color: var(--shiki-dark); }
 .hljs-keyword, .hljs-built_in, .hljs-literal { color: var(--keyword); }
 .hljs-type, .hljs-title { color: var(--type); }
 .hljs-title.function_, .hljs-function > .hljs-title, .hljs-name { color: var(--method); }

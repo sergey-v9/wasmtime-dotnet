@@ -1,0 +1,11 @@
+{
+  "name": "wasmtime-dotnet-docs",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@shikijs/transformers": "4.6.1",
+    "parse5": "8.1.1",
+    "shiki": "4.6.1"
+  }
+}

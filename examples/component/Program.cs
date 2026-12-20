@@ -4,7 +4,8 @@ using Wasmtime;
 using Wasmtime.Components;
 
 using var engine = new Engine(new Config().WithComponentModel(true));
-using var component = Component.FromTextFile(engine, Path.Combine(AppContext.BaseDirectory, "greeter.wat"));
+using var component = Component.FromTextFile(
+    engine, Path.Combine(AppContext.BaseDirectory, "greeter.wat"));
 using var linker = new ComponentLinker(engine);
 using var store = new Store(engine);
 

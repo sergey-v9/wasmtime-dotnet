@@ -9,11 +9,13 @@ using var store = new Store(engine);
 linker.Define(
     "",
     "log",
-    Function.FromCallback(store, (Caller caller, int address, int length) =>
-    {
-        var message = caller.GetMemory("mem").ReadString(address, length);
-        Console.WriteLine($"Message from WebAssembly: {message}");
-    }
+    Function.FromCallback(store,
+        (Caller caller, int address, int length) =>
+        {
+            var message = caller.GetMemory("mem")
+                .ReadString(address, length);
+            Console.WriteLine($"Message from WebAssembly: {message}");
+        }
 ));
 
 var instance = linker.Instantiate(store, module);

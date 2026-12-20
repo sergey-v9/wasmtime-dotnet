@@ -58,8 +58,8 @@
           <h2>Examples</h2>
           <a href="intro.html" aria-current="page">Host functions</a>
           <a href="memory.html">Linear memory</a>
-          <a href="global.html">Globals</a>
-          <a href="table.html">Tables</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
@@ -92,6 +92,7 @@ dotnet add package Wasmtime
 </code></pre>
 <h2 id="define-the-callback">Define the callback</h2>
 <p>Replace <a href="#host-source">Program.cs</a> with the host code. <a class="xref" href="../api/Wasmtime.Function.html#Wasmtime_Function_FromCallback_">Function.FromCallback</a> wraps the C# delegate. The <a class="xref" href="../api/Wasmtime.Linker.html">linker</a> registers it under the name the guest imports.</p>
+<p>Then run the program.</p>
 <pre><code class="lang-text">dotnet run
 </code></pre>
 <p>For the roles of the <a class="xref" href="../api/Wasmtime.Engine.html">Engine</a>, <a class="xref" href="../api/Wasmtime.Store.html">Store</a> and <a class="xref" href="../api/Wasmtime.Instance.html">Instance</a>, see <a href="concepts.html">How it fits together</a>.</p>

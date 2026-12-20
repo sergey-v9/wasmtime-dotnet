@@ -58,8 +58,8 @@
           <h2>Examples</h2>
           <a href="intro.html">Host functions</a>
           <a href="memory.html" aria-current="page">Linear memory</a>
-          <a href="global.html">Globals</a>
-          <a href="table.html">Tables</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
@@ -78,7 +78,7 @@
 
 <p>To send a string to C#, the guest passes its address in linear memory and its length in bytes.</p>
 <h2 id="read-the-bytes">Read the bytes</h2>
-<p>In <a href="#wasm-source">memory.wat</a>, the guest writes <code>Hello World</code> at offset zero and calls <code>log</code> with the values <code>0</code> and <code>11</code>.</p>
+<p>In <a href="#wasm-source">memory.wat</a>, the guest's memory starts with <code>Hello World</code> at offset zero, and the guest calls <code>log</code> with the values <code>0</code> and <code>11</code>.</p>
 <p>The <a class="xref" href="../api/Wasmtime.Caller.html">Caller</a> gives the host access to the exported <a class="xref" href="../api/Wasmtime.Memory.html">Memory</a> named <code>mem</code>. <a class="xref" href="../api/Wasmtime.Memory.html#Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Text_Encoding_">Memory.ReadString</a> decodes those 11 bytes as UTF-8.</p>
 <h2 id="run-the-example">Run the example</h2>
 <p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root.</p>

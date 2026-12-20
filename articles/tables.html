@@ -58,8 +58,8 @@
           <h2>Examples</h2>
           <a href="intro.html">Host functions</a>
           <a href="memory.html">Linear memory</a>
-          <a href="global.html">Globals</a>
-          <a href="table.html" aria-current="page">Tables</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html" aria-current="page">Tables</a>
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
@@ -76,7 +76,7 @@
     <article id="content" tabindex="-1" data-uid="">
 <h1 id="tables">Tables</h1>
 
-<p>The guest chooses a C# function by its position in a WebAssembly table.</p>
+<p>The guest calls a C# function by its position in a WebAssembly table.</p>
 <h2 id="choose-an-operation">Choose an operation</h2>
 <p>The host fills four <a class="xref" href="../api/Wasmtime.Table.html">Table</a> slots with callbacks for addition, subtraction, multiplication and division. The guest uses <code>call_indirect</code> to invoke the selected slot.</p>
 <h2 id="run-the-example">Run the example</h2>

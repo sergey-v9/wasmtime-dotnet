@@ -58,8 +58,8 @@
           <h2>Examples</h2>
           <a href="intro.html">Host functions</a>
           <a href="memory.html">Linear memory</a>
-          <a href="global.html" aria-current="page">Globals</a>
-          <a href="table.html">Tables</a>
+          <a href="globals.html" aria-current="page">Globals</a>
+          <a href="tables.html">Tables</a>
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
@@ -76,7 +76,7 @@
     <article id="content" tabindex="-1" data-uid="">
 <h1 id="globals">Globals</h1>
 
-<p>The host creates a mutable integer. The guest doubles it on each pass through a loop and calls the host to print the new value.</p>
+<p>The host creates a mutable integer. On each pass through a loop, the guest calls the host to print it and then doubles it.</p>
 <h2 id="share-a-global">Share a global</h2>
 <p>The linker supplies a <a class="xref" href="../api/Wasmtime.Global.html">Global</a> initialized to <code>1</code>. Both sides use the same global, so the host sees the new value as soon as the guest writes it.</p>
 <h2 id="run-the-example">Run the example</h2>

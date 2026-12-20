@@ -1290,10 +1290,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/global.md",
+      "source_relative_path": "articles/globals.md",
       "output": {
         ".html": {
-          "relative_path": "articles/global.html"
+          "relative_path": "articles/globals.html"
         }
       },
       "version": ""
@@ -1330,10 +1330,10 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/table.md",
+      "source_relative_path": "articles/tables.md",
       "output": {
         ".html": {
-          "relative_path": "articles/table.html"
+          "relative_path": "articles/tables.html"
         }
       },
       "version": ""

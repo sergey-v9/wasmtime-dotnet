@@ -1,0 +1,2 @@
+
+{"items":[{"name":"Docs","href":"articles/intro.html","tocHref":"articles/toc.html","topicHref":"articles/intro.html"},{"name":"API","href":"api/Wasmtime.html","tocHref":"api/toc.html","topicHref":"api/Wasmtime.html","topicUid":"Wasmtime"},{"name":"NuGet","href":"https://www.nuget.org/packages/Wasmtime","topicHref":"https://www.nuget.org/packages/Wasmtime"},{"name":"GitHub","href":"https://github.com/bytecodealliance/wasmtime-dotnet","topicHref":"https://github.com/bytecodealliance/wasmtime-dotnet"}],"pdf":false}

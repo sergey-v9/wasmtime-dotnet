@@ -1,568 +1,592 @@
-﻿<!DOCTYPE html>
-<!--[if IE]><![endif]-->
+<!DOCTYPE html>
 <html>
-  
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Class Memory
-   </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Class Memory
-   ">
-    <meta name="generator" content="docfx 2.59.4.0">
-    
-    <link rel="shortcut icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
-    
-    
-    
-  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
-    <div id="wrapper">
-      <header>
-        
-        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
-              </a>
-            </div>
-            <div class="collapse navbar-collapse" id="navbar">
-              <form class="navbar-form navbar-right" role="search" id="search">
-                <div class="form-group">
-                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
-                </div>
+      <title>Class Memory | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Memory | Wasmtime for .NET ">
+      
+      <meta name="description" content="Represents a WebAssembly memory.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory.md&amp;value=---%0Auid%3A%20Wasmtime.Memory%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
-        </nav>
-        
-        <div class="subnav navbar navbar-default">
-          <div class="container hide-when-search" id="breadcrumb">
-            <ul class="breadcrumb">
-              <li></li>
-            </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
           </div>
         </div>
-      </header>
-      <div role="main" class="container body-content hide-when-search">
-        
-        <div class="sidenav hide-when-search">
-          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
-          <div class="sidetoggle collapse" id="sidetoggle">
-            <div id="sidetoc"></div>
-          </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
         </div>
-        <div class="article row grid-right">
-          <div class="col-md-10">
-            <article class="content wrap" id="_content" data-uid="Wasmtime.Memory">
-  
-  
-  <h1 id="Wasmtime_Memory" data-uid="Wasmtime.Memory" class="text-break">Class Memory
+
+        <article data-uid="Wasmtime.Memory">
+
+
+
+  <h1 id="Wasmtime_Memory" data-uid="Wasmtime.Memory" class="text-break">
+    <span dir="auto">Class Memory</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L11"><i class="bi bi-code-slash"></i></a>
   </h1>
-  <div class="markdown level0 summary"><p>Represents a WebAssembly memory.</p>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents a WebAssembly memory.</p>
 </div>
-  <div class="markdown level0 conceptual"></div>
-  <div class="inheritance">
-    <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">System.Object</span></div>
-    <div class="level1"><span class="xref">Memory</span></div>
-  </div>
-  <h6><strong>Namespace</strong>: <a class="xref" href="Wasmtime.html">Wasmtime</a></h6>
-  <h6><strong>Assembly</strong>: Wasmtime.Dotnet.dll</h6>
-  <h5 id="Wasmtime_Memory_syntax">Syntax</h5>
+  <div class="markdown conceptual"></div>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Memory : object</code></pre>
+    <pre><code class="lang-csharp hljs">public class Memory</code></pre>
   </div>
-  <h3 id="constructors">Constructors
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Memory</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Wasmtime_Memory__ctor_" data-uid="Wasmtime.Memory.#ctor*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory__ctor_Wasmtime_Store_System_Int64_System_Nullable_System_Int64__System_Boolean_" data-uid="Wasmtime.Memory.#ctor(Wasmtime.Store,System.Int64,System.Nullable{System.Int64},System.Boolean)">
+    <span dir="auto">Memory(Store, long, long?, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory__ctor_Wasmtime_Store_System_Int64_System_Nullable_System_Int64__System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.%23ctor(Wasmtime.Store%2CSystem.Int64%2CSystem.Nullable%7BSystem.Int64%7D%2CSystem.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L21">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory__ctor_" data-uid="Wasmtime.Memory.#ctor*"></a>
-  <h4 id="Wasmtime_Memory__ctor_Wasmtime_Store_System_Int64_System_Nullable_System_Int64__System_Boolean_" data-uid="Wasmtime.Memory.#ctor(Wasmtime.Store,System.Int64,System.Nullable{System.Int64},System.Boolean)">Memory(Store, Int64, Nullable&lt;Int64&gt;, Boolean)</h4>
+
   <div class="markdown level1 summary"><p>Creates a new WebAssembly memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Memory(Store store, long minimum = null, long? maximum = null, bool is64Bit = false)</code></pre>
+    <pre><code class="lang-csharp hljs">public Memory(Store store, long minimum = 0, long? maximum = null, bool is64Bit = false)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Store.html">Store</a></td>
-        <td><span class="parametername">store</span></td>
-        <td><p>The store to create the memory in.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">minimum</span></td>
-        <td><p>The minimum number of WebAssembly pages.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Int64</span>&gt;</td>
-        <td><span class="parametername">maximum</span></td>
-        <td><p>The maximum number of WebAssembly pages, or <code>null</code> to not specify a maximum.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">is64Bit</span></td>
-        <td><p><code>true</code> when memory type represents a 64-bit memory, <code>false</code> when it represents a 32-bit memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h3 id="fields">Fields
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>store</code> <a class="xref" href="Wasmtime.Store.html">Store</a></dt>
+    <dd><p>The store to create the memory in.</p>
+</dd>
+    <dt><code>minimum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The minimum number of WebAssembly pages.</p>
+</dd>
+    <dt><code>maximum</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd><p>The maximum number of WebAssembly pages, or <code>null</code> to not specify a maximum.</p>
+</dd>
+    <dt><code>is64Bit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> when memory type represents a 64-bit memory, <code>false</code> when it represents a 32-bit memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Wasmtime_Memory_PageSize" data-uid="Wasmtime.Memory.PageSize">
+    <span dir="auto">PageSize</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L77"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_PageSize.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.PageSize%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L69">View Source</a>
-  </span>
-  <h4 id="Wasmtime_Memory_PageSize" data-uid="Wasmtime.Memory.PageSize">PageSize</h4>
+
   <div class="markdown level1 summary"><p>The size, in bytes, of a WebAssembly memory page.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public const int PageSize = null</code></pre>
+    <pre><code class="lang-csharp hljs">public const int PageSize = 65536</code></pre>
   </div>
-  <h5 class="fieldValue">Field Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h3 id="properties">Properties
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Wasmtime_Memory_Is64Bit_" data-uid="Wasmtime.Memory.Is64Bit*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Is64Bit" data-uid="Wasmtime.Memory.Is64Bit">
+    <span dir="auto">Is64Bit</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L95"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Is64Bit.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Is64Bit%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L87">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Is64Bit_" data-uid="Wasmtime.Memory.Is64Bit*"></a>
-  <h4 id="Wasmtime_Memory_Is64Bit" data-uid="Wasmtime.Memory.Is64Bit">Is64Bit</h4>
+
   <div class="markdown level1 summary"><p>Gets a value that indicates whether this type of memory represents a 64-bit memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public bool Is64Bit { get; }</code></pre>
   </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><p><code>true</code> if this type of memory represents a 64-bit memory, <code>false</code> otherwise.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Maximum.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Maximum%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L81">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Maximum_" data-uid="Wasmtime.Memory.Maximum*"></a>
-  <h4 id="Wasmtime_Memory_Maximum" data-uid="Wasmtime.Memory.Maximum">Maximum</h4>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if this type of memory represents a 64-bit memory, <code>false</code> otherwise.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_IsShared_" data-uid="Wasmtime.Memory.IsShared*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_IsShared" data-uid="Wasmtime.Memory.IsShared">
+    <span dir="auto">IsShared</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a value that indicates whether this memory is shared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsShared { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if this memory is shared, <code>false</code> otherwise.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_Maximum_" data-uid="Wasmtime.Memory.Maximum*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Maximum" data-uid="Wasmtime.Memory.Maximum">
+    <span dir="auto">Maximum</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets the maximum memory size (in WebAssembly page units).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long? Maximum { get; }</code></pre>
   </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Int64</span>&gt;</td>
-        <td><p>The maximum memory size (in WebAssembly page units), or <code>null</code> if no maximum is specified.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Minimum.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Minimum%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L75">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Minimum_" data-uid="Wasmtime.Memory.Minimum*"></a>
-  <h4 id="Wasmtime_Memory_Minimum" data-uid="Wasmtime.Memory.Minimum">Minimum</h4>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</dt>
+    <dd><p>The maximum memory size (in WebAssembly page units), or <code>null</code> if no maximum is specified.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_Minimum_" data-uid="Wasmtime.Memory.Minimum*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Minimum" data-uid="Wasmtime.Memory.Minimum">
+    <span dir="auto">Minimum</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets the minimum memory size (in WebAssembly page units).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long Minimum { get; }</code></pre>
   </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><p>The minimum memory size (in WebAssembly page units).</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h3 id="methods">Methods
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The minimum memory size (in WebAssembly page units).</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_Memory_GetLength_" data-uid="Wasmtime.Memory.GetLength*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetLength" data-uid="Wasmtime.Memory.GetLength">
+    <span dir="auto">GetLength()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L118"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetLength.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetLength%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L104">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetLength_" data-uid="Wasmtime.Memory.GetLength*"></a>
-  <h4 id="Wasmtime_Memory_GetLength" data-uid="Wasmtime.Memory.GetLength">GetLength()</h4>
+
   <div class="markdown level1 summary"><p>Gets the current length of the memory, in bytes.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long GetLength()</code></pre>
   </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><p>Returns the current length of the memory, in bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetPointer.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetPointer%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L128">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetPointer_" data-uid="Wasmtime.Memory.GetPointer*"></a>
-  <h4 id="Wasmtime_Memory_GetPointer" data-uid="Wasmtime.Memory.GetPointer">GetPointer()</h4>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>Returns the current length of the memory, in bytes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_GetPointer_" data-uid="Wasmtime.Memory.GetPointer*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetPointer" data-uid="Wasmtime.Memory.GetPointer">
+    <span dir="auto">GetPointer()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Returns a pointer to the start of the memory. The length for which the pointer
 is valid can be retrieved with <a class="xref" href="Wasmtime.Memory.html#Wasmtime_Memory_GetLength">GetLength()</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IntPtr GetPointer()</code></pre>
+    <pre><code class="lang-csharp hljs">public nint GetPointer()</code></pre>
   </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IntPtr</span></td>
-        <td><p>Returns a pointer to the start of the memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_GetPointer_remarks">Remarks</h5>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd><p>Returns a pointer to the start of the memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_GetPointer_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The pointer may become invalid if the memory grows.
 <p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
-</p>
+
 <p>
 Therefore, the returned pointer should not be used after calling the grow method or
 after calling into WebAssembly code.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetSize.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetSize%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L93">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetSize_" data-uid="Wasmtime.Memory.GetSize*"></a>
-  <h4 id="Wasmtime_Memory_GetSize" data-uid="Wasmtime.Memory.GetSize">GetSize()</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_GetSize_" data-uid="Wasmtime.Memory.GetSize*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetSize" data-uid="Wasmtime.Memory.GetSize">
+    <span dir="auto">GetSize()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets the current size of the memory, in WebAssembly page units.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long GetSize()</code></pre>
   </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><p>Returns the current size of the memory, in WebAssembly page units.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetSpan.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetSpan%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L152">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*"></a>
-  <h4 id="Wasmtime_Memory_GetSpan" data-uid="Wasmtime.Memory.GetSpan">GetSpan()</h4>
-  <div class="markdown level1 summary"><p>Gets the span of the memory.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;byte&gt; GetSpan()</code></pre>
-  </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">Span</span>&lt;<span class="xref">System.Byte</span>&gt;</td>
-        <td><p>Returns the span of the memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_GetSpan_remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>
-The span may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
-grows as a result of WebAssembly execution.</p>
-</p>
-<p>
-Therefore, the returned span should not be used after calling the grow method or
-after calling into WebAssembly code.
-</p>
-</div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetSpan_System_Int64_System_Int32_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetSpan(System.Int64%2CSystem.Int32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L177">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*"></a>
-  <h4 id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan(System.Int64,System.Int32)">GetSpan(Int64, Int32)</h4>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>Returns the current size of the memory, in WebAssembly page units.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan(System.Int64,System.Int32)">
+    <span dir="auto">GetSpan(long, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets a span of a section of the memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Span&lt;byte&gt; GetSpan(long address, int length)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address of the start of the span.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">length</span></td>
-        <td><p>The length of the span.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">Span</span>&lt;<span class="xref">System.Byte</span>&gt;</td>
-        <td><p>Returns the span of a section of the memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address of the start of the span.</p>
+</dd>
+    <dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The length of the span.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>Returns the span of a section of the memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
 <p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
-</p>
+
 <p>
 Therefore, the returned span should not be used after calling the grow method or
 after calling into WebAssembly code.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetSpan__1_System_Int32_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetSpan%60%601(System.Int32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L205">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*"></a>
-  <h4 id="Wasmtime_Memory_GetSpan__1_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int32)">GetSpan&lt;T&gt;(Int32)</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetSpan__1_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int32)">
+    <span dir="auto">GetSpan&lt;T&gt;(int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets the span of the memory viewed as a specific type, starting at a given address.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(int address)
-    where T : struct</code></pre>
+    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(int address) where T : unmanaged</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address of the start of the span.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">Span</span>&lt;T&gt;</td>
-        <td><p>Returns the span of the memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">T</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_GetSpan__1_System_Int32__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The zero-based address of the start of the span.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+    <dd><p>Returns the span of the memory.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_GetSpan__1_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
 <p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
-</p>
+
 <p>
 Therefore, the returned span should not be used after calling the grow method or
 after calling into WebAssembly code.
@@ -572,84 +596,66 @@ Note that WebAssembly always uses little endian as byte order. On platforms
 that use big endian, you will need to convert numeric values accordingly.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.GetSpan%60%601(System.Int64%2CSystem.Int32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L233">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*"></a>
-  <h4 id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int64,System.Int32)">GetSpan&lt;T&gt;(Int64, Int32)</h4>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+    <dd><p>The memory exceeds the byte length that can be
+represented by a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span&lt;T&gt;</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int64,System.Int32)">
+    <span dir="auto">GetSpan&lt;T&gt;(long, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L223"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Gets a span of a section of the memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(long address, int length)
-    where T : struct</code></pre>
+    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(long address, int length) where T : unmanaged</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address of the start of the span.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">length</span></td>
-        <td><p>The length of the span.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">Span</span>&lt;T&gt;</td>
-        <td><p>Returns the span of a section of the memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">T</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address of the start of the span.</p>
+</dd>
+    <dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The length of the span.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+    <dd><p>Returns the span of a section of the memory.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
 <p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
-</p>
+
 <p>
 Therefore, the returned span should not be used after calling the grow method or
 after calling into WebAssembly code.
@@ -659,1037 +665,827 @@ Note that WebAssembly always uses little endian as byte order. On platforms
 that use big endian, you will need to convert numeric values accordingly.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Grow_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Grow(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L518">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Grow_" data-uid="Wasmtime.Memory.Grow*"></a>
-  <h4 id="Wasmtime_Memory_Grow_System_Int64_" data-uid="Wasmtime.Memory.Grow(System.Int64)">Grow(Int64)</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_Grow_" data-uid="Wasmtime.Memory.Grow*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Grow_System_Int64_" data-uid="Wasmtime.Memory.Grow(System.Int64)">
+    <span dir="auto">Grow(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L508"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Grows the memory by the specified number of pages.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long Grow(long delta)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">delta</span></td>
-        <td><p>The number of WebAssembly pages to grow the memory by.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><p>Returns the previous size of the Webassembly memory, in pages.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_Grow_System_Int64__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>delta</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The number of WebAssembly pages to grow the memory by.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>Returns the previous size of the Webassembly memory, in pages.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_Grow_System_Int64__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>This method will invalidate previously returned values from <code>GetSpan</code>.</p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Read__1_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Read%60%601(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L275">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Read_" data-uid="Wasmtime.Memory.Read*"></a>
-  <h4 id="Wasmtime_Memory_Read__1_System_Int64_" data-uid="Wasmtime.Memory.Read``1(System.Int64)">Read&lt;T&gt;(Int64)</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_Read_" data-uid="Wasmtime.Memory.Read*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Read__1_System_Int64_" data-uid="Wasmtime.Memory.Read``1(System.Int64)">
+    <span dir="auto">Read&lt;T&gt;(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L271"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Read a struct from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public T Read&lt;T&gt;(long address)
-    where T : struct</code></pre>
+    <pre><code class="lang-csharp hljs">public T Read&lt;T&gt;(long address) where T : unmanaged</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">T</span></td>
-        <td><p>Returns the struct read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">T</span></td>
-        <td><p>Type of the struct to read. Ensure layout in C# is identical to layout in WASM.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_Read__1_System_Int64__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>Returns the struct read from memory.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>Type of the struct to read. Ensure layout in C# is identical to layout in WASM.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_Read__1_System_Int64__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 Note that WebAssembly always uses little endian as byte order. On platforms 
 that use big endian, you will need to convert numeric values accordingly.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadByte_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadByte(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L366">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadByte_" data-uid="Wasmtime.Memory.ReadByte*"></a>
-  <h4 id="Wasmtime_Memory_ReadByte_System_Int64_" data-uid="Wasmtime.Memory.ReadByte(System.Int64)">ReadByte(Int64)</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_ReadByte_" data-uid="Wasmtime.Memory.ReadByte*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadByte_System_Int64_" data-uid="Wasmtime.Memory.ReadByte(System.Int64)">
+    <span dir="auto">ReadByte(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L356"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a byte from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public byte ReadByte(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Byte</span></td>
-        <td><p>Returns the byte read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadDouble_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadDouble(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L497">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadDouble_" data-uid="Wasmtime.Memory.ReadDouble*"></a>
-  <h4 id="Wasmtime_Memory_ReadDouble_System_Int64_" data-uid="Wasmtime.Memory.ReadDouble(System.Int64)">ReadDouble(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd><p>Returns the byte read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadDouble_" data-uid="Wasmtime.Memory.ReadDouble*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadDouble_System_Int64_" data-uid="Wasmtime.Memory.ReadDouble(System.Int64)">
+    <span dir="auto">ReadDouble(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L487"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a double from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public double ReadDouble(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Double</span></td>
-        <td><p>Returns the double read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadInt16_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadInt16(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L386">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadInt16_" data-uid="Wasmtime.Memory.ReadInt16*"></a>
-  <h4 id="Wasmtime_Memory_ReadInt16_System_Int64_" data-uid="Wasmtime.Memory.ReadInt16(System.Int64)">ReadInt16(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>Returns the double read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadInt16_" data-uid="Wasmtime.Memory.ReadInt16*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadInt16_System_Int64_" data-uid="Wasmtime.Memory.ReadInt16(System.Int64)">
+    <span dir="auto">ReadInt16(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L376"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a short from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public short ReadInt16(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int16</span></td>
-        <td><p>Returns the short read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadInt32_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadInt32(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L406">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadInt32_" data-uid="Wasmtime.Memory.ReadInt32*"></a>
-  <h4 id="Wasmtime_Memory_ReadInt32_System_Int64_" data-uid="Wasmtime.Memory.ReadInt32(System.Int64)">ReadInt32(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd><p>Returns the short read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadInt32_" data-uid="Wasmtime.Memory.ReadInt32*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadInt32_System_Int64_" data-uid="Wasmtime.Memory.ReadInt32(System.Int64)">
+    <span dir="auto">ReadInt32(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L396"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads an int from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public int ReadInt32(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><p>Returns the int read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadInt64_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadInt64(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L426">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadInt64_" data-uid="Wasmtime.Memory.ReadInt64*"></a>
-  <h4 id="Wasmtime_Memory_ReadInt64_System_Int64_" data-uid="Wasmtime.Memory.ReadInt64(System.Int64)">ReadInt64(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Returns the int read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadInt64_" data-uid="Wasmtime.Memory.ReadInt64*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadInt64_System_Int64_" data-uid="Wasmtime.Memory.ReadInt64(System.Int64)">
+    <span dir="auto">ReadInt64(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L416"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a long from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public long ReadInt64(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><p>Returns the long read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadIntPtr_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadIntPtr(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L446">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadIntPtr_" data-uid="Wasmtime.Memory.ReadIntPtr*"></a>
-  <h4 id="Wasmtime_Memory_ReadIntPtr_System_Int64_" data-uid="Wasmtime.Memory.ReadIntPtr(System.Int64)">ReadIntPtr(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>Returns the long read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadIntPtr_" data-uid="Wasmtime.Memory.ReadIntPtr*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadIntPtr_System_Int64_" data-uid="Wasmtime.Memory.ReadIntPtr(System.Int64)">
+    <span dir="auto">ReadIntPtr(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L436"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads an IntPtr from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IntPtr ReadIntPtr(long address)</code></pre>
+    <pre><code class="lang-csharp hljs">public nint ReadIntPtr(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IntPtr</span></td>
-        <td><p>Returns the IntPtr read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadNullTerminatedString_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadNullTerminatedString(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L321">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadNullTerminatedString_" data-uid="Wasmtime.Memory.ReadNullTerminatedString*"></a>
-  <h4 id="Wasmtime_Memory_ReadNullTerminatedString_System_Int64_" data-uid="Wasmtime.Memory.ReadNullTerminatedString(System.Int64)">ReadNullTerminatedString(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd><p>Returns the IntPtr read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadNullTerminatedString_" data-uid="Wasmtime.Memory.ReadNullTerminatedString*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadNullTerminatedString_System_Int64_" data-uid="Wasmtime.Memory.ReadNullTerminatedString(System.Int64)">
+    <span dir="auto">ReadNullTerminatedString(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L314"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a null-terminated UTF-8 string from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string ReadNullTerminatedString(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><p>Returns the string read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadSingle_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadSingle(System.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L477">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadSingle_" data-uid="Wasmtime.Memory.ReadSingle*"></a>
-  <h4 id="Wasmtime_Memory_ReadSingle_System_Int64_" data-uid="Wasmtime.Memory.ReadSingle(System.Int64)">ReadSingle(Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Returns the string read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadSingle_" data-uid="Wasmtime.Memory.ReadSingle*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadSingle_System_Int64_" data-uid="Wasmtime.Memory.ReadSingle(System.Int64)">
+    <span dir="auto">ReadSingle(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L467"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a single from memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public float ReadSingle(long address)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Single</span></td>
-        <td><p>Returns the single read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Nullable_Encoding__.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.ReadString(System.Int64%2CSystem.Int32%2CSystem.Nullable%7BEncoding%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L306">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_ReadString_" data-uid="Wasmtime.Memory.ReadString*"></a>
-  <h4 id="Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Nullable_Encoding__" data-uid="Wasmtime.Memory.ReadString(System.Int64,System.Int32,System.Nullable{Encoding})">ReadString(Int64, Int32, Nullable&lt;Encoding&gt;)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Returns the single read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_ReadString_" data-uid="Wasmtime.Memory.ReadString*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Text_Encoding_" data-uid="Wasmtime.Memory.ReadString(System.Int64,System.Int32,System.Text.Encoding)">
+    <span dir="auto">ReadString(long, int, Encoding?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L302"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Reads a string from memory with the specified encoding.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string ReadString(long address, int length, Encoding? encoding = null)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">length</span></td>
-        <td><p>The length of bytes to read.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">Encoding</span>&gt;</td>
-        <td><span class="parametername">encoding</span></td>
-        <td><p>The encoding to use when reading the string; if null, UTF-8 encoding is used.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><p>Returns the string read from memory.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_Write__1_System_Int64___0_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.Write%60%601(System.Int64%2C%60%600)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L293">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_Write_" data-uid="Wasmtime.Memory.Write*"></a>
-  <h4 id="Wasmtime_Memory_Write__1_System_Int64___0_" data-uid="Wasmtime.Memory.Write``1(System.Int64,``0)">Write&lt;T&gt;(Int64, T)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+    <dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The length of bytes to read.</p>
+</dd>
+    <dt><code>encoding</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding">Encoding</a></dt>
+    <dd><p>The encoding to use when reading the string; if null, UTF-8 encoding is used.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Returns the string read from memory.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_Write_" data-uid="Wasmtime.Memory.Write*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_Write__1_System_Int64___0_" data-uid="Wasmtime.Memory.Write``1(System.Int64,``0)">
+    <span dir="auto">Write&lt;T&gt;(long, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L289"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Write a struct to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Write&lt;T&gt;(long address, T value)
-    where T : struct</code></pre>
+    <pre><code class="lang-csharp hljs">public void Write&lt;T&gt;(long address, T value) where T : unmanaged</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to read from.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">T</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The struct to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="typeParameters">Type Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="parametername">T</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Memory_Write__1_System_Int64___0__remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to read from.</p>
+</dd>
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The struct to write.</p>
+</dd>
+  </dl>
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Memory_Write__1_System_Int64___0__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 Note that WebAssembly always uses little endian as byte order. On platforms 
 that use big endian, you will need to convert numeric values accordingly.
 </p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteByte_System_Int64_System_Byte_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteByte(System.Int64%2CSystem.Byte)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L376">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteByte_" data-uid="Wasmtime.Memory.WriteByte*"></a>
-  <h4 id="Wasmtime_Memory_WriteByte_System_Int64_System_Byte_" data-uid="Wasmtime.Memory.WriteByte(System.Int64,System.Byte)">WriteByte(Int64, Byte)</h4>
+
+
+
+
+  <a id="Wasmtime_Memory_WriteByte_" data-uid="Wasmtime.Memory.WriteByte*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteByte_System_Int64_System_Byte_" data-uid="Wasmtime.Memory.WriteByte(System.Int64,System.Byte)">
+    <span dir="auto">WriteByte(long, byte)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L366"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a byte to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteByte(long address, byte value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Byte</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The byte to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteDouble_System_Int64_System_Double_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteDouble(System.Int64%2CSystem.Double)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L507">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteDouble_" data-uid="Wasmtime.Memory.WriteDouble*"></a>
-  <h4 id="Wasmtime_Memory_WriteDouble_System_Int64_System_Double_" data-uid="Wasmtime.Memory.WriteDouble(System.Int64,System.Double)">WriteDouble(Int64, Double)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd><p>The byte to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteDouble_" data-uid="Wasmtime.Memory.WriteDouble*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteDouble_System_Int64_System_Double_" data-uid="Wasmtime.Memory.WriteDouble(System.Int64,System.Double)">
+    <span dir="auto">WriteDouble(long, double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L497"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a double to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteDouble(long address, double value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Double</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The double to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteInt16_System_Int64_System_Int16_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteInt16(System.Int64%2CSystem.Int16)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L396">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteInt16_" data-uid="Wasmtime.Memory.WriteInt16*"></a>
-  <h4 id="Wasmtime_Memory_WriteInt16_System_Int64_System_Int16_" data-uid="Wasmtime.Memory.WriteInt16(System.Int64,System.Int16)">WriteInt16(Int64, Int16)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>The double to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteInt16_" data-uid="Wasmtime.Memory.WriteInt16*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteInt16_System_Int64_System_Int16_" data-uid="Wasmtime.Memory.WriteInt16(System.Int64,System.Int16)">
+    <span dir="auto">WriteInt16(long, short)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L386"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a short to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteInt16(long address, short value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int16</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The short to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteInt32_System_Int64_System_Int32_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteInt32(System.Int64%2CSystem.Int32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L416">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteInt32_" data-uid="Wasmtime.Memory.WriteInt32*"></a>
-  <h4 id="Wasmtime_Memory_WriteInt32_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.WriteInt32(System.Int64,System.Int32)">WriteInt32(Int64, Int32)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd><p>The short to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteInt32_" data-uid="Wasmtime.Memory.WriteInt32*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteInt32_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.WriteInt32(System.Int64,System.Int32)">
+    <span dir="auto">WriteInt32(long, int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L406"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes an int to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteInt32(long address, int value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The int to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteInt64_System_Int64_System_Int64_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteInt64(System.Int64%2CSystem.Int64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L436">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteInt64_" data-uid="Wasmtime.Memory.WriteInt64*"></a>
-  <h4 id="Wasmtime_Memory_WriteInt64_System_Int64_System_Int64_" data-uid="Wasmtime.Memory.WriteInt64(System.Int64,System.Int64)">WriteInt64(Int64, Int64)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The int to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteInt64_" data-uid="Wasmtime.Memory.WriteInt64*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteInt64_System_Int64_System_Int64_" data-uid="Wasmtime.Memory.WriteInt64(System.Int64,System.Int64)">
+    <span dir="auto">WriteInt64(long, long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L426"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a long to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteInt64(long address, long value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The long to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteIntPtr_System_Int64_IntPtr_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteIntPtr(System.Int64%2CIntPtr)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L460">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteIntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr*"></a>
-  <h4 id="Wasmtime_Memory_WriteIntPtr_System_Int64_IntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr(System.Int64,IntPtr)">WriteIntPtr(Int64, IntPtr)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The long to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteIntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteIntPtr_System_Int64_System_IntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr(System.Int64,System.IntPtr)">
+    <span dir="auto">WriteIntPtr(long, nint)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L450"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes an IntPtr to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteIntPtr(long address, IntPtr value)</code></pre>
+    <pre><code class="lang-csharp hljs">public void WriteIntPtr(long address, nint value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">IntPtr</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The IntPtr to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteSingle_System_Int64_System_Single_.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteSingle(System.Int64%2CSystem.Single)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L487">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteSingle_" data-uid="Wasmtime.Memory.WriteSingle*"></a>
-  <h4 id="Wasmtime_Memory_WriteSingle_System_Int64_System_Single_" data-uid="Wasmtime.Memory.WriteSingle(System.Int64,System.Single)">WriteSingle(Int64, Single)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd><p>The IntPtr to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteSingle_" data-uid="Wasmtime.Memory.WriteSingle*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteSingle_System_Int64_System_Single_" data-uid="Wasmtime.Memory.WriteSingle(System.Int64,System.Single)">
+    <span dir="auto">WriteSingle(long, float)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L477"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a single to memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void WriteSingle(long address, float value)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Single</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The single to write.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory_WriteString_System_Int64_System_String_System_Nullable_Encoding__.md&amp;value=---%0Auid%3A%20Wasmtime.Memory.WriteString(System.Int64%2CSystem.String%2CSystem.Nullable%7BEncoding%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L346">View Source</a>
-  </span>
-  <a id="Wasmtime_Memory_WriteString_" data-uid="Wasmtime.Memory.WriteString*"></a>
-  <h4 id="Wasmtime_Memory_WriteString_System_Int64_System_String_System_Nullable_Encoding__" data-uid="Wasmtime.Memory.WriteString(System.Int64,System.String,System.Nullable{Encoding})">WriteString(Int64, String, Nullable&lt;Encoding&gt;)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The single to write.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Memory_WriteString_" data-uid="Wasmtime.Memory.WriteString*" data-overload></a>
+
+  <h3 id="Wasmtime_Memory_WriteString_System_Int64_System_String_System_Text_Encoding_" data-uid="Wasmtime.Memory.WriteString(System.Int64,System.String,System.Text.Encoding)">
+    <span dir="auto">WriteString(long, string, Encoding?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L339"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Writes a string at the given address with the given encoding.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public int WriteString(long address, string value, Encoding? encoding = null)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int64</span></td>
-        <td><span class="parametername">address</span></td>
-        <td><p>The zero-based address to write to.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">value</span></td>
-        <td><p>The string to write.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">Encoding</span>&gt;</td>
-        <td><span class="parametername">encoding</span></td>
-        <td><p>The encoding to use when writing the string; if null, UTF-8 encoding is used.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>address</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The zero-based address to write to.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The string to write.</p>
+</dd>
+    <dt><code>encoding</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding">Encoding</a></dt>
+    <dd><p>The encoding to use when writing the string; if null, UTF-8 encoding is used.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Returns the number of bytes written.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
 </article>
-          </div>
-          
-          <div class="hidden-sm col-md-2" role="complementary">
-            <div class="sideaffix">
-              <div class="contribution">
-                <ul class="nav">
-                  <li>
-                    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory.md&amp;value=---%0Auid%3A%20Wasmtime.Memory%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Improve this Doc</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Memory.cs/#L12" class="contribution-link">View Source</a>
-                  </li>
-                </ul>
-              </div>
-              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
-                <div></div>
-              </nav>
-            </div>
-          </div>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
         </div>
       </div>
-      
-      <footer>
-        <div class="grad-bottom"></div>
-        <div class="footer">
-          <div class="container">
-            <span class="pull-right">
-              <a href="#top">Back to top</a>
-            </span>
-            
-            <span>Generated by <strong>DocFX</strong></span>
-          </div>
-        </div>
-      </footer>
-    </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
-    <script type="text/javascript" src="../styles/docfx.js"></script>
-    <script type="text/javascript" src="../styles/main.js"></script>
+    </footer>
   </body>
 </html>

@@ -1,888 +1,804 @@
-﻿<!DOCTYPE html>
-<!--[if IE]><![endif]-->
+<!DOCTYPE html>
 <html>
-  
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Class Module
-   </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Class Module
-   ">
-    <meta name="generator" content="docfx 2.59.4.0">
-    
-    <link rel="shortcut icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
-    
-    
-    
-  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
-    <div id="wrapper">
-      <header>
-        
-        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
-              </a>
-            </div>
-            <div class="collapse navbar-collapse" id="navbar">
-              <form class="navbar-form navbar-right" role="search" id="search">
-                <div class="form-group">
-                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
-                </div>
+      <title>Class Module | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Module | Wasmtime for .NET ">
+      
+      <meta name="description" content="Represents a WebAssembly module.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module.md&amp;value=---%0Auid%3A%20Wasmtime.Module%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
-        </nav>
-        
-        <div class="subnav navbar navbar-default">
-          <div class="container hide-when-search" id="breadcrumb">
-            <ul class="breadcrumb">
-              <li></li>
-            </ul>
-          </div>
         </div>
-      </header>
-      <div role="main" class="container body-content hide-when-search">
-        
-        <div class="sidenav hide-when-search">
-          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
-          <div class="sidetoggle collapse" id="sidetoggle">
-            <div id="sidetoc"></div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
           </div>
-        </div>
-        <div class="article row grid-right">
-          <div class="col-md-10">
-            <article class="content wrap" id="_content" data-uid="Wasmtime.Module">
-  
-  
-  <h1 id="Wasmtime_Module" data-uid="Wasmtime.Module" class="text-break">Class Module
-  </h1>
-  <div class="markdown level0 summary"><p>Represents a WebAssembly module.</p>
-</div>
-  <div class="markdown level0 conceptual"></div>
-  <div class="inheritance">
-    <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">System.Object</span></div>
-    <div class="level1"><span class="xref">Module</span></div>
-  </div>
-  <h6><strong>Namespace</strong>: <a class="xref" href="Wasmtime.html">Wasmtime</a></h6>
-  <h6><strong>Assembly</strong>: Wasmtime.Dotnet.dll</h6>
-  <h5 id="Wasmtime_Module_syntax">Syntax</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Module : IDisposable</code></pre>
-  </div>
-  <h3 id="properties">Properties
-  </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Exports.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Exports%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L51">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Exports_" data-uid="Wasmtime.Module.Exports*"></a>
-  <h4 id="Wasmtime_Module_Exports" data-uid="Wasmtime.Module.Exports">Exports</h4>
-  <div class="markdown level1 summary"><p>The exports of the module.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;Export&gt; Exports { get; }</code></pre>
-  </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="Wasmtime.Export.html">Export</a>&gt;</td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Imports.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Imports%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L46">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Imports_" data-uid="Wasmtime.Module.Imports*"></a>
-  <h4 id="Wasmtime_Module_Imports" data-uid="Wasmtime.Module.Imports">Imports</h4>
-  <div class="markdown level1 summary"><p>The imports of the module.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;Import&gt; Imports { get; }</code></pre>
-  </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IReadOnlyList</span>&lt;<a class="xref" href="Wasmtime.Import.html">Import</a>&gt;</td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Name.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Name%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L41">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Name_" data-uid="Wasmtime.Module.Name*"></a>
-  <h4 id="Wasmtime_Module_Name" data-uid="Wasmtime.Module.Name">Name</h4>
-  <div class="markdown level1 summary"><p>The name of the module.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
-  </div>
-  <h5 class="propertyValue">Property Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h3 id="methods">Methods
-  </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_ConvertText_System_String_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.ConvertText(System.String)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L326">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_ConvertText_" data-uid="Wasmtime.Module.ConvertText*"></a>
-  <h4 id="Wasmtime_Module_ConvertText_System_String_" data-uid="Wasmtime.Module.ConvertText(System.String)">ConvertText(String)</h4>
-  <div class="markdown level1 summary"><p>Convert WAT (Web Assembly Text) into WASM bytes</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static byte[] ConvertText(string wat)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">wat</span></td>
-        <td><p>A string containing WAT (Web Assembly Text)</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Byte</span>[]</td>
-        <td><p>Returns a byte array containing the WebAssembly module represented by the given text.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.WasmtimeException.html">WasmtimeException</a></td>
-        <td><p>Thrown if text is not valid WAT</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_ReadOnlySpan_System_Byte__.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Deserialize(Wasmtime.Engine%2CSystem.String%2CReadOnlySpan%7BSystem.Byte%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L263">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Deserialize_" data-uid="Wasmtime.Module.Deserialize*"></a>
-  <h4 id="Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Deserialize(Wasmtime.Engine,System.String,ReadOnlySpan{System.Byte})">Deserialize(Engine, String, ReadOnlySpan&lt;Byte&gt;)</h4>
-  <div class="markdown level1 summary"><p>Deserializes a previously serialized module from a span of bytes.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module Deserialize(Engine engine, string name, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use to deserialize the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the module being deserialized.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">ReadOnlySpan</span>&lt;<span class="xref">System.Byte</span>&gt;</td>
-        <td><span class="parametername">bytes</span></td>
-        <td><p>The previously serialized module bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns the <a class="xref" href="Wasmtime.Module.html">Module</a> that was previously serialized.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_ReadOnlySpan_System_Byte___remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>The passed bytes must come from a previous call to <a class="xref" href="Wasmtime.Module.html#Wasmtime_Module_Serialize">Serialize()</a>.</p>
-</div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.DeserializeFile(Wasmtime.Engine%2CSystem.String%2CSystem.String)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L298">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_DeserializeFile_" data-uid="Wasmtime.Module.DeserializeFile*"></a>
-  <h4 id="Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.DeserializeFile(Wasmtime.Engine,System.String,System.String)">DeserializeFile(Engine, String, String)</h4>
-  <div class="markdown level1 summary"><p>Deserializes a previously serialized module from a file.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module DeserializeFile(Engine engine, string name, string path)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to deserialize the module with.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the deserialized module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">path</span></td>
-        <td><p>The path to the previously serialized module.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns the <a class="xref" href="Wasmtime.Module.html">Module</a> that was previously serialized.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>The file's contents must come from a previous call to <a class="xref" href="Wasmtime.Module.html#Wasmtime_Module_Serialize">Serialize()</a>.</p>
-</div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Dispose.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Dispose%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L358">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Dispose_" data-uid="Wasmtime.Module.Dispose*"></a>
-  <h4 id="Wasmtime_Module_Dispose" data-uid="Wasmtime.Module.Dispose">Dispose()</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
-  </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromBytes_Wasmtime_Engine_System_String_ReadOnlySpan_System_Byte__.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromBytes(Wasmtime.Engine%2CSystem.String%2CReadOnlySpan%7BSystem.Byte%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L88">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromBytes_" data-uid="Wasmtime.Module.FromBytes*"></a>
-  <h4 id="Wasmtime_Module_FromBytes_Wasmtime_Engine_System_String_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.FromBytes(Wasmtime.Engine,System.String,ReadOnlySpan{System.Byte})">FromBytes(Engine, String, ReadOnlySpan&lt;Byte&gt;)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> given the module name and bytes.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromBytes(Engine engine, string name, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">ReadOnlySpan</span>&lt;<span class="xref">System.Byte</span>&gt;</td>
-        <td><span class="parametername">bytes</span></td>
-        <td><p>The bytes of the module.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromFile_Wasmtime_Engine_System_String_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromFile(Wasmtime.Engine%2CSystem.String)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L121">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromFile_" data-uid="Wasmtime.Module.FromFile*"></a>
-  <h4 id="Wasmtime_Module_FromFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromFile(Wasmtime.Engine,System.String)">FromFile(Engine, String)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> given the path to the WebAssembly file.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromFile(Engine engine, string path)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">path</span></td>
-        <td><p>The path to the WebAssembly file.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromStream_Wasmtime_Engine_System_String_Stream_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromStream(Wasmtime.Engine%2CSystem.String%2CStream)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L133">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromStream_" data-uid="Wasmtime.Module.FromStream*"></a>
-  <h4 id="Wasmtime_Module_FromStream_Wasmtime_Engine_System_String_Stream_" data-uid="Wasmtime.Module.FromStream(Wasmtime.Engine,System.String,Stream)">FromStream(Engine, String, Stream)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> from a stream.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromStream(Engine engine, string name, Stream stream)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">Stream</span></td>
-        <td><span class="parametername">stream</span></td>
-        <td><p>The stream of the module data.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromText_Wasmtime_Engine_System_String_System_String_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromText(Wasmtime.Engine%2CSystem.String%2CSystem.String)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L157">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromText_" data-uid="Wasmtime.Module.FromText*"></a>
-  <h4 id="Wasmtime_Module_FromText_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.FromText(Wasmtime.Engine,System.String,System.String)">FromText(Engine, String, String)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> based on a WebAssembly text format representation.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromText(Engine engine, string name, string text)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">text</span></td>
-        <td><p>The WebAssembly text format representation of the module.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromTextFile_Wasmtime_Engine_System_String_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromTextFile(Wasmtime.Engine%2CSystem.String)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L199">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromTextFile_" data-uid="Wasmtime.Module.FromTextFile*"></a>
-  <h4 id="Wasmtime_Module_FromTextFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromTextFile(Wasmtime.Engine,System.String)">FromTextFile(Engine, String)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> based on the path to a WebAssembly text format file.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromTextFile(Engine engine, string path)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">path</span></td>
-        <td><p>The path to the WebAssembly text format file.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_FromTextStream_Wasmtime_Engine_System_String_Stream_.md&amp;value=---%0Auid%3A%20Wasmtime.Module.FromTextStream(Wasmtime.Engine%2CSystem.String%2CStream)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L211">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_FromTextStream_" data-uid="Wasmtime.Module.FromTextStream*"></a>
-  <h4 id="Wasmtime_Module_FromTextStream_Wasmtime_Engine_System_String_Stream_" data-uid="Wasmtime.Module.FromTextStream(Wasmtime.Engine,System.String,Stream)">FromTextStream(Engine, String, Stream)</h4>
-  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> from a WebAssembly text format stream.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Module FromTextStream(Engine engine, string name, Stream stream)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">System.String</span></td>
-        <td><span class="parametername">name</span></td>
-        <td><p>The name of the module.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">Stream</span></td>
-        <td><span class="parametername">stream</span></td>
-        <td><p>The stream of the module data.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Module.html">Module</a></td>
-        <td><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Serialize.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Serialize%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L235">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Serialize_" data-uid="Wasmtime.Module.Serialize*"></a>
-  <h4 id="Wasmtime_Module_Serialize" data-uid="Wasmtime.Module.Serialize">Serialize()</h4>
-  <div class="markdown level1 summary"><p>Serializes the module to an array of bytes.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public byte[] Serialize()</code></pre>
-  </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Byte</span>[]</td>
-        <td><p>Returns the serialized module as an array of bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module_Validate_Wasmtime_Engine_ReadOnlySpan_System_Byte__.md&amp;value=---%0Auid%3A%20Wasmtime.Module.Validate(Wasmtime.Engine%2CReadOnlySpan%7BSystem.Byte%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L59">View Source</a>
-  </span>
-  <a id="Wasmtime_Module_Validate_" data-uid="Wasmtime.Module.Validate*"></a>
-  <h4 id="Wasmtime_Module_Validate_Wasmtime_Engine_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Validate(Wasmtime.Engine,ReadOnlySpan{System.Byte})">Validate(Engine, ReadOnlySpan&lt;Byte&gt;)</h4>
-  <div class="markdown level1 summary"><p>Validates the given WebAssembly module.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static string? Validate(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Engine.html">Engine</a></td>
-        <td><span class="parametername">engine</span></td>
-        <td><p>The engine to use for validation.</p>
-</td>
-      </tr>
-      <tr>
-        <td><span class="xref">ReadOnlySpan</span>&lt;<span class="xref">System.Byte</span>&gt;</td>
-        <td><span class="parametername">bytes</span></td>
-        <td><p>The bytes of the WebAssembly module to validate.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.String</span>&gt;</td>
-        <td><p>Returns null if the module is valid or an error message if the module is invalid.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-</article>
-          </div>
-          
-          <div class="hidden-sm col-md-2" role="complementary">
-            <div class="sideaffix">
-              <div class="contribution">
-                <ul class="nav">
-                  <li>
-                    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Module.md&amp;value=---%0Auid%3A%20Wasmtime.Module%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Improve this Doc</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Module.cs/#L36" class="contribution-link">View Source</a>
-                  </li>
-                </ul>
-              </div>
-              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
-                <div></div>
-              </nav>
-            </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
           </div>
         </div>
       </div>
-      
-      <footer>
-        <div class="grad-bottom"></div>
-        <div class="footer">
-          <div class="container">
-            <span class="pull-right">
-              <a href="#top">Back to top</a>
-            </span>
-            
-            <span>Generated by <strong>DocFX</strong></span>
-          </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
         </div>
-      </footer>
+
+        <article data-uid="Wasmtime.Module">
+
+
+
+  <h1 id="Wasmtime_Module" data-uid="Wasmtime.Module" class="text-break">
+    <span dir="auto">Class Module</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents a WebAssembly module.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Module : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Module</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
     </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
-    <script type="text/javascript" src="../styles/docfx.js"></script>
-    <script type="text/javascript" src="../styles/main.js"></script>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Wasmtime_Module_Exports_" data-uid="Wasmtime.Module.Exports*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Exports" data-uid="Wasmtime.Module.Exports">
+    <span dir="auto">Exports</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The exports of the module.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;Export&gt; Exports { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Export.html">Export</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_Imports_" data-uid="Wasmtime.Module.Imports*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Imports" data-uid="Wasmtime.Module.Imports">
+    <span dir="auto">Imports</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L61"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The imports of the module.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;Import&gt; Imports { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Import.html">Import</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_Name_" data-uid="Wasmtime.Module.Name*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Name" data-uid="Wasmtime.Module.Name">
+    <span dir="auto">Name</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L56"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The name of the module.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_Module_ConvertText_" data-uid="Wasmtime.Module.ConvertText*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_ConvertText_System_String_" data-uid="Wasmtime.Module.ConvertText(System.String)">
+    <span dir="auto">ConvertText(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L333"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Convert WAT (Web Assembly Text) into WASM bytes</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static byte[] ConvertText(string wat)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>wat</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string containing WAT (Web Assembly Text)</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>Returns a byte array containing the WebAssembly module represented by the given text.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if text is null</p>
+</dd>
+    <dt><a class="xref" href="Wasmtime.WasmtimeException.html">WasmtimeException</a></dt>
+    <dd><p>Thrown if text is not valid WAT</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Module_Deserialize_" data-uid="Wasmtime.Module.Deserialize*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Deserialize(Wasmtime.Engine,System.String,System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">Deserialize(Engine, string, ReadOnlySpan&lt;byte&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L270"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deserializes a previously serialized module from a span of bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module Deserialize(Engine engine, string name, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use to deserialize the module.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the module being deserialized.</p>
+</dd>
+    <dt><code>bytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>The previously serialized module bytes.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns the <a class="xref" href="Wasmtime.Module.html">Module</a> that was previously serialized.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Module_Deserialize_Wasmtime_Engine_System_String_System_ReadOnlySpan_System_Byte___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The passed bytes must come from a previous call to <a class="xref" href="Wasmtime.Module.html#Wasmtime_Module_Serialize">Serialize()</a>.</p>
+</div>
+
+
+
+
+  <a id="Wasmtime_Module_DeserializeFile_" data-uid="Wasmtime.Module.DeserializeFile*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.DeserializeFile(Wasmtime.Engine,System.String,System.String)">
+    <span dir="auto">DeserializeFile(Engine, string, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L305"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deserializes a previously serialized module from a file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module DeserializeFile(Engine engine, string name, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to deserialize the module with.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the deserialized module.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the previously serialized module.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns the <a class="xref" href="Wasmtime.Module.html">Module</a> that was previously serialized.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Module_DeserializeFile_Wasmtime_Engine_System_String_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The file's contents must come from a previous call to <a class="xref" href="Wasmtime.Module.html#Wasmtime_Module_Serialize">Serialize()</a>.</p>
+</div>
+
+
+
+
+  <a id="Wasmtime_Module_Dispose_" data-uid="Wasmtime.Module.Dispose*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Dispose" data-uid="Wasmtime.Module.Dispose">
+    <span dir="auto">Dispose()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L365"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromBytes_" data-uid="Wasmtime.Module.FromBytes*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromBytes_Wasmtime_Engine_System_String_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.FromBytes(Wasmtime.Engine,System.String,System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">FromBytes(Engine, string, ReadOnlySpan&lt;byte&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> given the module name and bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromBytes(Engine engine, string name, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the module.</p>
+</dd>
+    <dt><code>bytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>The bytes of the module.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromFile_" data-uid="Wasmtime.Module.FromFile*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromFile(Wasmtime.Engine,System.String)">
+    <span dir="auto">FromFile(Engine, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> given the path to the WebAssembly file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromFile(Engine engine, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the WebAssembly file.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromStream_" data-uid="Wasmtime.Module.FromStream*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromStream_Wasmtime_Engine_System_String_System_IO_Stream_" data-uid="Wasmtime.Module.FromStream(Wasmtime.Engine,System.String,System.IO.Stream)">
+    <span dir="auto">FromStream(Engine, string, Stream)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> from a stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromStream(Engine engine, string name, Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the module.</p>
+</dd>
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd><p>The stream of the module data.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromText_" data-uid="Wasmtime.Module.FromText*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromText_Wasmtime_Engine_System_String_System_String_" data-uid="Wasmtime.Module.FromText(Wasmtime.Engine,System.String,System.String)">
+    <span dir="auto">FromText(Engine, string, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L172"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> based on a WebAssembly text format representation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromText(Engine engine, string name, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the module.</p>
+</dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The WebAssembly text format representation of the module.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromTextFile_" data-uid="Wasmtime.Module.FromTextFile*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromTextFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Module.FromTextFile(Wasmtime.Engine,System.String)">
+    <span dir="auto">FromTextFile(Engine, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L214"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> based on the path to a WebAssembly text format file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromTextFile(Engine engine, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the WebAssembly text format file.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_FromTextStream_" data-uid="Wasmtime.Module.FromTextStream*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_FromTextStream_Wasmtime_Engine_System_String_System_IO_Stream_" data-uid="Wasmtime.Module.FromTextStream(Wasmtime.Engine,System.String,System.IO.Stream)">
+    <span dir="auto">FromTextStream(Engine, string, Stream)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L226"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Module.html">Module</a> from a WebAssembly text format stream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Module FromTextStream(Engine engine, string name, Stream stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the module.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the module.</p>
+</dd>
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd><p>The stream of the module data.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Module.html">Module</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Module.html">Module</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_Serialize_" data-uid="Wasmtime.Module.Serialize*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Serialize" data-uid="Wasmtime.Module.Serialize">
+    <span dir="auto">Serialize()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L250"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serializes the module to an array of bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Serialize()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>Returns the serialized module as an array of bytes.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Module_Validate_" data-uid="Wasmtime.Module.Validate*" data-overload></a>
+
+  <h3 id="Wasmtime_Module_Validate_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Module.Validate(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">Validate(Engine, ReadOnlySpan&lt;byte&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L74"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates the given WebAssembly module.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? Validate(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for validation.</p>
+</dd>
+    <dt><code>bytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>The bytes of the WebAssembly module to validate.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Returns null if the module is valid or an error message if the module is invalid.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Module.cs/#L51" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

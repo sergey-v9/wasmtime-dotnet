@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Component | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Component | Wasmtime for .NET ">
+      
+      <meta name="description" content="Representation of a component in the component model.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Components_Component.md&amp;value=---%0Auid%3A%20Wasmtime.Components.Component%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Wasmtime.Components.Component">
+
+
+
+  <h1 id="Wasmtime_Components_Component" data-uid="Wasmtime.Components.Component" class="text-break">
+    <span dir="auto">Class Component</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a>.<a class="xref" href="Wasmtime.Components.html">Components</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Representation of a component in the component model.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Component : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Component</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_Components_Component_Deserialize_" data-uid="Wasmtime.Components.Component.Deserialize*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_Deserialize_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Components.Component.Deserialize(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">Deserialize(Engine, ReadOnlySpan&lt;byte&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deserializes a previously serialized component from a span of bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Component Deserialize(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use to deserialize the component.</p>
+</dd>
+    <dt><code>bytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>The previously serialized component bytes.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.Component.html">Component</a></dt>
+    <dd><p>Returns the <a class="xref" href="Wasmtime.Components.Component.html">Component</a> that was previously serialized.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Components_Component_Deserialize_Wasmtime_Engine_System_ReadOnlySpan_System_Byte___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The passed bytes must come from a previous call to <a class="xref" href="Wasmtime.Components.Component.html#Wasmtime_Components_Component_Serialize">Serialize()</a>.</p>
+</div>
+
+
+
+
+  <a id="Wasmtime_Components_Component_DeserializeFile_" data-uid="Wasmtime.Components.Component.DeserializeFile*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_DeserializeFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.DeserializeFile(Wasmtime.Engine,System.String)">
+    <span dir="auto">DeserializeFile(Engine, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L175"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deserializes a previously serialized component from a file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Component DeserializeFile(Engine engine, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to deserialize the component with.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the previously serialized component.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.Component.html">Component</a></dt>
+    <dd><p>Returns the <a class="xref" href="Wasmtime.Components.Component.html">Component</a> that was previously serialized.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Components_Component_DeserializeFile_Wasmtime_Engine_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The file's contents must come from a previous call to <a class="xref" href="Wasmtime.Components.Component.html#Wasmtime_Components_Component_Serialize">Serialize()</a>.</p>
+</div>
+
+
+
+
+  <a id="Wasmtime_Components_Component_Dispose_" data-uid="Wasmtime.Components.Component.Dispose*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_Dispose" data-uid="Wasmtime.Components.Component.Dispose">
+    <span dir="auto">Dispose()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_Component_FromBytes_" data-uid="Wasmtime.Components.Component.FromBytes*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_FromBytes_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Components.Component.FromBytes(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">FromBytes(Engine, ReadOnlySpan&lt;byte&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> given bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Component FromBytes(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the Component.</p>
+</dd>
+    <dt><code>bytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd><p>The bytes of the Component.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.Component.html">Component</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Components.Component.html">Component</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_Component_FromText_" data-uid="Wasmtime.Components.Component.FromText*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_FromText_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.FromText(Wasmtime.Engine,System.String)">
+    <span dir="auto">FromText(Engine, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> based on a WebAssembly text format representation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Component FromText(Engine engine, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the component.</p>
+</dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The WebAssembly text format representation of the component.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.Component.html">Component</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Components.Component.html">Component</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_Component_FromTextFile_" data-uid="Wasmtime.Components.Component.FromTextFile*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_FromTextFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.FromTextFile(Wasmtime.Engine,System.String)">
+    <span dir="auto">FromTextFile(Engine, string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> from a file in the WebAssembly text format.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Component FromTextFile(Engine engine, string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>engine</code> <a class="xref" href="Wasmtime.Engine.html">Engine</a></dt>
+    <dd><p>The engine to use for the component.</p>
+</dd>
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the file.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.Component.html">Component</a></dt>
+    <dd><p>Returns a new <a class="xref" href="Wasmtime.Components.Component.html">Component</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if an argument is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_GetExport_System_String_" data-uid="Wasmtime.Components.Component.GetExport(System.String)">
+    <span dir="auto">GetExport(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Looks up an export of this component by name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComponentExport? GetExport(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the export.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentExport.html">ComponentExport</a></dt>
+    <dd><p>The export index, or null if there is no such export.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">name</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_GetExport_System_String_Wasmtime_Components_ComponentExport_" data-uid="Wasmtime.Components.Component.GetExport(System.String,Wasmtime.Components.ComponentExport)">
+    <span dir="auto">GetExport(string, ComponentExport?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Looks up an export of this component by name, within an exported instance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComponentExport? GetExport(string name, ComponentExport? instance_export_index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the export.</p>
+</dd>
+    <dt><code>instance_export_index</code> <a class="xref" href="Wasmtime.Components.ComponentExport.html">ComponentExport</a></dt>
+    <dd><p>The instance export to look within, or null for the root.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentExport.html">ComponentExport</a></dt>
+    <dd><p>The export index, or null if there is no such export.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">name</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_Component_Serialize_" data-uid="Wasmtime.Components.Component.Serialize*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_Component_Serialize" data-uid="Wasmtime.Components.Component.Serialize">
+    <span dir="auto">Serialize()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>This function serializes compiled component artifacts as blob data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Serialize()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+    <dd><p>If the conversion is successful, the serialized compiled component.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L12" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

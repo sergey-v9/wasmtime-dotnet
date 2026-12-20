@@ -1,1175 +1,1647 @@
-﻿<!DOCTYPE html>
-<!--[if IE]><![endif]-->
+<!DOCTYPE html>
 <html>
-  
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Class Config
-   </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Class Config
-   ">
-    <meta name="generator" content="docfx 2.59.4.0">
-    
-    <link rel="shortcut icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
-    
-    
-    
-  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
-    <div id="wrapper">
-      <header>
-        
-        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
-              </a>
-            </div>
-            <div class="collapse navbar-collapse" id="navbar">
-              <form class="navbar-form navbar-right" role="search" id="search">
-                <div class="form-group">
-                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
-                </div>
+      <title>Class Config | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Config | Wasmtime for .NET ">
+      
+      <meta name="description" content="Represents a configuration used to create  instances.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config.md&amp;value=---%0Auid%3A%20Wasmtime.Config%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
-        </nav>
-        
-        <div class="subnav navbar navbar-default">
-          <div class="container hide-when-search" id="breadcrumb">
-            <ul class="breadcrumb">
-              <li></li>
-            </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
           </div>
         </div>
-      </header>
-      <div role="main" class="container body-content hide-when-search">
-        
-        <div class="sidenav hide-when-search">
-          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
-          <div class="sidetoggle collapse" id="sidetoggle">
-            <div id="sidetoc"></div>
-          </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
         </div>
-        <div class="article row grid-right">
-          <div class="col-md-10">
-            <article class="content wrap" id="_content" data-uid="Wasmtime.Config">
-  
-  
-  <h1 id="Wasmtime_Config" data-uid="Wasmtime.Config" class="text-break">Class Config
+
+        <article data-uid="Wasmtime.Config">
+
+
+
+  <h1 id="Wasmtime_Config" data-uid="Wasmtime.Config" class="text-break">
+    <span dir="auto">Class Config</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h1>
-  <div class="markdown level0 summary"><p>Represents a configuration used to create <a class="xref" href="Wasmtime.Engine.html">Engine</a> instances.</p>
-</div>
-  <div class="markdown level0 conceptual"></div>
-  <div class="inheritance">
-    <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">System.Object</span></div>
-    <div class="level1"><span class="xref">Config</span></div>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
   </div>
-  <h6><strong>Namespace</strong>: <a class="xref" href="Wasmtime.html">Wasmtime</a></h6>
-  <h6><strong>Assembly</strong>: Wasmtime.Dotnet.dll</h6>
-  <h5 id="Wasmtime_Config_syntax">Syntax</h5>
+
+  <div class="markdown summary"><p>Represents a configuration used to create <a class="xref" href="Wasmtime.Engine.html">Engine</a> instances.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public class Config : IDisposable</code></pre>
   </div>
-  <h3 id="constructors">Constructors
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">Config</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Wasmtime_Config__ctor_" data-uid="Wasmtime.Config.#ctor*" data-overload></a>
+
+  <h3 id="Wasmtime_Config__ctor" data-uid="Wasmtime.Config.#ctor">
+    <span dir="auto">Config()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L72"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config__ctor.md&amp;value=---%0Auid%3A%20Wasmtime.Config.%23ctor%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L68">View Source</a>
-  </span>
-  <a id="Wasmtime_Config__ctor_" data-uid="Wasmtime.Config.#ctor*"></a>
-  <h4 id="Wasmtime_Config__ctor" data-uid="Wasmtime.Config.#ctor">Config()</h4>
+
   <div class="markdown level1 summary"><p>Creates a new configuration.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config()</code></pre>
   </div>
-  <h3 id="methods">Methods
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_Config_Dispose_" data-uid="Wasmtime.Config.Dispose*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_Dispose" data-uid="Wasmtime.Config.Dispose">
+    <span dir="auto">Dispose()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L549"><i class="bi bi-code-slash"></i></a>
   </h3>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_Dispose.md&amp;value=---%0Auid%3A%20Wasmtime.Config.Dispose%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L330">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_Dispose_" data-uid="Wasmtime.Config.Dispose*"></a>
-  <h4 id="Wasmtime_Config_Dispose" data-uid="Wasmtime.Config.Dispose">Dispose()</h4>
-  <div class="markdown level1 summary"></div>
+
+  <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithBulkMemory_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithBulkMemory(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L160">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithBulkMemory_" data-uid="Wasmtime.Config.WithBulkMemory*"></a>
-  <h4 id="Wasmtime_Config_WithBulkMemory_System_Boolean_" data-uid="Wasmtime.Config.WithBulkMemory(System.Boolean)">WithBulkMemory(Boolean)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithBranchHinting_" data-uid="Wasmtime.Config.WithBranchHinting*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithBranchHinting_System_Boolean_" data-uid="Wasmtime.Config.WithBranchHinting(System.Boolean)">
+    <span dir="auto">WithBranchHinting(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L275"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether the WebAssembly branch-hinting proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithBranchHinting(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly branch hinting support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithBulkMemory_" data-uid="Wasmtime.Config.WithBulkMemory*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithBulkMemory_System_Boolean_" data-uid="Wasmtime.Config.WithBulkMemory(System.Boolean)">
+    <span dir="auto">WithBulkMemory(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L220"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly bulk memory support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithBulkMemory(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly bulk memory support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithCacheConfig_System_Nullable_System_String__.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithCacheConfig(System.Nullable%7BSystem.String%7D)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L318">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithCacheConfig_" data-uid="Wasmtime.Config.WithCacheConfig*"></a>
-  <h4 id="Wasmtime_Config_WithCacheConfig_System_Nullable_System_String__" data-uid="Wasmtime.Config.WithCacheConfig(System.Nullable{System.String})">WithCacheConfig(Nullable&lt;String&gt;)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly bulk memory support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithCacheConfig_" data-uid="Wasmtime.Config.WithCacheConfig*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithCacheConfig_System_String_" data-uid="Wasmtime.Config.WithCacheConfig(System.String)">
+    <span dir="auto">WithCacheConfig(string?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L462"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets the path to the Wasmtime cache configuration to use.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithCacheConfig(string? path)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.String</span>&gt;</td>
-        <td><span class="parametername">path</span></td>
-        <td><p>The path to the cache configuration file to use or null to load the default configuration.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Wasmtime_Config_WithCacheConfig_System_Nullable_System_String___remarks">Remarks</h5>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path to the cache configuration file to use or null to load the default configuration.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Config_WithCacheConfig_System_String__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>If the path is null, the default Wasmtime cache configuration will be used.</p>
 </div>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithCompilerStrategy_Wasmtime_CompilerStrategy_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithCompilerStrategy(Wasmtime.CompilerStrategy)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L204">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithCompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy*"></a>
-  <h4 id="Wasmtime_Config_WithCompilerStrategy_Wasmtime_CompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy(Wasmtime.CompilerStrategy)">WithCompilerStrategy(CompilerStrategy)</h4>
+
+
+
+
+  <a id="Wasmtime_Config_WithCompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithCompilerStrategy_Wasmtime_CompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy(Wasmtime.CompilerStrategy)">
+    <span dir="auto">WithCompilerStrategy(CompilerStrategy)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L321"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets the compiler strategy to use.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithCompilerStrategy(CompilerStrategy strategy)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.CompilerStrategy.html">CompilerStrategy</a></td>
-        <td><span class="parametername">strategy</span></td>
-        <td><p>The compiler strategy to use.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithCraneliftDebugVerifier_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithCraneliftDebugVerifier(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L220">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithCraneliftDebugVerifier_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier*"></a>
-  <h4 id="Wasmtime_Config_WithCraneliftDebugVerifier_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier(System.Boolean)">WithCraneliftDebugVerifier(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>strategy</code> <a class="xref" href="Wasmtime.CompilerStrategy.html">CompilerStrategy</a></dt>
+    <dd><p>The compiler strategy to use.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithComponentModel_" data-uid="Wasmtime.Config.WithComponentModel*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithComponentModel_System_Boolean_" data-uid="Wasmtime.Config.WithComponentModel(System.Boolean)">
+    <span dir="auto">WithComponentModel(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L542"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether the WebAssembly component-model proposal will be enabled for compilation. For more
+information see the Rust documentation at
+<a href="https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.wasm_component_model">https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.wasm_component_model</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithComponentModel(bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable component model or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithCraneliftDebugVerifier_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithCraneliftDebugVerifier_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier(System.Boolean)">
+    <span dir="auto">WithCraneliftDebugVerifier(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L337"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable the Cranelift debug verifier.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithCraneliftDebugVerifier(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable the Cranelift debug verifier or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithCraneliftNaNCanonicalization_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithCraneliftNaNCanonicalization(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L239">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithCraneliftNaNCanonicalization_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization*"></a>
-  <h4 id="Wasmtime_Config_WithCraneliftNaNCanonicalization_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization(System.Boolean)">WithCraneliftNaNCanonicalization(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable the Cranelift debug verifier or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithCraneliftNaNCanonicalization_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithCraneliftNaNCanonicalization_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization(System.Boolean)">
+    <span dir="auto">WithCraneliftNaNCanonicalization(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L367"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Configures whether Cranelift should perform a NaN-canonicalization pass.</p>
 <p>When Cranelift is used as a code generation backend this will configure
-it to replace NaNs with a single canonical value.This is useful for users
+it to replace NaNs with a single canonical value. This is useful for users
 requiring entirely deterministic WebAssembly computation.</p>
 <p>This is not required by the WebAssembly spec, so it is not enabled by default.</p>
 <p>The default value for this is <code>false</code></p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithCraneliftNaNCanonicalization(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable the Cranelift nan canonicalization or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithDebugInfo_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithDebugInfo(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L78">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithDebugInfo_" data-uid="Wasmtime.Config.WithDebugInfo*"></a>
-  <h4 id="Wasmtime_Config_WithDebugInfo_System_Boolean_" data-uid="Wasmtime.Config.WithDebugInfo(System.Boolean)">WithDebugInfo(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable the Cranelift nan canonicalization or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithDebugInfo_" data-uid="Wasmtime.Config.WithDebugInfo*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithDebugInfo_System_Boolean_" data-uid="Wasmtime.Config.WithDebugInfo(System.Boolean)">
+    <span dir="auto">WithDebugInfo(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not to enable debug information.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithDebugInfo(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable debug information or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithDynamicMemoryGuardSize_System_UInt64_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithDynamicMemoryGuardSize(System.UInt64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L304">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithDynamicMemoryGuardSize_" data-uid="Wasmtime.Config.WithDynamicMemoryGuardSize*"></a>
-  <h4 id="Wasmtime_Config_WithDynamicMemoryGuardSize_System_UInt64_" data-uid="Wasmtime.Config.WithDynamicMemoryGuardSize(System.UInt64)">WithDynamicMemoryGuardSize(UInt64)</h4>
-  <div class="markdown level1 summary"><p>Sets the maximum size of the guard region for dynamic WebAssembly linear memories.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithDynamicMemoryGuardSize(ulong size)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.UInt64</span></td>
-        <td><span class="parametername">size</span></td>
-        <td><p>The maximum guard region size for dynamic WebAssembly linear memories, in bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithEpochInterruption_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithEpochInterruption(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L89">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithEpochInterruption_" data-uid="Wasmtime.Config.WithEpochInterruption*"></a>
-  <h4 id="Wasmtime_Config_WithEpochInterruption_System_Boolean_" data-uid="Wasmtime.Config.WithEpochInterruption(System.Boolean)">WithEpochInterruption(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable debug information or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithEpochInterruption_" data-uid="Wasmtime.Config.WithEpochInterruption*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithEpochInterruption_System_Boolean_" data-uid="Wasmtime.Config.WithEpochInterruption(System.Boolean)">
+    <span dir="auto">WithEpochInterruption(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not to enable epoch-based interruption of WebAssembly code.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithEpochInterruption(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable epoch-based interruption or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithFuelConsumption_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithFuelConsumption(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L100">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithFuelConsumption_" data-uid="Wasmtime.Config.WithFuelConsumption*"></a>
-  <h4 id="Wasmtime_Config_WithFuelConsumption_System_Boolean_" data-uid="Wasmtime.Config.WithFuelConsumption(System.Boolean)">WithFuelConsumption(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable epoch-based interruption or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithExceptions_" data-uid="Wasmtime.Config.WithExceptions*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithExceptions_System_Boolean_" data-uid="Wasmtime.Config.WithExceptions(System.Boolean)">
+    <span dir="auto">WithExceptions(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L286"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether the WebAssembly exceptions proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithExceptions(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable exceptions or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithFuelConsumption_" data-uid="Wasmtime.Config.WithFuelConsumption*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithFuelConsumption_System_Boolean_" data-uid="Wasmtime.Config.WithFuelConsumption(System.Boolean)">
+    <span dir="auto">WithFuelConsumption(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not to enable fuel consumption for WebAssembly code.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithFuelConsumption(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable fuel consumption or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithMaximumStackSize_System_Int32_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithMaximumStackSize(System.Int32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L111">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithMaximumStackSize_" data-uid="Wasmtime.Config.WithMaximumStackSize*"></a>
-  <h4 id="Wasmtime_Config_WithMaximumStackSize_System_Int32_" data-uid="Wasmtime.Config.WithMaximumStackSize(System.Int32)">WithMaximumStackSize(Int32)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable fuel consumption or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithFunctionReferences_" data-uid="Wasmtime.Config.WithFunctionReferences*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithFunctionReferences_System_Boolean_" data-uid="Wasmtime.Config.WithFunctionReferences(System.Boolean)">
+    <span dir="auto">WithFunctionReferences(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether the WebAssembly typed function reference types proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithFunctionReferences(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable function references or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithGc_" data-uid="Wasmtime.Config.WithGc*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithGc_System_Boolean_" data-uid="Wasmtime.Config.WithGc(System.Boolean)">
+    <span dir="auto">WithGc(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether the WebAssembly GC proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithGc(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable GC or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMacosMachPorts_" data-uid="Wasmtime.Config.WithMacosMachPorts*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMacosMachPorts_System_Boolean_" data-uid="Wasmtime.Config.WithMacosMachPorts(System.Boolean)">
+    <span dir="auto">WithMacosMachPorts(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L483"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether, when on macOS, Mach ports are used for exception handling
+instead of traditional Unix-based signal handling.</p>
+<p>Unlike Wasmtime itself, this dotnet library defaults to false: with Mach ports, once WebAssembly has run on a
+thread, a fault on that thread such as a NullReferenceException terminates the process instead of being thrown.
+Wasmtime decides this once per process, so every engine in a process must use the same value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithMacosMachPorts(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable Mach ports or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMaximumStackSize_" data-uid="Wasmtime.Config.WithMaximumStackSize*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMaximumStackSize_System_Int32_" data-uid="Wasmtime.Config.WithMaximumStackSize(System.Int32)">
+    <span dir="auto">WithMaximumStackSize(int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L158"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets the maximum WebAssembly stack size.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithMaximumStackSize(int size)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Int32</span></td>
-        <td><span class="parametername">size</span></td>
-        <td><p>The maximum WebAssembly stack size, in bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithMemory64_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithMemory64(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L193">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithMemory64_" data-uid="Wasmtime.Config.WithMemory64*"></a>
-  <h4 id="Wasmtime_Config_WithMemory64_System_Boolean_" data-uid="Wasmtime.Config.WithMemory64(System.Boolean)">WithMemory64(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The maximum WebAssembly stack size, in bytes.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMemory64_" data-uid="Wasmtime.Config.WithMemory64*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMemory64_System_Boolean_" data-uid="Wasmtime.Config.WithMemory64(System.Boolean)">
+    <span dir="auto">WithMemory64(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L253"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly memory64 support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithMemory64(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly memory64 support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithMultiMemory_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithMultiMemory(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L182">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithMultiMemory_" data-uid="Wasmtime.Config.WithMultiMemory*"></a>
-  <h4 id="Wasmtime_Config_WithMultiMemory_System_Boolean_" data-uid="Wasmtime.Config.WithMultiMemory(System.Boolean)">WithMultiMemory(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly memory64 support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMemoryGuardSize_" data-uid="Wasmtime.Config.WithMemoryGuardSize*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMemoryGuardSize_System_UInt64_" data-uid="Wasmtime.Config.WithMemoryGuardSize(System.UInt64)">
+    <span dir="auto">WithMemoryGuardSize(ulong)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L448"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the size of the guard region used at the end of a linear memory’s address space reservation</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithMemoryGuardSize(ulong size)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd><p>The size, in bytes, of the guard region used at the end of a linear memory’s address space reservation</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMemoryInitCopyOnWrite_" data-uid="Wasmtime.Config.WithMemoryInitCopyOnWrite*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMemoryInitCopyOnWrite_System_Boolean_" data-uid="Wasmtime.Config.WithMemoryInitCopyOnWrite(System.Boolean)">
+    <span dir="auto">WithMemoryInitCopyOnWrite(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L437"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether copy-on-write memory-mapped data is used to initialize a linear memory.
+Initializing linear memory via a copy-on-write mapping can drastically improve instantiation costs of a
+WebAssembly module because copying memory is deferred. Additionally if a page of memory is only ever read
+from WebAssembly and never written to then the same underlying page of data will be reused between
+all instantiations of a module meaning that if a module is instantiated many times this can lower the
+overall memory required needed to run that module.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithMemoryInitCopyOnWrite(bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable copy on write for memory initialisation or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMemoryMayMove_" data-uid="Wasmtime.Config.WithMemoryMayMove*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMemoryMayMove_System_Boolean_" data-uid="Wasmtime.Config.WithMemoryMayMove(System.Boolean)">
+    <span dir="auto">WithMemoryMayMove(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L348"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether memory_reservation is the maximal size of linear memory. <a class="xref" href="Wasmtime.Config.html#Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_">WithStaticMemoryMaximumSize(ulong)</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithMemoryMayMove(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to allow memory base pointer to move or false to disable</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMemoryReservationForGrowth_" data-uid="Wasmtime.Config.WithMemoryReservationForGrowth*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMemoryReservationForGrowth_System_UInt64_" data-uid="Wasmtime.Config.WithMemoryReservationForGrowth(System.UInt64)">
+    <span dir="auto">WithMemoryReservationForGrowth(ulong)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L421"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures the size, in bytes, of the extra virtual memory space reserved for memories to grow into after being relocated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithMemoryReservationForGrowth(ulong size)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd><p>The extra reserved bytes of virtual memory reserved for future growth.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMultiMemory_" data-uid="Wasmtime.Config.WithMultiMemory*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMultiMemory_System_Boolean_" data-uid="Wasmtime.Config.WithMultiMemory(System.Boolean)">
+    <span dir="auto">WithMultiMemory(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L242"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly multi-memory support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithMultiMemory(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly multi-memory support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithMultiValue_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithMultiValue(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L171">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithMultiValue_" data-uid="Wasmtime.Config.WithMultiValue*"></a>
-  <h4 id="Wasmtime_Config_WithMultiValue_System_Boolean_" data-uid="Wasmtime.Config.WithMultiValue(System.Boolean)">WithMultiValue(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly multi-memory support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithMultiValue_" data-uid="Wasmtime.Config.WithMultiValue*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithMultiValue_System_Boolean_" data-uid="Wasmtime.Config.WithMultiValue(System.Boolean)">
+    <span dir="auto">WithMultiValue(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L231"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly multi-value support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithMultiValue(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly multi-value support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithOptimizationLevel_Wasmtime_OptimizationLevel_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithOptimizationLevel(Wasmtime.OptimizationLevel)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L250">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithOptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel*"></a>
-  <h4 id="Wasmtime_Config_WithOptimizationLevel_Wasmtime_OptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel(Wasmtime.OptimizationLevel)">WithOptimizationLevel(OptimizationLevel)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly multi-value support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithOptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithOptimizationLevel_Wasmtime_OptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel(Wasmtime.OptimizationLevel)">
+    <span dir="auto">WithOptimizationLevel(OptimizationLevel)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L378"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets the optimization level to use.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithOptimizationLevel(OptimizationLevel level)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.OptimizationLevel.html">OptimizationLevel</a></td>
-        <td><span class="parametername">level</span></td>
-        <td><p>The optimization level to use.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithProfilingStrategy_Wasmtime_ProfilingStrategy_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithProfilingStrategy(Wasmtime.ProfilingStrategy)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L266">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy*"></a>
-  <h4 id="Wasmtime_Config_WithProfilingStrategy_Wasmtime_ProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy(Wasmtime.ProfilingStrategy)">WithProfilingStrategy(ProfilingStrategy)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>level</code> <a class="xref" href="Wasmtime.OptimizationLevel.html">OptimizationLevel</a></dt>
+    <dd><p>The optimization level to use.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithParallelCompilation_" data-uid="Wasmtime.Config.WithParallelCompilation*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithParallelCompilation_System_Boolean_" data-uid="Wasmtime.Config.WithParallelCompilation(System.Boolean)">
+    <span dir="auto">WithParallelCompilation(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L310"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether wasmtime should compile a module using multiple threads.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithParallelCompilation(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable parallel compilation or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithPoolingAllocationStrategy_" data-uid="Wasmtime.Config.WithPoolingAllocationStrategy*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithPoolingAllocationStrategy_Wasmtime_PoolingAllocationConfig_" data-uid="Wasmtime.Config.WithPoolingAllocationStrategy(Wasmtime.PoolingAllocationConfig)">
+    <span dir="auto">WithPoolingAllocationStrategy(PoolingAllocationConfig)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L529"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the Wasmtime allocation strategy to use the pooling allocator. For more
+information see the Rust documentation at
+<a href="https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.allocation_strategy">https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.allocation_strategy</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithPoolingAllocationStrategy(PoolingAllocationConfig strategy)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>strategy</code> <a class="xref" href="Wasmtime.PoolingAllocationConfig.html">PoolingAllocationConfig</a></dt>
+    <dd><p>The pooling strategy config</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithProfilingStrategy_Wasmtime_ProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy(Wasmtime.ProfilingStrategy)">
+    <span dir="auto">WithProfilingStrategy(ProfilingStrategy)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L394"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets the profiling strategy to use.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithProfilingStrategy(ProfilingStrategy strategy)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.ProfilingStrategy.html">ProfilingStrategy</a></td>
-        <td><span class="parametername">strategy</span></td>
-        <td><p>The profiling strategy to use.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithReferenceTypes_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithReferenceTypes(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L138">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithReferenceTypes_" data-uid="Wasmtime.Config.WithReferenceTypes*"></a>
-  <h4 id="Wasmtime_Config_WithReferenceTypes_System_Boolean_" data-uid="Wasmtime.Config.WithReferenceTypes(System.Boolean)">WithReferenceTypes(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>strategy</code> <a class="xref" href="Wasmtime.ProfilingStrategy.html">ProfilingStrategy</a></dt>
+    <dd><p>The profiling strategy to use.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithReferenceTypes_" data-uid="Wasmtime.Config.WithReferenceTypes*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithReferenceTypes_System_Boolean_" data-uid="Wasmtime.Config.WithReferenceTypes(System.Boolean)">
+    <span dir="auto">WithReferenceTypes(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L185"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly reference types support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithReferenceTypes(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly reference types support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithSIMD_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithSIMD(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L149">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithSIMD_" data-uid="Wasmtime.Config.WithSIMD*"></a>
-  <h4 id="Wasmtime_Config_WithSIMD_System_Boolean_" data-uid="Wasmtime.Config.WithSIMD(System.Boolean)">WithSIMD(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly reference types support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithRelaxedSIMD_" data-uid="Wasmtime.Config.WithRelaxedSIMD*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithRelaxedSIMD_System_Boolean_System_Boolean_" data-uid="Wasmtime.Config.WithRelaxedSIMD(System.Boolean,System.Boolean)">
+    <span dir="auto">WithRelaxedSIMD(bool, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L208"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether or not to enable WebAssembly Relaxed SIMD support. New SIMD instructions that may be non-deterministic across different hosts unless deterministic mode is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithRelaxedSIMD(bool enable, bool deterministic)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly Relaxed SIMD support or false to disable.</p>
+</dd>
+    <dt><code>deterministic</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable deterministic mode for WebAssembly Relaxed SIMD or false to allow non-deterministic execution.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithSignalsBasedTraps_" data-uid="Wasmtime.Config.WithSignalsBasedTraps*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithSignalsBasedTraps_System_Boolean_" data-uid="Wasmtime.Config.WithSignalsBasedTraps(System.Boolean)">
+    <span dir="auto">WithSignalsBasedTraps(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L516"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether traps such as out-of-bounds memory accesses, division by zero and <code>unreachable</code> are
+detected with signal handlers (vectored exception handlers on Windows), or with explicit checks in the
+generated code. Defaults to true.</p>
+<p>Disabling it costs some execution speed. It is required on Windows when the process enforces hardware
+shadow stacks (Intel CET), which the apphost executable of .NET 9 and later opts into on supporting
+hardware: recovering from a signal-based trap there, stack overflow included, terminates the process
+instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapException</a>.</p>
+<p>For more information see the Rust documentation at <a href="https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.signals_based_traps">https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.signals_based_traps</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithSignalsBasedTraps(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to use signal handlers for traps or false to use explicit checks.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithSIMD_" data-uid="Wasmtime.Config.WithSIMD*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithSIMD_System_Boolean_" data-uid="Wasmtime.Config.WithSIMD(System.Boolean)">
+    <span dir="auto">WithSIMD(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly SIMD support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithSIMD(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly SIMD support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithStaticMemoryGuardSize_System_UInt64_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithStaticMemoryGuardSize(System.UInt64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L293">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithStaticMemoryGuardSize_" data-uid="Wasmtime.Config.WithStaticMemoryGuardSize*"></a>
-  <h4 id="Wasmtime_Config_WithStaticMemoryGuardSize_System_UInt64_" data-uid="Wasmtime.Config.WithStaticMemoryGuardSize(System.UInt64)">WithStaticMemoryGuardSize(UInt64)</h4>
-  <div class="markdown level1 summary"><p>Sets the maximum size of the guard region for static WebAssembly linear memories.</p>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly SIMD support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithStaticMemoryMaximumSize_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize(System.UInt64)">
+    <span dir="auto">WithStaticMemoryMaximumSize(ulong)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L410"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures the size, in bytes, of initial memory reservation size for linear memories. If <a class="xref" href="Wasmtime.Config.html#Wasmtime_Config_WithMemoryMayMove_System_Boolean_">WithMemoryMayMove(bool)</a> is not set, this is the maximum size of memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithStaticMemoryGuardSize(ulong size)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.UInt64</span></td>
-        <td><span class="parametername">size</span></td>
-        <td><p>The maximum guard region size for static WebAssembly linear memories, in bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithStaticMemoryMaximumSize(System.UInt64)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L282">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithStaticMemoryMaximumSize_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize*"></a>
-  <h4 id="Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize(System.UInt64)">WithStaticMemoryMaximumSize(UInt64)</h4>
-  <div class="markdown level1 summary"><p>Sets the maximum size of static WebAssembly linear memories.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithStaticMemoryMaximumSize(ulong size)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.UInt64</span></td>
-        <td><span class="parametername">size</span></td>
-        <td><p>The maximum size of static WebAssembly linear memories, in bytes.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <span class="small pull-right mobile-hide">
-    <span class="divider">|</span>
-    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config_WithWasmThreads_System_Boolean_.md&amp;value=---%0Auid%3A%20Wasmtime.Config.WithWasmThreads(System.Boolean)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Improve this Doc</a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L127">View Source</a>
-  </span>
-  <a id="Wasmtime_Config_WithWasmThreads_" data-uid="Wasmtime.Config.WithWasmThreads*"></a>
-  <h4 id="Wasmtime_Config_WithWasmThreads_System_Boolean_" data-uid="Wasmtime.Config.WithWasmThreads(System.Boolean)">WithWasmThreads(Boolean)</h4>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd><p>The initial size of static WebAssembly linear memories, in bytes.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithTailCalls_" data-uid="Wasmtime.Config.WithTailCalls*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithTailCalls_System_Boolean_" data-uid="Wasmtime.Config.WithTailCalls(System.Boolean)">
+    <span dir="auto">WithTailCalls(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether or not to the WebAssembly tail call proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithTailCalls(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable tail calls or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithUnwindInfo_" data-uid="Wasmtime.Config.WithUnwindInfo*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithUnwindInfo_System_Boolean_" data-uid="Wasmtime.Config.WithUnwindInfo(System.Boolean)">
+    <span dir="auto">WithUnwindInfo(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L496"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Configures whether to generate native unwind information (e.g. .eh_frame on Linux).</p>
+<p>For more information see the Rust documentation at <a href="https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.native_unwind_info">https://docs.wasmtime.dev/api/wasmtime/struct.Config.html#method.native_unwind_info</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithUnwindInfo(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable unwind info or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithWasmThreads_" data-uid="Wasmtime.Config.WithWasmThreads*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithWasmThreads_System_Boolean_" data-uid="Wasmtime.Config.WithWasmThreads(System.Boolean)">
+    <span dir="auto">WithWasmThreads(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L174"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly threads support.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Config WithWasmThreads(bool enable)</code></pre>
   </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">System.Boolean</span></td>
-        <td><span class="parametername">enable</span></td>
-        <td><p>True to enable WebAssembly threads support or false to disable.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="Wasmtime.Config.html">Config</a></td>
-        <td><p>Returns the current config.</p>
-</td>
-      </tr>
-    </tbody>
-  </table>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly threads support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Config_WithWideArithmetic_" data-uid="Wasmtime.Config.WithWideArithmetic*" data-overload></a>
+
+  <h3 id="Wasmtime_Config_WithWideArithmetic_System_Boolean_" data-uid="Wasmtime.Config.WithWideArithmetic(System.Boolean)">
+    <span dir="auto">WithWideArithmetic(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L264"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets whether the WebAssembly wide-arithmetic proposal is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Config WithWideArithmetic(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True to enable WebAssembly wide arithmetic support or false to disable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Config.html">Config</a></dt>
+    <dd><p>Returns the current config.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
 </article>
-          </div>
-          
-          <div class="hidden-sm col-md-2" role="complementary">
-            <div class="sideaffix">
-              <div class="contribution">
-                <ul class="nav">
-                  <li>
-                    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config.md&amp;value=---%0Auid%3A%20Wasmtime.Config%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Improve this Doc</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/peterhuene/wasmtime-dotnet/blob/main/src/Config.cs/#L63" class="contribution-link">View Source</a>
-                  </li>
-                </ul>
-              </div>
-              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
-                <div></div>
-              </nav>
-            </div>
-          </div>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L67" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
         </div>
       </div>
-      
-      <footer>
-        <div class="grad-bottom"></div>
-        <div class="footer">
-          <div class="container">
-            <span class="pull-right">
-              <a href="#top">Back to top</a>
-            </span>
-            
-            <span>Generated by <strong>DocFX</strong></span>
-          </div>
-        </div>
-      </footer>
-    </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
-    <script type="text/javascript" src="../styles/docfx.js"></script>
-    <script type="text/javascript" src="../styles/main.js"></script>
+    </footer>
   </body>
 </html>

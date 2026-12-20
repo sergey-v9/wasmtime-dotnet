@@ -1,0 +1,4 @@
+/* The project has no logo of its own; hide the default docfx one. */
+#logo {
+  display: none;
+}

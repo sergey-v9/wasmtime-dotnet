@@ -1,189 +1,181 @@
-﻿<!DOCTYPE html>
-<!--[if IE]><![endif]-->
+<!DOCTYPE html>
 <html>
-  
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Introduction to .NET embedding of Wasmtime </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Introduction to .NET embedding of Wasmtime ">
-    <meta name="generator" content="docfx 2.59.4.0">
-    
-    <link rel="shortcut icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
-    
-    
-    
-  </head>  <body data-spy="scroll" data-target="#affix" data-offset="120">
-    <div id="wrapper">
-      <header>
-        
-        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              
-              <a class="navbar-brand" href="../index.html">
-                <img id="logo" class="svg" src="../logo.svg" alt="">
-              </a>
-            </div>
-            <div class="collapse navbar-collapse" id="navbar">
-              <form class="navbar-form navbar-right" role="search" id="search">
-                <div class="form-group">
-                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
-                </div>
+      <title>Getting started | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Getting started | Wasmtime for .NET ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/intro.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
               </form>
             </div>
           </div>
-        </nav>
-        
-        <div class="subnav navbar navbar-default">
-          <div class="container hide-when-search" id="breadcrumb">
-            <ul class="breadcrumb">
-              <li></li>
-            </ul>
-          </div>
         </div>
-      </header>
-      <div role="main" class="container body-content hide-when-search">
-        
-        <div class="sidenav hide-when-search">
-          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
-          <div class="sidetoggle collapse" id="sidetoggle">
-            <div id="sidetoc"></div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
           </div>
-        </div>
-        <div class="article row grid-right">
-          <div class="col-md-10">
-            <article class="content wrap" id="_content" data-uid="">
-<h1 id="introduction-to-net-embedding-of-wasmtime">Introduction to .NET embedding of Wasmtime</h1>
-
-<p><a href="https://github.com/bytecodealliance/wasmtime">Wasmtime</a> is a standalone runtime capable of executing <a href="https://webassembly.org/">WebAssembly</a> outside of a web browser.</p>
-<p>The <a href="https://github.com/bytecodealliance/wasmtime-dotnet">.NET embedding of Wasmtime</a> enables .NET developers to easily instantiate and execute WebAssembly modules using Wasmtime.</p>
-<p>For this tutorial, we will create a WebAssembly module and use that WebAssembly module from a .NET 5 application.</p>
-<h1 id="a-simple-webassembly-module">A simple WebAssembly module</h1>
-<p>One of the reasons why WebAssembly is so exciting is that <a href="https://github.com/appcypher/awesome-wasm-langs">many languages are able to target WebAssembly</a>.  This means, for example, a plugin model based on WebAssembly could enable developers to write sandboxed, cross-platform plugins in any number of languages.</p>
-<p>For this introduction, however, we will use a  WebAssembly module in <a href="https://developer.mozilla.org/en-US/docs/WebAssembly/Understanding_the_text_format">WebAssembly Text Format</a>:</p>
-<pre><code class="lang-text">(module
-  (func $hello (import &quot;&quot; &quot;hello&quot;))
-  (func (export &quot;run&quot;) (call $hello))
-)
-</code></pre>
-<p>This module simply imports a <code>hello</code> function from the host and exports a <code>run</code> function that calls the imported function.</p>
-<h1 id="using-the-webassembly-module-from-net">Using the WebAssembly module from .NET</h1>
-<h2 id="installing-a-net-5-sdk">Installing a .NET 5 SDK</h2>
-<p>Install a <a href="https://dotnet.microsoft.com/download/dotnet/5.0">.NET 5 SDK</a> for your platform if you haven't already.</p>
-<p>This will add a <code>dotnet</code> command to your PATH.</p>
-<h2 id="creating-the-net-project">Creating the .NET project</h2>
-<p>The .NET program will be a simple console application, so create a new console project with <code>dotnet new</code>:</p>
-<pre><code class="lang-text">mkdir tutorial
-cd tutorial
-dotnet new console
-</code></pre>
-<h2 id="referencing-the-wasmtime-package">Referencing the Wasmtime package</h2>
-<p>To use the .NET embedding of Wasmtime from the project, we need to add a reference to the <a href="https://www.nuget.org/packages/Wasmtime">Wasmtime NuGet package</a>:</p>
-<pre><code class="lang-text">dotnet add package wasmtime
-</code></pre>
-<p>This will add a <code>PackageReference</code> to the project file so that .NET embedding for Wasmtime can be used.</p>
-<h2 id="implementing-the-net-code">Implementing the .NET code</h2>
-<p>Replace the contents of <code>Program.cs</code> with the following:</p>
-<pre><code class="lang-c#">using System;
-using Wasmtime;
-
-namespace Tutorial
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            using var engine = new Engine();
-
-            using var module = Module.FromText(
-                engine,
-                &quot;hello&quot;,
-                &quot;(module (func $hello (import \&quot;\&quot; \&quot;hello\&quot;)) (func (export \&quot;run\&quot;) (call $hello)))&quot;
-            );
-
-            using var linker = new Linker(engine);
-            using var store = new Store(engine);
-
-            linker.Define(
-                &quot;&quot;,
-                &quot;hello&quot;,
-                Function.FromCallback(store, () =&gt; Console.WriteLine(&quot;Hello from C#!&quot;))
-            );
-
-            var instance = linker.Instantiate(store, module);
-            var run = instance.GetAction(store, &quot;run&quot;);
-            run();
-        }
-    }
-}
-</code></pre>
-<p>The <a href="https://bytecodealliance.github.io/wasmtime-dotnet/api/Wasmtime.Linker.html"><code>Linker</code></a> class is responsible for linking in those defined functions, such as <code>hello</code> in this example.</p>
-<p>Here we are defining a function named <code>hello</code> that simply prints <code>Hello from C#!</code> when called from WebAssembly.</p>
-<p>A WebAssembly module <em>instantiation</em> is the stateful representation of a module that can be executed.</p>
-<p>This code is calling the <code>run</code> function defined in WebAssembly that is exported by the instance; this function then calls the <code>hello</code> function defined in C#.</p>
-<h2 id="building-the-net-application">Building the .NET application</h2>
-<p>Use <code>dotnet build</code> to build the .NET application:</p>
-<pre><code class="lang-text">dotnet build
-</code></pre>
-<p>This will create a <code>tutorial</code> (or <code>tutorial.exe</code> on Windows) executable in the <code>bin/Debug/net5.0</code> directory that implements the .NET application.</p>
-<h2 id="running-the-net-application">Running the .NET application</h2>
-<p>To run the .NET application, simply invoke the executable file or use <code>dotnet</code>:</p>
-<pre><code class="lang-text">dotnet run
-</code></pre>
-<p>This should result in the following output:</p>
-<pre><code class="lang-text">Hello from C#!
-</code></pre>
-</article>
-          </div>
-          
-          <div class="hidden-sm col-md-2" role="complementary">
-            <div class="sideaffix">
-              <div class="contribution">
-                <ul class="nav">
-                  <li>
-                    <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/intro.md/#L1" class="contribution-link">Improve this Doc</a>
-                  </li>
-                </ul>
-              </div>
-              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
-                <div></div>
-              </nav>
-            </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
           </div>
         </div>
       </div>
-      
-      <footer>
-        <div class="grad-bottom"></div>
-        <div class="footer">
-          <div class="container">
-            <span class="pull-right">
-              <a href="#top">Back to top</a>
-            </span>
-            
-            <span>Generated by <strong>DocFX</strong></span>
-          </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
         </div>
-      </footer>
-    </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
-    <script type="text/javascript" src="../styles/docfx.js"></script>
-    <script type="text/javascript" src="../styles/main.js"></script>
+
+        <article data-uid="">
+<h1 id="getting-started">Getting started</h1>
+
+<p>This walkthrough loads a small WebAssembly module, gives it a function implemented in C#, and calls it.</p>
+<h2 id="the-module">The module</h2>
+<p>The module imports a <code>hello</code> function from the host and exports a <code>run</code> function that calls it. Save it as <code>hello.wat</code>:</p>
+<pre><code class="lang-wasm">(module
+  (type $t0 (func))
+  (import &quot;&quot; &quot;hello&quot; (func $.hello (type $t0)))
+  (func $run
+    call $.hello
+  )
+  (export &quot;run&quot; (func $run))
+)
+</code></pre><h2 id="the-project">The project</h2>
+<p>Create a console project and add the <a href="https://www.nuget.org/packages/Wasmtime">Wasmtime package</a>:</p>
+<pre><code class="lang-text">mkdir hello
+cd hello
+dotnet new console
+dotnet add package Wasmtime
+</code></pre>
+<p>Copy <code>hello.wat</code> to the output directory by adding this to the project file:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;None Update=&quot;hello.wat&quot; CopyToOutputDirectory=&quot;PreserveNewest&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<h2 id="the-code">The code</h2>
+<p>Replace the contents of <code>Program.cs</code> with:</p>
+<pre><code class="lang-csharp">using System;
+using Wasmtime;
+
+using var engine = new Engine();
+using var module = Module.FromTextFile(engine, &quot;hello.wat&quot;);
+using var linker = new Linker(engine);
+using var store = new Store(engine);
+
+linker.Define(
+    &quot;&quot;,
+    &quot;hello&quot;,
+    Function.FromCallback(store, () =&gt; Console.WriteLine(&quot;Hello from C#, WebAssembly!&quot;))
+);
+
+var instance = linker.Instantiate(store, module);
+
+var run = instance.GetAction(&quot;run&quot;);
+if (run is null)
+{
+    Console.WriteLine(&quot;error: run export is missing&quot;);
+    return;
+}
+
+run();
+</code></pre>
+<p>An <a class="xref" href="../api/Wasmtime.Engine.html">Engine</a> holds the compiler settings and is shared by everything else. A <a class="xref" href="../api/Wasmtime.Module.html">Module</a> is the compiled code. A <a class="xref" href="../api/Wasmtime.Store.html">Store</a> owns the state of the instances created in it. The <a class="xref" href="../api/Wasmtime.Linker.html">Linker</a> is where the host defines what the module imports, here a <code>hello</code> function that prints a message.</p>
+<p><code>Instantiate</code> creates an <a class="xref" href="../api/Wasmtime.Instance.html">Instance</a> of the module. <code>GetAction</code> looks up the exported <code>run</code> function and returns it as a delegate, or <code>null</code> if there is no export with that name and signature.</p>
+<h2 id="running-it">Running it</h2>
+<pre><code class="lang-text">dotnet run
+</code></pre>
+<p>This prints:</p>
+<pre><code class="lang-text">Hello from C#, WebAssembly!
+</code></pre>
+<p>The same program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/hello">examples/hello</a>.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/intro.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

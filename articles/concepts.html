@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>How it fits together | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="How it fits together | Wasmtime for .NET ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/concepts.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="how-it-fits-together">How it fits together</h1>
+
+<p>Five types do most of the work.</p>
+<pre><code class="lang-mermaid">flowchart LR
+    Config --&gt; Engine
+    Engine --&gt; Module
+    Engine --&gt; Linker
+    Engine --&gt; Store
+    Module --&gt; Instance
+    Linker --&gt; Instance
+    Store --&gt; Instance
+</code></pre>
+<ul>
+<li>An <a class="xref" href="../api/Wasmtime.Engine.html">Engine</a> compiles and runs WebAssembly. It is created from a <a class="xref" href="../api/Wasmtime.Config.html">Config</a>, and one engine per process is usually enough.</li>
+<li>A <a class="xref" href="../api/Wasmtime.Module.html">Module</a> is compiled WebAssembly code. Compiling is the expensive step, so keep the module and instantiate it as often as you need. A compiled module can also be saved with <code>Serialize</code> and loaded again with <code>Deserialize</code>.</li>
+<li>A <a class="xref" href="../api/Wasmtime.Store.html">Store</a> owns everything that exists while code runs: instances, memories, globals, tables and host functions. Disposing the store frees them. Limits such as fuel are set per store.</li>
+<li>A <a class="xref" href="../api/Wasmtime.Linker.html">Linker</a> is where the host defines what a module imports.</li>
+<li>An <a class="xref" href="../api/Wasmtime.Instance.html">Instance</a> is a module instantiated in a store. Its exports are how the host calls into the guest.</li>
+</ul>
+<p>The module, linker and store used together must come from the same engine.</p>
+<h2 id="threads">Threads</h2>
+<p>An engine and its modules can be shared between threads. A store can be moved to another thread, but it and everything that belongs to it must only be used by one thread at a time.</p>
+<p>A common pattern is one engine and one compiled module for the process, and a new store and instance for each request.</p>
+<h2 id="versions">Versions</h2>
+<p>A package has the version of Wasmtime it contains: package 51.0.2 ships Wasmtime 51.0.2. A new major version of Wasmtime can change the API, and so can a new major version of this package.</p>
+<h2 id="reading-more">Reading more</h2>
+<p>Many of the options on <a class="xref" href="../api/Wasmtime.Config.html">Config</a> link to Wasmtime's own documentation. For background on Wasmtime itself, see the <a href="https://docs.wasmtime.dev/">Wasmtime book</a>.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/concepts.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

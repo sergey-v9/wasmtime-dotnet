@@ -1,858 +1,1228 @@
 {
-  "homepages": [],
-  "source_base_path": "/Users/phuene/src/bytecodealliance/wasmtime-dotnet/docs",
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "/home/runner/work/wasmtime-dotnet/wasmtime-dotnet/docs",
   "xrefmap": "xrefmap.yml",
   "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.ActionResult.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.ActionResult.html",
-          "hash": "8jE1sKyPVBCJGJxVuXaSNPK2+NV1gWHw2t+wW6m0ou4="
+          "relative_path": "api/Wasmtime.ActionResult.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ActionResult",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ActionResult.yml\" sourcestartlinenumber=\"1\">A result from a function call which does not produce a value, represents either a successful call or a trap</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Caller.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Caller.html",
-          "hash": "uND/XTba1+l0R5LWHDkbmMx4AP6srU8nbY7sNR+af6Q="
+          "relative_path": "api/Wasmtime.Caller.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Caller",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Caller.yml\" sourcestartlinenumber=\"1\">Represents caller information for a function.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-1.html",
-          "hash": "2pqLVvJMfF5AkPiIpJlLn/QCcWlZc0c7mCAr+1AFYEg="
+          "relative_path": "api/Wasmtime.CallerAction-1.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-1.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 1 parameter</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-10.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-10.html",
-          "hash": "nH/PsZ5QlqdovFBON/dqRb+acoZmjN74n0T5h6+NNiU="
+          "relative_path": "api/Wasmtime.CallerAction-10.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-10.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 10 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-11.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-11.html",
-          "hash": "kxfAVOz8ctCcDsWETkTL0E+OEma4VQLns6mQkBStvdc="
+          "relative_path": "api/Wasmtime.CallerAction-11.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-11.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 11 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-12.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-12.html",
-          "hash": "DZtgwVvN8BQCSn6x2yI7cTce17RExtEkWvIaggGC3gE="
+          "relative_path": "api/Wasmtime.CallerAction-12.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-12.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 12 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-2.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-2.html",
-          "hash": "2bYDlNZeVR9+QsYI05fVf3OfORLzN05zsDYJeD87IEo="
+          "relative_path": "api/Wasmtime.CallerAction-2.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-2.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 2 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-3.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-3.html",
-          "hash": "wOugjdN4A3pazKxn3wFwNdwYKMT/HaJLGmlDhUbM8G8="
+          "relative_path": "api/Wasmtime.CallerAction-3.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-3.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 3 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-4.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-4.html",
-          "hash": "JjCA56gaXBztN6OcnLHkK3lbCo9cMlBkShoa1NMZJAw="
+          "relative_path": "api/Wasmtime.CallerAction-4.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-4.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 4 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-5.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-5.html",
-          "hash": "/3HzUOEOf7XRO45M9dWLTMejg1QTO2OdUfMBX79b1gQ="
+          "relative_path": "api/Wasmtime.CallerAction-5.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-5.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 5 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-6.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-6.html",
-          "hash": "/bhhuoANnK8rWw1KLq2zQhE9b9xyE3UDkbV0VtrdO14="
+          "relative_path": "api/Wasmtime.CallerAction-6.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-6.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 6 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-7.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-7.html",
-          "hash": "RkkBdKQUBS1K73o5YFkJ9tTw76p1y7GOc59vI5qydKM="
+          "relative_path": "api/Wasmtime.CallerAction-7.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-7.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 7 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-8.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-8.html",
-          "hash": "MbwoFnNOfZCoDInStSkoHl2YF6QnErLpIz+wRENKWoY="
+          "relative_path": "api/Wasmtime.CallerAction-8.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7, T8>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-8.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 8 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction-9.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction-9.html",
-          "hash": "wQGVJ9nfa33msBj09bpej6jOMvvr5dUonkjUle5kqao="
+          "relative_path": "api/Wasmtime.CallerAction-9.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction<T1, T2, T3, T4, T5, T6, T7, T8, T9>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction-9.yml\" sourcestartlinenumber=\"1\">Action accepting a caller and 9 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerAction.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerAction.html",
-          "hash": "Qa4DlEFIJF9eLNCbREYUybUTY05dfOLn/iCGS3hy/Eo="
+          "relative_path": "api/Wasmtime.CallerAction.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerAction",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerAction.yml\" sourcestartlinenumber=\"1\">Action accepting a caller</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-1.html",
-          "hash": "wkhEANIVq5aGgppfj4DoMxCRaaxxdIh6sR9Scs+IZEY="
+          "relative_path": "api/Wasmtime.CallerFunc-1.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-1.yml\" sourcestartlinenumber=\"1\">Func accepting a caller</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-10.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-10.html",
-          "hash": "Ap3SAgdWbgqPOwRCqVu7oHgzIvW2pBLoRBfwf/LOS6A="
+          "relative_path": "api/Wasmtime.CallerFunc-10.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, T8, T9, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-10.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 9 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-11.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-11.html",
-          "hash": "pRnoHgYXIuD4yMOL/NYgMmEIow6NVrsgebdSjmY/L3g="
+          "relative_path": "api/Wasmtime.CallerFunc-11.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-11.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 10 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-12.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-12.html",
-          "hash": "XwwwpRm/ePS2HvPA+1qqJMShItqxP03Yq7LKYganatg="
+          "relative_path": "api/Wasmtime.CallerFunc-12.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-12.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 11 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-13.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-13.html",
-          "hash": "1vV3EgSPn4cNBOrPbO+noS9Z8kOCGjPuK44UnLNIjug="
+          "relative_path": "api/Wasmtime.CallerFunc-13.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-13.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 12 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-2.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-2.html",
-          "hash": "CB/kvsaK7/8Y90Bo3PY03oFvng/KiUaDRSaom7fw2Os="
+          "relative_path": "api/Wasmtime.CallerFunc-2.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-2.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 1 parameter</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-3.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-3.html",
-          "hash": "N4QJ80LDRtK41rr8CIAXOTpKJT+8e+SvTVSsTVvdOzw="
+          "relative_path": "api/Wasmtime.CallerFunc-3.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-3.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 2 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-4.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-4.html",
-          "hash": "ivtiqTBi9XWUDHxwSz0ZQ5jBAYJ9yHLVOjcqslJRygQ="
+          "relative_path": "api/Wasmtime.CallerFunc-4.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-4.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 3 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-5.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-5.html",
-          "hash": "ZibO0VBYL0S0kYadmNCOgdihKHQSV64IQBjuISuqXh4="
+          "relative_path": "api/Wasmtime.CallerFunc-5.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-5.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 4 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-6.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-6.html",
-          "hash": "SD+9H7+bLvZks/4+DqFhknqNl2ET2/ux83acRfpMC5E="
+          "relative_path": "api/Wasmtime.CallerFunc-6.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-6.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 5 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-7.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-7.html",
-          "hash": "4ZxK4K894oLmR+B2oVbIOVjs55Okrn86JyKXh22jPfQ="
+          "relative_path": "api/Wasmtime.CallerFunc-7.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-7.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 6 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-8.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-8.html",
-          "hash": "wpIt34A+d2F3eaHnVLlL2xpSe1VCrnBWoqc0eIo+WtY="
+          "relative_path": "api/Wasmtime.CallerFunc-8.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-8.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 7 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CallerFunc-9.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CallerFunc-9.html",
-          "hash": "tU8CzV/RoCVMayvVE2vLu9UhfytVvJZ7gYKh+GVholI="
+          "relative_path": "api/Wasmtime.CallerFunc-9.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CallerFunc<T1, T2, T3, T4, T5, T6, T7, T8, TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CallerFunc-9.yml\" sourcestartlinenumber=\"1\">Func accepting a caller and 8 parameters</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.CompilerStrategy.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.CompilerStrategy.html",
-          "hash": "2PKeb0SOR/eRWJ4hypsf4IR91dEkqr+OF9zjz5t8m5c="
+          "relative_path": "api/Wasmtime.CompilerStrategy.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.CompilerStrategy",
+      "Summary": "<p sourcefile=\"api/Wasmtime.CompilerStrategy.yml\" sourcestartlinenumber=\"1\">Represents the Wasmtime compiler strategy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.Component.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.Component.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.Component",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.Component.yml\" sourcestartlinenumber=\"1\">Representation of a component in the component model.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentExport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentExport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentExport.yml\" sourcestartlinenumber=\"1\">The index of an export within a <xref href=\"Wasmtime.Components.Component\" data-throw-if-not-resolved=\"false\"></xref> or <xref href=\"Wasmtime.Components.ComponentInstance\" data-throw-if-not-resolved=\"false\"></xref>,\nused to look the export up without repeating a name search.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentFunction.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentFunction.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentFunction",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentFunction.yml\" sourcestartlinenumber=\"1\">An exported function of a <xref href=\"Wasmtime.Components.ComponentInstance\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentFunctionCallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentFunctionCallback.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentFunctionCallback",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentFunctionCallback.yml\" sourcestartlinenumber=\"1\">A callback implementing a component function defined by the host.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentInstance.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentInstance.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentInstance",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentInstance.yml\" sourcestartlinenumber=\"1\">An instantiated <xref href=\"Wasmtime.Components.Component\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentLinker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentLinker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentLinker",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentLinker.yml\" sourcestartlinenumber=\"1\">Used to instantiate a <xref href=\"Wasmtime.Components.Component\" data-throw-if-not-resolved=\"false\"></xref>, providing the host functions and other\ndefinitions that satisfy its imports.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentLinkerInstance.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentLinkerInstance.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentLinkerInstance",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentLinkerInstance.yml\" sourcestartlinenumber=\"1\">An instance being defined within a <xref href=\"Wasmtime.Components.ComponentLinker\" data-throw-if-not-resolved=\"false\"></xref>, used to define names into\na namespace.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentValue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentValue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentValue",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentValue.yml\" sourcestartlinenumber=\"1\">A value which a component function can consume or produce, mirroring\n<code>wasmtime_component_val_t</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.ComponentValueKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.ComponentValueKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components.ComponentValueKind",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Components.ComponentValueKind.yml\" sourcestartlinenumber=\"1\">The type discriminant of a <xref href=\"Wasmtime.Components.ComponentValue\" data-throw-if-not-resolved=\"false\"></xref>, mirroring\n<code>wasmtime_component_valkind_t</code>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Components.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Components.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Components",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Config.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Config.html",
-          "hash": "IMTlOvhkSJ55zVD0E+KKvvhtZJy9QpTgtXiPG+pi3Jc="
+          "relative_path": "api/Wasmtime.Config.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Config",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Config.yml\" sourcestartlinenumber=\"1\">Represents a configuration used to create <xref href=\"Wasmtime.Engine\" data-throw-if-not-resolved=\"false\"></xref> instances.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Engine.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Engine.html",
-          "hash": "KQv9vi6TQpdJ7hTA88p7r9ZhNugey/tdfp/C4dD5Vew="
+          "relative_path": "api/Wasmtime.Engine.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Engine",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Engine.yml\" sourcestartlinenumber=\"1\">Represents the Wasmtime engine.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Export.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Export.html",
-          "hash": "+c3IAMqHEZwOoIUMZ1hyX8hnYEvpQUegOHz/SfaoqRQ="
+          "relative_path": "api/Wasmtime.Export.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Export",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Export.yml\" sourcestartlinenumber=\"1\">Represents an export of a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Function.UntypedCallbackDelegate.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Function.UntypedCallbackDelegate.html",
-          "hash": "WGaPISqpupE+wWk72M5ZTgrEtilBHix6Dg+ZrqCQpJA="
+          "relative_path": "api/Wasmtime.Function.UntypedCallbackDelegate.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Function.UntypedCallbackDelegate",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Function.UntypedCallbackDelegate.yml\" sourcestartlinenumber=\"1\">Encapsulates an untyped callback that receives arguments and can set results via a span of <xref href=\"Wasmtime.ValueBox\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Function.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Function.html",
-          "hash": "elVdBriRR6Z0kHJaalMf038qlBBL44zYSvWjArTm/w0="
+          "relative_path": "api/Wasmtime.Function.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Function",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Function.yml\" sourcestartlinenumber=\"1\">Represents a Wasmtime function.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.FunctionExport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.FunctionExport.html",
-          "hash": "mYhzA1pqKIndNN0nRNBWS1AffZwUQnxW0URGTvEPlL8="
+          "relative_path": "api/Wasmtime.FunctionExport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.FunctionExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.FunctionExport.yml\" sourcestartlinenumber=\"1\">Represents a function exported from a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.FunctionImport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.FunctionImport.html",
-          "hash": "lbvQxXWvJjqH/UrAdxsY3b5xUpswyQ+rSipLfd2rHqk="
+          "relative_path": "api/Wasmtime.FunctionImport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.FunctionImport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.FunctionImport.yml\" sourcestartlinenumber=\"1\">Represents a function imported to a WebAssembly module.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.FunctionResult-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.FunctionResult-1.html",
-          "hash": "IG0UvYVb6h6zPgSm+5mJMWDHI2hhMhaVSpeylVIqHVs="
+          "relative_path": "api/Wasmtime.FunctionResult-1.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.FunctionResult<T>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.FunctionResult-1.yml\" sourcestartlinenumber=\"1\">A result from a function call which may represent a Value or a Trap</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Global.Accessor-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Global.Accessor-1.html",
-          "hash": "FV/j8DoF9du1t58Bjha0Tc7au12O1J7OQQDVTzcDyv0="
+          "relative_path": "api/Wasmtime.Global.Accessor-1.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Global.Accessor<T>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Global.Accessor-1.yml\" sourcestartlinenumber=\"1\">A typed accessor for a WebAssembly global value.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Global.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Global.html",
-          "hash": "hyr7re7d/7sCOhr975FCKa9WYPJOGeAOx5p0SOiF4As="
+          "relative_path": "api/Wasmtime.Global.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Global",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Global.yml\" sourcestartlinenumber=\"1\">Represents a WebAssembly global value.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.GlobalExport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.GlobalExport.html",
-          "hash": "04KE8Q/DOktieHAaodFQEZtxbklsvToM4/qXFaHrKRI="
+          "relative_path": "api/Wasmtime.GlobalExport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.GlobalExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.GlobalExport.yml\" sourcestartlinenumber=\"1\">Represents a global variable exported from a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.GlobalImport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.GlobalImport.html",
-          "hash": "x1Efoe6v8HYPJNnZ0znAeEpnEaISi3pNXi4re6ZRkzM="
+          "relative_path": "api/Wasmtime.GlobalImport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.GlobalImport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.GlobalImport.yml\" sourcestartlinenumber=\"1\">Represents a global variable imported to a WebAssembly module.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.IActionResult-2.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.IActionResult-2.html",
-          "hash": "Y0af3xSZfkgMDrZXWyMASpM2VfTqSbFybB1hqgLF7/g="
+          "relative_path": "api/Wasmtime.IActionResult-2.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.IActionResult<TResult, TBuilder>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.IActionResult-2.yml\" sourcestartlinenumber=\"1\">Indicates that the type implementing this interface is a &quot;Result&quot; type for actions (i.e. functions without a return value).\nThis means that the function WASM call will use the TBuilder type to create an instance of the TResult type and return that.\nThis can be used by advanced users to extract the necessary information from a trap result.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.IActionResultBuilder-1.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.IActionResultBuilder-1.html",
-          "hash": "p8erB8XgUEOfA4nv/F4ekj6IETIm/8PHgmZh9/MNf7I="
+          "relative_path": "api/Wasmtime.IActionResultBuilder-1.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.IActionResultBuilder<TResult>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.IActionResultBuilder-1.yml\" sourcestartlinenumber=\"1\">A factory which constructs instances of result types which do not contain a return value.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.IFunctionResult-3.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.IFunctionResult-3.html",
-          "hash": "mnwP3/NIwpNu6NIfiQfFbwqZei8qu7XGALu9a27I+cs="
+          "relative_path": "api/Wasmtime.IFunctionResult-3.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.IFunctionResult<TResult, TOk, TBuilder>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.IFunctionResult-3.yml\" sourcestartlinenumber=\"1\">Indicates that the type implementing this interface is a &quot;Result&quot; type for function.\nThis means that the function WASM call will use the TBuilder type to create an instance of the TResult type and return that.\nThis can be used by advanced users to extract the necessary information from a trap result.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.IFunctionResultBuilder-2.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.IFunctionResultBuilder-2.html",
-          "hash": "rQ6D37jdhCJKdbWzZg6B8fqaKidpywIpXlpwXAmUcwA="
+          "relative_path": "api/Wasmtime.IFunctionResultBuilder-2.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.IFunctionResultBuilder<TResult, TOk>",
+      "Summary": "<p sourcefile=\"api/Wasmtime.IFunctionResultBuilder-2.yml\" sourcestartlinenumber=\"1\">A factory which constructs instances of result types which contain a return value.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Import.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Import.html",
-          "hash": "vtMibwjMW0FfonJZwpOfAR0srmnM7gKoy9DV0cjrwBM="
+          "relative_path": "api/Wasmtime.Import.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Import",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Import.yml\" sourcestartlinenumber=\"1\">The base class for import types.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Instance.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Instance.html",
-          "hash": "rtkepj4f73QWnz4Aae65hatwh6G0C5D0VjuJdpS23MQ="
+          "relative_path": "api/Wasmtime.Instance.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Instance",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Instance.yml\" sourcestartlinenumber=\"1\">Represents an instantiated WebAssembly module.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Linker.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Linker.html",
-          "hash": "kb47i66VP2mhQgEubZfpQcpGm4Vo+q1kf4e2bXYpJxE="
+          "relative_path": "api/Wasmtime.Linker.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Linker",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Linker.yml\" sourcestartlinenumber=\"1\">Represents the Wasmtime linker that can be used to define imports\nand instantiate WebAssembly modules.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Memory.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Memory.html",
-          "hash": "SeORLRRzRP9JbBY5VDr1Drk3VIQlXSWgzoFTdtRGIFk="
+          "relative_path": "api/Wasmtime.Memory.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Memory",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Memory.yml\" sourcestartlinenumber=\"1\">Represents a WebAssembly memory.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.MemoryExport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.MemoryExport.html",
-          "hash": "VSyiLA/thLyAoXRpZyy0r4SIwDlTQn+trHuvQDgYUfY="
+          "relative_path": "api/Wasmtime.MemoryExport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.MemoryExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.MemoryExport.yml\" sourcestartlinenumber=\"1\">Represents a memory exported from a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.MemoryImport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.MemoryImport.html",
-          "hash": "Q3YyR5k+TjW3UzeACpJhTy6fTeNZjFz2LwJkI7oX+tw="
+          "relative_path": "api/Wasmtime.MemoryImport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.MemoryImport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.MemoryImport.yml\" sourcestartlinenumber=\"1\">Represents a memory imported to a WebAssembly module.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Module.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Module.html",
-          "hash": "ArR04eeI97ilI3ET4m0kY8F0T9EiT8F/ekZqGz1iKyY="
+          "relative_path": "api/Wasmtime.Module.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Module",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Module.yml\" sourcestartlinenumber=\"1\">Represents a WebAssembly module.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Mutability.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Mutability.html",
-          "hash": "QpvKm5nNxH/nDXB1BqQNLwMihnscUpg8xvJquJbyh7k="
+          "relative_path": "api/Wasmtime.Mutability.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Mutability",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Mutability.yml\" sourcestartlinenumber=\"1\">Represents the mutability of a WebAssembly global value.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.OptimizationLevel.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.OptimizationLevel.html",
-          "hash": "DCpqMBa7YHhy6EOqB/neafCIU4uqnhmaeAO9CLbd5s4="
+          "relative_path": "api/Wasmtime.OptimizationLevel.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.OptimizationLevel",
+      "Summary": "<p sourcefile=\"api/Wasmtime.OptimizationLevel.yml\" sourcestartlinenumber=\"1\">Represents the Wasmtime optimization level.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.PoolingAllocationConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.PoolingAllocationConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.PoolingAllocationConfig",
+      "Summary": "<p sourcefile=\"api/Wasmtime.PoolingAllocationConfig.yml\" sourcestartlinenumber=\"1\">A type containing configuration options for the pooling allocator. For more information\nsee the Rust documentation at <a href=\"https://docs.wasmtime.dev/api/wasmtime/struct.PoolingAllocationConfig.html\">https://docs.wasmtime.dev/api/wasmtime/struct.PoolingAllocationConfig.html</a></p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.ProfilingStrategy.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.ProfilingStrategy.html",
-          "hash": "sluh4HSLQUjpeB0BRwxKGT5uB87Bjb2veMPqJlf2Eak="
+          "relative_path": "api/Wasmtime.ProfilingStrategy.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ProfilingStrategy",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ProfilingStrategy.yml\" sourcestartlinenumber=\"1\">Represents the Wasmtime code profiling strategy.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.ResultType.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.ResultType.html",
-          "hash": "JjWL108dQqd9KPJ3nZ+WMTuGal3LuUaitltadDJ/rE8="
+          "relative_path": "api/Wasmtime.ResultType.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ResultType",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ResultType.yml\" sourcestartlinenumber=\"1\">Indicates what type of result this is</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.Store.EpochDeadlineCallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.Store.EpochDeadlineCallback.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Store.EpochDeadlineCallback",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Store.EpochDeadlineCallback.yml\" sourcestartlinenumber=\"1\">Represents a callback invoked when the epoch deadline of a store is reached.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Store.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Store.html",
-          "hash": "Igz2+Lhna7dQhJrauQJgQUfq1u/MNy3LeEY9s1XlmZg="
+          "relative_path": "api/Wasmtime.Store.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Store",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Store.yml\" sourcestartlinenumber=\"1\">Represents a Wasmtime store.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Table.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.Table.html",
-          "hash": "Bzo3jb1qJ7GCmEb2MAmzQ06Vjlasiytufi13FxEPGyI="
+          "relative_path": "api/Wasmtime.Table.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.Table",
+      "Summary": "<p sourcefile=\"api/Wasmtime.Table.yml\" sourcestartlinenumber=\"1\">Represents a WebAssembly table.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TableExport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TableExport.html",
-          "hash": "1dH07Ni0Bcelc+ut8Lpqczo7YB6xJgASUrocWlvx4nI="
+          "relative_path": "api/Wasmtime.TableExport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TableExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TableExport.yml\" sourcestartlinenumber=\"1\">Represents a table exported from a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TableImport.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TableImport.html",
-          "hash": "2c2hAIx0qFjGwkNJ/ncGgX1Hi211Gh00QVQER+zFz4M="
+          "relative_path": "api/Wasmtime.TableImport.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TableImport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TableImport.yml\" sourcestartlinenumber=\"1\">Represents a table imported to a WebAssembly module.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.TableKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.TableKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TableKind",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TableKind.yml\" sourcestartlinenumber=\"1\">Represents the possible kinds of WebAssembly values stored in a table</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.TagExport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.TagExport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TagExport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TagExport.yml\" sourcestartlinenumber=\"1\">Represents a tag exported from a WebAssembly module or instance.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.TagImport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.TagImport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TagImport",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TagImport.yml\" sourcestartlinenumber=\"1\">Represents a tag imported to a WebAssembly module or instance.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TrapAccessor.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TrapAccessor.html",
-          "hash": "OXW0WGBY/a379ECffAEZxqba/bN3XqDIGjFuyYl9SCo="
+          "relative_path": "api/Wasmtime.TrapAccessor.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TrapAccessor",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TrapAccessor.yml\" sourcestartlinenumber=\"1\">Provides access to a WebAssembly trap result</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TrapCode.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TrapCode.html",
-          "hash": "+XaEisa1qRRTmLD6yK50025Vk4TXq6+Zx+Z6V5IyyoY="
+          "relative_path": "api/Wasmtime.TrapCode.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TrapCode",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TrapCode.yml\" sourcestartlinenumber=\"1\">Represents the code associated with a trap.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TrapException.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TrapException.html",
-          "hash": "NB11920gxAjmc9zI/pUEcRWoe/Z1kX7NM0tHw+nl3BY="
+          "relative_path": "api/Wasmtime.TrapException.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TrapException",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TrapException.yml\" sourcestartlinenumber=\"1\">The exception for WebAssembly traps.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.TrapFrame.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.TrapFrame.html",
-          "hash": "wXG25wz4RQNNSouPzbh2Qk5pSfIyBYfTMjOgAlppxZ4="
+          "relative_path": "api/Wasmtime.TrapFrame.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.TrapFrame",
+      "Summary": "<p sourcefile=\"api/Wasmtime.TrapFrame.yml\" sourcestartlinenumber=\"1\">Represents a WebAssembly trap frame.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.V128.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.V128.html",
-          "hash": "XsJljH+PlDXcTMFP8vXXep0xp0QD7+xT/ZX6Y6NetO4="
+          "relative_path": "api/Wasmtime.V128.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.V128",
+      "Summary": "<p sourcefile=\"api/Wasmtime.V128.yml\" sourcestartlinenumber=\"1\">A 128 bit value</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.ValueBox.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.ValueBox.html",
-          "hash": "jXwp3g/FIOQOdbhyMhJBihgkwh2z0MZBb9iKyYmrZwI="
+          "relative_path": "api/Wasmtime.ValueBox.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ValueBox",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ValueBox.yml\" sourcestartlinenumber=\"1\">Allocation free container for a single value</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.ValueKind.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.ValueKind.html",
-          "hash": "zx0dJmgAlyBLpa9g2zmiJlThnYiswAwi7s77Yio7efI="
+          "relative_path": "api/Wasmtime.ValueKind.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ValueKind",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ValueKind.yml\" sourcestartlinenumber=\"1\">Represents the possible kinds of WebAssembly values.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.WasiConfiguration.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.WasiConfiguration.html",
-          "hash": "vmkNojeGdIGC7u58WsPI+eQIvy3FXN0BA5u9a4nPE8k="
+          "relative_path": "api/Wasmtime.WasiConfiguration.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.WasiConfiguration",
+      "Summary": "<p sourcefile=\"api/Wasmtime.WasiConfiguration.yml\" sourcestartlinenumber=\"1\">Represents a WASI configuration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.WasiOutputCallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.WasiOutputCallback.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.WasiOutputCallback",
+      "Summary": "<p sourcefile=\"api/Wasmtime.WasiOutputCallback.yml\" sourcestartlinenumber=\"1\">Receives the bytes a WebAssembly guest writes to stdout or stderr.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.WasmtimeException.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.WasmtimeException.html",
-          "hash": "23rtCmYhwbcNtNJ4qlBKcURSsuLuLsYDPx+SPG1hstY="
+          "relative_path": "api/Wasmtime.WasmtimeException.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.WasmtimeException",
+      "Summary": "<p sourcefile=\"api/Wasmtime.WasmtimeException.yml\" sourcestartlinenumber=\"1\">The base type for Wasmtime exceptions.</p>\n"
     },
     {
       "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Wasmtime.html",
-          "hash": "sDRC8jhH2gF0h7BGC7QWBbEcQfAnwv0QbVuJP30Nk1Y="
+          "relative_path": "api/Wasmtime.html"
         }
       },
-      "is_incremental": true,
-      "version": ""
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime",
+      "Summary": null
     },
     {
       "type": "Conceptual",
       "source_relative_path": "api/index.md",
       "output": {
         ".html": {
-          "relative_path": "api/index.html",
-          "hash": "IQ7UCjXdxKIIxiWC5qTOuo0Sis7PqYuu3OBjcGYpydE="
+          "relative_path": "api/index.html"
         }
       },
-      "is_incremental": true,
       "version": ""
     },
     {
@@ -860,11 +1230,72 @@
       "source_relative_path": "api/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "api/toc.html",
-          "hash": "zmKJcoS2CYuKvCc6PcUstsFjOiSxO7GjmqCJFixKMQI="
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
         }
       },
-      "is_incremental": false,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/components.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/components.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/concepts.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/concepts.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/externref.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/externref.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/fuel.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/fuel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/funcref.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/funcref.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/global.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/global.html"
+        }
+      },
       "version": ""
     },
     {
@@ -872,11 +1303,39 @@
       "source_relative_path": "articles/intro.md",
       "output": {
         ".html": {
-          "relative_path": "articles/intro.html",
-          "hash": "pQa7wdWOtjXP0Q5rgjoU2og6O3fAVn+tz8i0rosaYLc="
+          "relative_path": "articles/intro.html"
         }
       },
-      "is_incremental": true,
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/memory.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/memory.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/storedata.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/storedata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/table.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/table.html"
+        }
+      },
       "version": ""
     },
     {
@@ -884,11 +1343,12 @@
       "source_relative_path": "articles/toc.yml",
       "output": {
         ".html": {
-          "relative_path": "articles/toc.html",
-          "hash": "qeGVNkxpqOilWz/1KPThRSbrNIBUrAVmukyXiCuB3rk="
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     },
     {
@@ -896,11 +1356,9 @@
       "source_relative_path": "index.md",
       "output": {
         ".html": {
-          "relative_path": "index.html",
-          "hash": "aEqHPE+4qk7rsmNuUnVoM3wjVIbxsl51/F2NWRmsWgs="
+          "relative_path": "index.html"
         }
       },
-      "is_incremental": true,
       "version": ""
     },
     {
@@ -908,56 +1366,15 @@
       "source_relative_path": "toc.yml",
       "output": {
         ".html": {
-          "relative_path": "toc.html",
-          "hash": "nwc+83+tQTSuudrVJCK3v8LA32xxtixYLt3EaFxgpNw="
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
-      "is_incremental": false,
       "version": ""
     }
   ],
-  "incremental_info": [
-    {
-      "status": {
-        "can_incremental": true,
-        "incrementalPhase": "build",
-        "total_file_count": 0,
-        "skipped_file_count": 0
-      },
-      "processors": {
-        "ConceptualDocumentProcessor": {
-          "can_incremental": true,
-          "incrementalPhase": "build",
-          "total_file_count": 3,
-          "skipped_file_count": 3
-        },
-        "ManagedReferenceDocumentProcessor": {
-          "can_incremental": true,
-          "incrementalPhase": "build",
-          "total_file_count": 70,
-          "skipped_file_count": 70
-        },
-        "TocDocumentProcessor": {
-          "can_incremental": false,
-          "details": "Processor TocDocumentProcessor cannot support incremental build because the processor doesn't implement ISupportIncrementalDocumentProcessor interface.",
-          "incrementalPhase": "build",
-          "total_file_count": 0,
-          "skipped_file_count": 0
-        }
-      }
-    },
-    {
-      "status": {
-        "can_incremental": true,
-        "details": "Can support incremental post processing.",
-        "incrementalPhase": "postProcessing",
-        "total_file_count": 0,
-        "skipped_file_count": 0
-      },
-      "processors": {}
-    }
-  ],
-  "version_info": {},
   "groups": [
     {
       "xrefmap": "xrefmap.yml"

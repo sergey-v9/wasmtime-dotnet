@@ -1,19 +1,53 @@
-﻿
+
 <div id="sidetoggle">
   <div>
     <div class="sidefilter">
       <form class="toc-filter">
         <span class="glyphicon glyphicon-filter filter-icon"></span>
         <span class="glyphicon glyphicon-remove clear-icon" id="toc_filter_clear"></span>
-        <input type="text" id="toc_filter_input" placeholder="Enter here to filter..." onkeypress="if(event.keyCode==13) {return false;}">
+        <input type="text" id="toc_filter_input" placeholder="Filter by title" onkeypress="if(event.keyCode==13) {return false;}">
       </form>
     </div>
     <div class="sidetoc">
       <div class="toc" id="toc">
-          
+
           <ul class="nav level1">
                 <li>
-                    <a href="intro.html" name="" title="Introduction to the .NET embedding of Wasmtime">Introduction to the .NET embedding of Wasmtime</a>
+                    <a href="intro.html" name="" title="Getting started">Getting started</a>
+                </li>
+                <li>
+                    <a href="concepts.html" name="" title="How it fits together">How it fits together</a>
+                </li>
+                <li>
+                    <span class="expand-stub"></span>
+                    <a>Examples</a>
+
+                    <ul class="nav level2">
+                          <li>
+                              <a href="memory.html" name="" title="Using linear memory">Using linear memory</a>
+                          </li>
+                          <li>
+                              <a href="global.html" name="" title="Globals">Globals</a>
+                          </li>
+                          <li>
+                              <a href="table.html" name="" title="Tables">Tables</a>
+                          </li>
+                          <li>
+                              <a href="externref.html" name="" title="Passing .NET objects with externref">Passing .NET objects with externref</a>
+                          </li>
+                          <li>
+                              <a href="funcref.html" name="" title="Function references">Function references</a>
+                          </li>
+                          <li>
+                              <a href="storedata.html" name="" title="Store data">Store data</a>
+                          </li>
+                          <li>
+                              <a href="fuel.html" name="" title="Limiting execution with fuel">Limiting execution with fuel</a>
+                          </li>
+                          <li>
+                              <a href="components.html" name="" title="Components">Components</a>
+                          </li>
+                    </ul>
                 </li>
           </ul>
       </div>

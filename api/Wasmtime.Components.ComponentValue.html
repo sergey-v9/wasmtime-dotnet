@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ComponentValue | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ComponentValue | Wasmtime for .NET ">
+      
+      <meta name="description" content="A value which a component function can consume or produce, mirroring wasmtime_component_val_t.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Components_ComponentValue.md&amp;value=---%0Auid%3A%20Wasmtime.Components.ComponentValue%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Wasmtime.Components.ComponentValue">
+
+
+
+  <h1 id="Wasmtime_Components_ComponentValue" data-uid="Wasmtime.Components.ComponentValue" class="text-break">
+    <span dir="auto">Class ComponentValue</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a>.<a class="xref" href="Wasmtime.Components.html">Components</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>A value which a component function can consume or produce, mirroring
+<code>wasmtime_component_val_t</code>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class ComponentValue</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ComponentValue</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Wasmtime_Components_ComponentValue_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Create values with the static factory methods and read them back with the typed accessors,
+each of which throws if the value has a different <a class="xref" href="Wasmtime.Components.ComponentValue.html#Wasmtime_Components_ComponentValue_Kind">Kind</a>. The
+<a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Resource">Resource</a> and
+<a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Map">Map</a> kinds are not yet supported.</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Wasmtime_Components_ComponentValue_IsOk_" data-uid="Wasmtime.Components.ComponentValue.IsOk*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_IsOk" data-uid="Wasmtime.Components.ComponentValue.IsOk">
+    <span dir="auto">IsOk</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L120"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this <a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Result">Result</a> is the <code>ok</code> case.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsOk { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_IsSome_" data-uid="Wasmtime.Components.ComponentValue.IsSome*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_IsSome" data-uid="Wasmtime.Components.ComponentValue.IsSome">
+    <span dir="auto">IsSome</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets whether this <a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Option">Option</a> carries a value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSome { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Kind_" data-uid="Wasmtime.Components.ComponentValue.Kind*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Kind" data-uid="Wasmtime.Components.ComponentValue.Kind">
+    <span dir="auto">Kind</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L82"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the type discriminant of this value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComponentValueKind Kind { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValueKind.html">ComponentValueKind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Payload_" data-uid="Wasmtime.Components.ComponentValue.Payload*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Payload" data-uid="Wasmtime.Components.ComponentValue.Payload">
+    <span dir="auto">Payload</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L110"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the payload of an <a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Option">Option</a> or
+<a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Result">Result</a> or <a class="xref" href="Wasmtime.Components.ComponentValueKind.html#Wasmtime_Components_ComponentValueKind_Variant">Variant</a>,
+or <code>null</code> when there is none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComponentValue? Payload { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsBool_" data-uid="Wasmtime.Components.ComponentValue.AsBool*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsBool" data-uid="Wasmtime.Components.ComponentValue.AsBool">
+    <span dir="auto">AsBool()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L384"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a <code>bool</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AsBool()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsChar_" data-uid="Wasmtime.Components.ComponentValue.AsChar*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsChar" data-uid="Wasmtime.Components.ComponentValue.AsChar">
+    <span dir="auto">AsChar()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L428"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the Unicode scalar value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AsChar()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd><p>The scalar, including supplementary-plane values.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsEnum_" data-uid="Wasmtime.Components.ComponentValue.AsEnum*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsEnum" data-uid="Wasmtime.Components.ComponentValue.AsEnum">
+    <span dir="auto">AsEnum()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L450"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the case name of an enumeration value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AsEnum()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The case name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsF32_" data-uid="Wasmtime.Components.ComponentValue.AsF32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsF32" data-uid="Wasmtime.Components.ComponentValue.AsF32">
+    <span dir="auto">AsF32()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L420"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a 32-bit float.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AsF32()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsF64_" data-uid="Wasmtime.Components.ComponentValue.AsF64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsF64" data-uid="Wasmtime.Components.ComponentValue.AsF64">
+    <span dir="auto">AsF64()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L424"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a 64-bit float.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double AsF64()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsFlags_" data-uid="Wasmtime.Components.ComponentValue.AsFlags*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsFlags" data-uid="Wasmtime.Components.ComponentValue.AsFlags">
+    <span dir="auto">AsFlags()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L442"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the enabled WIT flag names.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; AsFlags()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>The read-only set of names in input order.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsList_" data-uid="Wasmtime.Components.ComponentValue.AsList*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsList" data-uid="Wasmtime.Components.ComponentValue.AsList">
+    <span dir="auto">AsList()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L454"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the elements of a list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ComponentValue&gt; AsList()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;</dt>
+    <dd><p>The elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsRecord_" data-uid="Wasmtime.Components.ComponentValue.AsRecord*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsRecord" data-uid="Wasmtime.Components.ComponentValue.AsRecord">
+    <span dir="auto">AsRecord()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L462"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the fields of a record.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;KeyValuePair&lt;string, ComponentValue&gt;&gt; AsRecord()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;&gt;</dt>
+    <dd><p>The fields, in declaration order.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsRune_" data-uid="Wasmtime.Components.ComponentValue.AsRune*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsRune" data-uid="Wasmtime.Components.ComponentValue.AsRune">
+    <span dir="auto">AsRune()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L433"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the Unicode scalar value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Rune AsRune()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.rune">Rune</a></dt>
+    <dd><p>The scalar.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsS16_" data-uid="Wasmtime.Components.ComponentValue.AsS16*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsS16" data-uid="Wasmtime.Components.ComponentValue.AsS16">
+    <span dir="auto">AsS16()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L396"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a signed 16-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public short AsS16()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsS32_" data-uid="Wasmtime.Components.ComponentValue.AsS32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsS32" data-uid="Wasmtime.Components.ComponentValue.AsS32">
+    <span dir="auto">AsS32()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L404"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a signed 32-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AsS32()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsS64_" data-uid="Wasmtime.Components.ComponentValue.AsS64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsS64" data-uid="Wasmtime.Components.ComponentValue.AsS64">
+    <span dir="auto">AsS64()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L412"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a signed 64-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long AsS64()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsS8_" data-uid="Wasmtime.Components.ComponentValue.AsS8*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsS8" data-uid="Wasmtime.Components.ComponentValue.AsS8">
+    <span dir="auto">AsS8()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L388"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a signed 8-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sbyte AsS8()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsString_" data-uid="Wasmtime.Components.ComponentValue.AsString*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsString" data-uid="Wasmtime.Components.ComponentValue.AsString">
+    <span dir="auto">AsString()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L446"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as a string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AsString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsTuple_" data-uid="Wasmtime.Components.ComponentValue.AsTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsTuple" data-uid="Wasmtime.Components.ComponentValue.AsTuple">
+    <span dir="auto">AsTuple()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L458"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the elements of a tuple.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ComponentValue&gt; AsTuple()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;</dt>
+    <dd><p>The elements.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsU16_" data-uid="Wasmtime.Components.ComponentValue.AsU16*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsU16" data-uid="Wasmtime.Components.ComponentValue.AsU16">
+    <span dir="auto">AsU16()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L400"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as an unsigned 16-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ushort AsU16()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsU32_" data-uid="Wasmtime.Components.ComponentValue.AsU32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsU32" data-uid="Wasmtime.Components.ComponentValue.AsU32">
+    <span dir="auto">AsU32()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L408"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as an unsigned 32-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AsU32()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsU64_" data-uid="Wasmtime.Components.ComponentValue.AsU64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsU64" data-uid="Wasmtime.Components.ComponentValue.AsU64">
+    <span dir="auto">AsU64()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L416"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as an unsigned 64-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong AsU64()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsU8_" data-uid="Wasmtime.Components.ComponentValue.AsU8*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsU8" data-uid="Wasmtime.Components.ComponentValue.AsU8">
+    <span dir="auto">AsU8()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L392"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value as an unsigned 8-bit integer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte AsU8()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_AsVariant_" data-uid="Wasmtime.Components.ComponentValue.AsVariant*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_AsVariant" data-uid="Wasmtime.Components.ComponentValue.AsVariant">
+    <span dir="auto">AsVariant()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L438"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the WIT variant case name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string AsVariant()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The case name.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Bool_" data-uid="Wasmtime.Components.ComponentValue.Bool*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Bool_System_Boolean_" data-uid="Wasmtime.Components.ComponentValue.Bool(System.Boolean)">
+    <span dir="auto">Bool(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <code>bool</code> value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Bool(bool value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Char_System_Char_" data-uid="Wasmtime.Components.ComponentValue.Char(System.Char)">
+    <span dir="auto">Char(char)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L206"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a Unicode scalar value from a UTF-16 code unit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Char(char value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a></dt>
+    <dd><p>A UTF-16 code unit that is not a surrogate.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>Thrown for a surrogate code unit.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Char_System_Text_Rune_" data-uid="Wasmtime.Components.ComponentValue.Char(System.Text.Rune)">
+    <span dir="auto">Char(Rune)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a Unicode scalar value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Char(Rune value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.rune">Rune</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Char_" data-uid="Wasmtime.Components.ComponentValue.Char*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Char_System_UInt32_" data-uid="Wasmtime.Components.ComponentValue.Char(System.UInt32)">
+    <span dir="auto">Char(uint)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L192"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a Unicode scalar value, not a UTF-16 code unit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Char(uint value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd><p>A value from 0 to 0x10FFFF, excluding surrogates.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p>Thrown for an invalid scalar.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Enum_" data-uid="Wasmtime.Components.ComponentValue.Enum*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Enum_System_String_" data-uid="Wasmtime.Components.ComponentValue.Enum(System.String)">
+    <span dir="auto">Enum(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L273"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an enumeration value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Enum(string caseName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>caseName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the enum case, as declared in WIT.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="Wasmtime_Components_ComponentValue_Enum_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Component model enums travel by case name rather than by ordinal.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">caseName</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Err_" data-uid="Wasmtime.Components.ComponentValue.Err*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Err_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Err(Wasmtime.Components.ComponentValue)">
+    <span dir="auto">Err(ComponentValue?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L379"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the <code>err</code> case of a result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Err(ComponentValue? value = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The payload, or null for a result with no <code>err</code> type.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_F32_" data-uid="Wasmtime.Components.ComponentValue.F32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_F32_System_Single_" data-uid="Wasmtime.Components.ComponentValue.F32(System.Single)">
+    <span dir="auto">F32(float)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L179"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a 32-bit float value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue F32(float value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_F64_" data-uid="Wasmtime.Components.ComponentValue.F64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_F64_System_Double_" data-uid="Wasmtime.Components.ComponentValue.F64(System.Double)">
+    <span dir="auto">F64(double)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L185"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a 64-bit float value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue F64(double value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Field_" data-uid="Wasmtime.Components.ComponentValue.Field*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Field_System_String_" data-uid="Wasmtime.Components.ComponentValue.Field(System.String)">
+    <span dir="auto">Field(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L473"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value of a record field by name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ComponentValue Field(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The field name.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The field's value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Thrown if this is not a record, or if it has no such field.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Flags_" data-uid="Wasmtime.Components.ComponentValue.Flags*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Flags_System_Collections_Generic_IReadOnlyList_System_String__" data-uid="Wasmtime.Components.ComponentValue.Flags(System.Collections.Generic.IReadOnlyList{System.String})">
+    <span dir="auto">Flags(IReadOnlyList&lt;string&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L234"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a set of flag names, copying the input.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Flags(IReadOnlyList&lt;string&gt; names)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>names</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd><p>The enabled WIT flag names, with no nulls or duplicates.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p>Thrown for a null or duplicate name.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_List_" data-uid="Wasmtime.Components.ComponentValue.List*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_List_System_Collections_Generic_IReadOnlyList_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.List(System.Collections.Generic.IReadOnlyList{Wasmtime.Components.ComponentValue})">
+    <span dir="auto">List(IReadOnlyList&lt;ComponentValue&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L287"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a list value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue List(IReadOnlyList&lt;ComponentValue&gt; items)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;</dt>
+    <dd><p>The elements of the list, which are copied.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">items</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_None_" data-uid="Wasmtime.Components.ComponentValue.None*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_None" data-uid="Wasmtime.Components.ComponentValue.None">
+    <span dir="auto">None()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L367"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an empty option value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue None()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Ok_" data-uid="Wasmtime.Components.ComponentValue.Ok*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Ok_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Ok(Wasmtime.Components.ComponentValue)">
+    <span dir="auto">Ok(ComponentValue?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L373"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the <code>ok</code> case of a result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Ok(ComponentValue? value = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The payload, or null for a result with no <code>ok</code> type.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Record_" data-uid="Wasmtime.Components.ComponentValue.Record*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Record_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_KeyValuePair_System_String_Wasmtime_Components_ComponentValue___" data-uid="Wasmtime.Components.ComponentValue.Record(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.KeyValuePair{System.String,Wasmtime.Components.ComponentValue}})">
+    <span dir="auto">Record(IReadOnlyList&lt;KeyValuePair&lt;string, ComponentValue&gt;&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L315"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a record value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Record(IReadOnlyList&lt;KeyValuePair&lt;string, ComponentValue&gt;&gt; fields)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fields</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;&gt;</dt>
+    <dd><p>The fields of the record in declaration order, which are copied.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">fields</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_S16_" data-uid="Wasmtime.Components.ComponentValue.S16*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_S16_System_Int16_" data-uid="Wasmtime.Components.ComponentValue.S16(System.Int16)">
+    <span dir="auto">S16(short)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L143"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a signed 16-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue S16(short value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_S32_" data-uid="Wasmtime.Components.ComponentValue.S32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_S32_System_Int32_" data-uid="Wasmtime.Components.ComponentValue.S32(System.Int32)">
+    <span dir="auto">S32(int)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a signed 32-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue S32(int value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_S64_" data-uid="Wasmtime.Components.ComponentValue.S64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_S64_System_Int64_" data-uid="Wasmtime.Components.ComponentValue.S64(System.Int64)">
+    <span dir="auto">S64(long)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a signed 64-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue S64(long value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_S8_" data-uid="Wasmtime.Components.ComponentValue.S8*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_S8_System_SByte_" data-uid="Wasmtime.Components.ComponentValue.S8(System.SByte)">
+    <span dir="auto">S8(sbyte)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L131"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a signed 8-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue S8(sbyte value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Some_" data-uid="Wasmtime.Components.ComponentValue.Some*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Some_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Some(Wasmtime.Components.ComponentValue)">
+    <span dir="auto">Some(ComponentValue)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L355"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an option value carrying a payload.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Some(ComponentValue value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The payload.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">value</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_String_" data-uid="Wasmtime.Components.ComponentValue.String*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_String_System_String_" data-uid="Wasmtime.Components.ComponentValue.String(System.String)">
+    <span dir="auto">String(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L258"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a string value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue String(string value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">value</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_ToString_" data-uid="Wasmtime.Components.ComponentValue.ToString*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_ToString" data-uid="Wasmtime.Components.ComponentValue.ToString">
+    <span dir="auto">ToString()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L516"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a string that represents the current object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string that represents the current object.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_TryGetField_" data-uid="Wasmtime.Components.ComponentValue.TryGetField*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_TryGetField_System_String_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.TryGetField(System.String,Wasmtime.Components.ComponentValue@)">
+    <span dir="auto">TryGetField(string, out ComponentValue?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L490"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value of a record field by name, if present.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TryGetField(string name, out ComponentValue? value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The field name.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The field's value, or null if there is no such field.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>True if the field was found.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+    <dd><p>Thrown if this is not a record.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Tuple_" data-uid="Wasmtime.Components.ComponentValue.Tuple*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Tuple_System_Collections_Generic_IReadOnlyList_Wasmtime_Components_ComponentValue__" data-uid="Wasmtime.Components.ComponentValue.Tuple(System.Collections.Generic.IReadOnlyList{Wasmtime.Components.ComponentValue})">
+    <span dir="auto">Tuple(IReadOnlyList&lt;ComponentValue&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L301"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a tuple value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Tuple(IReadOnlyList&lt;ComponentValue&gt; items)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a>&gt;</dt>
+    <dd><p>The elements of the tuple, which are copied.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p>Thrown if <code class="paramref">items</code> is null.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_U16_" data-uid="Wasmtime.Components.ComponentValue.U16*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_U16_System_UInt16_" data-uid="Wasmtime.Components.ComponentValue.U16(System.UInt16)">
+    <span dir="auto">U16(ushort)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an unsigned 16-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue U16(ushort value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_U32_" data-uid="Wasmtime.Components.ComponentValue.U32*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_U32_System_UInt32_" data-uid="Wasmtime.Components.ComponentValue.U32(System.UInt32)">
+    <span dir="auto">U32(uint)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an unsigned 32-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue U32(uint value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_U64_" data-uid="Wasmtime.Components.ComponentValue.U64*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_U64_System_UInt64_" data-uid="Wasmtime.Components.ComponentValue.U64(System.UInt64)">
+    <span dir="auto">U64(ulong)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L173"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an unsigned 64-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue U64(ulong value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_U8_" data-uid="Wasmtime.Components.ComponentValue.U8*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_U8_System_Byte_" data-uid="Wasmtime.Components.ComponentValue.U8(System.Byte)">
+    <span dir="auto">U8(byte)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L137"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an unsigned 8-bit integer value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue U8(byte value)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+    <dd><p>The value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_Components_ComponentValue_Variant_" data-uid="Wasmtime.Components.ComponentValue.Variant*" data-overload></a>
+
+  <h3 id="Wasmtime_Components_ComponentValue_Variant_System_String_Wasmtime_Components_ComponentValue_" data-uid="Wasmtime.Components.ComponentValue.Variant(System.String,Wasmtime.Components.ComponentValue)">
+    <span dir="auto">Variant(string, ComponentValue?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L220"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a named variant case.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ComponentValue Variant(string caseName, ComponentValue? value = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>caseName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The WIT case name.</p>
+</dd>
+    <dt><code>value</code> <a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The optional payload.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Wasmtime.Components.ComponentValue.html">ComponentValue</a></dt>
+    <dd><p>The component value.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/ComponentValue.cs/#L72" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

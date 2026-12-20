@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Components | Wasmtime for .NET </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Components | Wasmtime for .NET ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/components.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime for .NET">
+            Wasmtime for .NET
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="components">Components</h1>
+
+<p>The types in <a class="xref" href="../api/Wasmtime.Components.html">Wasmtime.Components</a> load and call WebAssembly components.</p>
+<p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. <code>name</code> returns a string, and <code>greet</code> takes one and returns one. The host defines <code>name</code> on a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
+<h2 id="wasm-source">Wasm source</h2>
+<pre><code class="lang-wasm">;; A component that combines a caller-provided string with a host-provided name.
+;;
+;;   import name: func() -&gt; string
+;;   export greet: func(string) -&gt; string
+;;
+;; The core module needs an exported memory and realloc so that strings can cross
+;; the component boundary.
+(component
+  (import &quot;host&quot; (instance $h
+    (export &quot;name&quot; (func (result string)))))
+  (alias export $h &quot;name&quot; (func $name))
+
+  (core module $libc
+    (memory (export &quot;memory&quot;) 1)
+    (global $bump (mut i32) (i32.const 1024))
+    (func (export &quot;realloc&quot;) (param $old i32) (param $oldsz i32) (param $align i32) (param $n i32) (result i32)
+      (local $r i32)
+      (local.set $r (global.get $bump))
+      (global.set $bump
+        (i32.and (i32.add (i32.add (global.get $bump) (local.get $n)) (i32.const 7)) (i32.const -8)))
+      (local.get $r))
+  )
+  (core instance $libc_i (instantiate $libc))
+
+  (core func $name_core
+    (canon lower (func $name)
+      (memory (core memory $libc_i &quot;memory&quot;))
+      (realloc (core func $libc_i &quot;realloc&quot;))
+      string-encoding=utf8))
+
+  (core module $m
+    (import &quot;libc&quot; &quot;memory&quot; (memory 1))
+    (import &quot;libc&quot; &quot;realloc&quot; (func $realloc (param i32 i32 i32 i32) (result i32)))
+    (import &quot;host&quot; &quot;name&quot; (func $name (param i32)))
+
+    (func (export &quot;greet&quot;) (param $ptr i32) (param $len i32) (result i32)
+      (local $host_result i32)
+      (local $host_ptr i32)
+      (local $host_len i32)
+      (local $out i32)
+      (local $suffix i32)
+      (local $ret i32)
+
+      ;; Ask the host for its name, then build &quot;hello, &quot; ++ name ++ &quot; from &quot; ++ host name.
+      (local.set $host_result (call $realloc (i32.const 0) (i32.const 0) (i32.const 4) (i32.const 8)))
+      (call $name (local.get $host_result))
+      (local.set $host_ptr (i32.load (local.get $host_result)))
+      (local.set $host_len (i32.load offset=4 (local.get $host_result)))
+
+      (local.set $out
+        (call $realloc (i32.const 0) (i32.const 0) (i32.const 1)
+          (i32.add (i32.const 13) (i32.add (local.get $len) (local.get $host_len)))))
+      (i32.store8 (local.get $out) (i32.const 104))
+      (i32.store8 offset=1 (local.get $out) (i32.const 101))
+      (i32.store8 offset=2 (local.get $out) (i32.const 108))
+      (i32.store8 offset=3 (local.get $out) (i32.const 108))
+      (i32.store8 offset=4 (local.get $out) (i32.const 111))
+      (i32.store8 offset=5 (local.get $out) (i32.const 44))
+      (i32.store8 offset=6 (local.get $out) (i32.const 32))
+      (memory.copy (i32.add (local.get $out) (i32.const 7)) (local.get $ptr) (local.get $len))
+
+      (local.set $suffix (i32.add (i32.add (local.get $out) (i32.const 7)) (local.get $len)))
+      (i32.store8 (local.get $suffix) (i32.const 32))
+      (i32.store8 offset=1 (local.get $suffix) (i32.const 102))
+      (i32.store8 offset=2 (local.get $suffix) (i32.const 114))
+      (i32.store8 offset=3 (local.get $suffix) (i32.const 111))
+      (i32.store8 offset=4 (local.get $suffix) (i32.const 109))
+      (i32.store8 offset=5 (local.get $suffix) (i32.const 32))
+      (memory.copy (i32.add (local.get $suffix) (i32.const 6)) (local.get $host_ptr) (local.get $host_len))
+
+      (local.set $ret (call $realloc (i32.const 0) (i32.const 0) (i32.const 4) (i32.const 8)))
+      (i32.store (local.get $ret) (local.get $out))
+      (i32.store offset=4 (local.get $ret)
+        (i32.add (i32.const 13) (i32.add (local.get $len) (local.get $host_len))))
+      (local.get $ret))
+  )
+  (core instance $i (instantiate $m
+    (with &quot;libc&quot; (instance $libc_i))
+    (with &quot;host&quot; (instance (export &quot;name&quot; (func $name_core))))))
+
+  (func (export &quot;greet&quot;) (param &quot;name&quot; string) (result string)
+    (canon lift (core func $i &quot;greet&quot;)
+      (memory (core memory $libc_i &quot;memory&quot;))
+      (realloc (core func $libc_i &quot;realloc&quot;))
+      string-encoding=utf8))
+)
+</code></pre><h2 id="host-source">Host source</h2>
+<pre><code class="lang-csharp">using System;
+using System.IO;
+using Wasmtime;
+using Wasmtime.Components;
+
+using var engine = new Engine(new Config().WithComponentModel(true));
+using var component = Component.FromTextFile(engine, Path.Combine(AppContext.BaseDirectory, &quot;greeter.wat&quot;));
+using var linker = new ComponentLinker(engine);
+using var store = new Store(engine);
+
+using (var root = linker.Root())
+using (var host = root.AddInstance(&quot;host&quot;))
+{
+    host.DefineFunction(&quot;name&quot;, (arguments, results) =&gt;
+        results[0] = ComponentValue.String(&quot;WebAssembly&quot;));
+}
+
+var instance = linker.Instantiate(store, component);
+
+var greet = instance.GetFunction(&quot;greet&quot;);
+if (greet is null)
+{
+    Console.WriteLine(&quot;error: greet export is missing&quot;);
+    return;
+}
+
+Console.WriteLine(greet.Call(ComponentValue.String(&quot;Wasmtime&quot;))!.AsString());
+</code></pre><h2 id="output">Output</h2>
+<pre><code class="lang-text">hello, Wasmtime from WebAssembly
+</code></pre>
+<p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/component">examples/component</a>.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/components.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Documentation for Wasmtime 51.0.2
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

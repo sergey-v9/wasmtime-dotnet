@@ -25,4 +25,6 @@
 
 .install pre > .code-action {
   display: block;
+  top: 50%;
+  transform: translateY(-50%);
 }

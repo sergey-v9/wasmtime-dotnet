@@ -1,189 +1,175 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Function references | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Function references | Wasmtime for .NET ">
-      
-      
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/funcref.md/#L1">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function references | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <h2>Examples</h2>
+          <a href="intro.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="global.html">Globals</a>
+          <a href="table.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html" aria-current="page">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
 <h1 id="function-references">Function references</h1>
 
-<p>Functions can be passed as values in both directions. Here the host hands the guest a <a class="xref" href="../api/Wasmtime.Function.html">Function</a> to call, and the guest hands the host a reference to one of its own functions.</p>
-<h2 id="wasm-source">Wasm source</h2>
+<p>The host passes a C# callback to the guest. The guest then passes one of its own functions back to the host.</p>
+<h2 id="call-a-function-by-reference">Call a function by reference</h2>
+<p>The guest calls each <a class="xref" href="../api/Wasmtime.Function.html">Function</a> it receives. When the guest passes a function to the host, C# calls it with <code>Invoke()</code>.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root.</p>
+<pre><code class="lang-text">cd examples/funcref
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/funcref">View examples/funcref on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="shiki nohighlight"><span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Engine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_21fdqs">().</span><span class="__shiki_1pcyq4">WithReferenceTypes</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">true</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> module</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Module</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"funcref.wat"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> linker</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Linker</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Define</span><span class="__shiki_21fdqs">(</span></span>
+<span class="line"><span class="__shiki_pq9eft">    ""</span><span class="__shiki_21fdqs">,</span></span>
+<span class="line"><span class="__shiki_pq9eft">    "g"</span><span class="__shiki_21fdqs">,</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_mswuar">Caller</span><span class="__shiki_1mdqd5"> caller</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Function</span><span class="__shiki_1mdqd5"> h</span><span class="__shiki_21fdqs">) =&gt; { </span><span class="__shiki_1mdqd5">h</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Invoke</span><span class="__shiki_21fdqs">(); })</span></span>
+<span class="line"><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Define</span><span class="__shiki_21fdqs">(</span></span>
+<span class="line"><span class="__shiki_pq9eft">    ""</span><span class="__shiki_21fdqs">,</span></span>
+<span class="line"><span class="__shiki_pq9eft">    "i"</span><span class="__shiki_21fdqs">,</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, () =&gt; </span><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"Called via a function reference!"</span><span class="__shiki_21fdqs">))</span></span>
+<span class="line"><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> func1</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> s</span><span class="__shiki_21fdqs">) =&gt; </span><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">$"First callback: </span><span class="__shiki_3rovn6">{</span><span class="__shiki_1mdqd5">s</span><span class="__shiki_3rovn6">}</span><span class="__shiki_pq9eft">"</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> func2</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Function</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> s</span><span class="__shiki_21fdqs">) =&gt; </span><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">$"Second callback: </span><span class="__shiki_3rovn6">{</span><span class="__shiki_1mdqd5">s</span><span class="__shiki_3rovn6">}</span><span class="__shiki_pq9eft">"</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> instance</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Instantiate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">module</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> call</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">instance</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">Function</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_pq9eft">"call"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">if</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_1mdqd5">call</span><span class="__shiki_bi6e0k"> is</span><span class="__shiki_bi6e0k"> null</span><span class="__shiki_21fdqs">)</span></span>
+<span class="line"><span class="__shiki_21fdqs">{</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"error: `call` export is missing"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">    return</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_21fdqs">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> f</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">instance</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">GetAction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"f"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">if</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_1mdqd5">f</span><span class="__shiki_bi6e0k"> is</span><span class="__shiki_bi6e0k"> null</span><span class="__shiki_21fdqs">)</span></span>
+<span class="line"><span class="__shiki_21fdqs">{</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"error: `f` export is missing"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">    return</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_21fdqs">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_1pcyq4">call</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">func1</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"Hello"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_1pcyq4">call</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">func2</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"Hello"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_1pcyq4">f</span><span class="__shiki_21fdqs">();</span></span>
+<span class="line"></span></code></pre></section>
+<section id="wasm-source">
+<h2 id="funcrefwat">funcref.wat</h2>
 <pre><code class="lang-wasm">(module
-  (import &quot;&quot; &quot;g&quot; (func $g (param funcref)))
-  (import &quot;&quot; &quot;i&quot; (func $i))
+  (import "" "g" (func $g (param funcref)))
+  (import "" "i" (func $i))
   (table $t 2 funcref)
   (elem declare func $h)
-  (func (export &quot;call&quot;) (param funcref externref)
+  (func (export "call") (param funcref externref)
     (table.set $t (i32.const 0) (local.get 0))
     (call_indirect $t (param externref) (local.get 1) (i32.const 0))
   )
   (func $h
     (call $i)
   )
-  (func (export &quot;f&quot;)
+  (func (export "f")
     (call $g (ref.func $h))
   )
 )
-</code></pre><h2 id="host-source">Host source</h2>
-<pre><code class="lang-csharp">using System;
-using Wasmtime;
-
-using var engine = new Engine(new Config().WithReferenceTypes(true));
-using var module = Module.FromTextFile(engine, &quot;funcref.wat&quot;);
-using var linker = new Linker(engine);
-using var store = new Store(engine);
-
-linker.Define(
-    &quot;&quot;,
-    &quot;g&quot;,
-    Function.FromCallback(store, (Caller caller, Function h) =&gt; { h.Invoke(); })
-);
-
-linker.Define(
-    &quot;&quot;,
-    &quot;i&quot;,
-    Function.FromCallback(store, () =&gt; Console.WriteLine(&quot;Called via a function reference!&quot;))
-);
-
-var func1 = Function.FromCallback(store, (string s) =&gt; Console.WriteLine($&quot;First callback: {s}&quot;));
-var func2 = Function.FromCallback(store, (string s) =&gt; Console.WriteLine($&quot;Second callback: {s}&quot;));
-
-var instance = linker.Instantiate(store, module);
-
-var call = instance.GetAction&lt;Function, string&gt;(&quot;call&quot;);
-if (call is null)
-{
-    Console.WriteLine(&quot;error: `call` export is missing&quot;);
-    return;
-}
-
-var f = instance.GetAction(&quot;f&quot;);
-if (f is null)
-{
-    Console.WriteLine(&quot;error: `f` export is missing&quot;);
-    return;
-}
-
-call(func1, &quot;Hello&quot;);
-call(func2, &quot;Hello&quot;);
-f();
-</code></pre><h2 id="output">Output</h2>
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
 <pre><code class="lang-text">First callback: Hello
 Second callback: Hello
 Called via a function reference!
-</code></pre>
-<p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/funcref">examples/funcref</a>.</p>
+</code></pre></section>
+</div>
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/funcref.md/#L1" class="edit-link">Edit this page</a>
-        </div>
 
-        <div class="next-article d-print-none border-top" id="nextArticle"></div>
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

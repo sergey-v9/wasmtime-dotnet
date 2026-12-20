@@ -765,7 +765,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Wasmtime.IFunctionResult<TResult, TOk, TBuilder>",
-      "Summary": "<p sourcefile=\"api/Wasmtime.IFunctionResult-3.yml\" sourcestartlinenumber=\"1\">Indicates that the type implementing this interface is a &quot;Result&quot; type for function.\nThis means that the function WASM call will use the TBuilder type to create an instance of the TResult type and return that.\nThis can be used by advanced users to extract the necessary information from a trap result.</p>\n"
+      "Summary": "<p sourcefile=\"api/Wasmtime.IFunctionResult-3.yml\" sourcestartlinenumber=\"1\">Indicates that the type implementing this interface is a &quot;Result&quot; type for function.\nThis means that the function WASM call will use the TBuilder type to create an instance of the TSelf type and return that.\nThis can be used by advanced users to extract the necessary information from a trap result.</p>\n"
     },
     {
       "type": "ManagedReference",

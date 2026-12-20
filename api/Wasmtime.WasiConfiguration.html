@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class WasiConfiguration | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class WasiConfiguration | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents a WASI configuration.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_WasiConfiguration.md&amp;value=---%0Auid%3A%20Wasmtime.WasiConfiguration%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class WasiConfiguration | Wasmtime for .NET</title>
+  <meta name="description" content="Represents a WASI configuration.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.WasiConfiguration">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.WasiConfiguration">
 
 
 
   <h1 id="Wasmtime_WasiConfiguration" data-uid="Wasmtime.WasiConfiguration" class="text-break">
     <span dir="auto">Class WasiConfiguration</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class WasiConfiguration</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> WasiConfiguration</span></span></code></pre>
   </div>
 
 
@@ -160,11 +151,11 @@
 </h2>
 
 
-  <a id="Wasmtime_WasiConfiguration_WithArg_" data-uid="Wasmtime.WasiConfiguration.WithArg*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithArg_" data-uid="Wasmtime.WasiConfiguration.WithArg*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithArg_System_String_" data-uid="Wasmtime.WasiConfiguration.WithArg(System.String)">
     <span dir="auto">WithArg(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L32"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a command line argument to the configuration.</p>
@@ -172,7 +163,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithArg(string arg)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithArg</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> arg</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -199,11 +190,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithArgs_System_Collections_Generic_IEnumerable_System_String__" data-uid="Wasmtime.WasiConfiguration.WithArgs(System.Collections.Generic.IEnumerable{System.String})">
     <span dir="auto">WithArgs(IEnumerable&lt;string&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L54"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds multiple command line arguments to the configuration.</p>
@@ -211,7 +202,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithArgs(IEnumerable&lt;string&gt; args)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithArgs</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IEnumerable</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">args</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -238,11 +229,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithArgs_System_ReadOnlySpan_System_String__" data-uid="Wasmtime.WasiConfiguration.WithArgs(System.ReadOnlySpan{System.String})">
     <span dir="auto">WithArgs(ReadOnlySpan&lt;string&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L87"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds multiple command line arguments to the configuration.</p>
@@ -250,7 +241,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithArgs(ReadOnlySpan&lt;string&gt; args)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithArgs</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">args</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -277,11 +268,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithArgs_" data-uid="Wasmtime.WasiConfiguration.WithArgs*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithArgs_System_String___" data-uid="Wasmtime.WasiConfiguration.WithArgs(System.String[])">
     <span dir="auto">WithArgs(params string[])</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L76"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds multiple command line arguments to the configuration.</p>
@@ -289,7 +280,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithArgs(params string[] args)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithArgs</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">params</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1mdqd5">args</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -316,11 +307,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithEnvironmentVariable_" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariable*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithEnvironmentVariable_" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariable*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithEnvironmentVariable_System_String_System_String_" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariable(System.String,System.String)">
     <span dir="auto">WithEnvironmentVariable(string, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L122"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds an environment variable to the configuration.</p>
@@ -328,7 +319,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithEnvironmentVariable(string name, string value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithEnvironmentVariable</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -358,11 +349,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithEnvironmentVariables_" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariables*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithEnvironmentVariables_" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariables*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithEnvironmentVariables_System_Collections_Generic_IEnumerable_System_ValueTuple_System_String_System_String___" data-uid="Wasmtime.WasiConfiguration.WithEnvironmentVariables(System.Collections.Generic.IEnumerable{System.ValueTuple{System.String,System.String}})">
     <span dir="auto">WithEnvironmentVariables(IEnumerable&lt;(string, string)&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L148"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L148"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds multiple environment variables to the configuration.</p>
@@ -370,7 +361,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithEnvironmentVariables(IEnumerable&lt;(string, string)&gt; vars)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithEnvironmentVariables</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">IEnumerable</span><span class="__shiki_21fdqs">&lt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">)&gt; </span><span class="__shiki_1mdqd5">vars</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -397,11 +388,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithInheritedArgs_" data-uid="Wasmtime.WasiConfiguration.WithInheritedArgs*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithInheritedArgs_" data-uid="Wasmtime.WasiConfiguration.WithInheritedArgs*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithInheritedArgs" data-uid="Wasmtime.WasiConfiguration.WithInheritedArgs">
     <span dir="auto">WithInheritedArgs()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L108"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to inherit command line arguments.</p>
@@ -409,7 +400,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithInheritedArgs()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithInheritedArgs</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -433,11 +424,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithInheritedEnvironment_" data-uid="Wasmtime.WasiConfiguration.WithInheritedEnvironment*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithInheritedEnvironment_" data-uid="Wasmtime.WasiConfiguration.WithInheritedEnvironment*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithInheritedEnvironment" data-uid="Wasmtime.WasiConfiguration.WithInheritedEnvironment">
     <span dir="auto">WithInheritedEnvironment()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L170"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L170"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to inherit environment variables.</p>
@@ -445,7 +436,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithInheritedEnvironment()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithInheritedEnvironment</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -469,11 +460,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardError_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardError*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardError_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardError*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithInheritedStandardError" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardError">
     <span dir="auto">WithInheritedStandardError()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L294"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L294"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to inherit stderr.</p>
@@ -481,7 +472,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithInheritedStandardError()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithInheritedStandardError</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -505,11 +496,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardInput_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardInput*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardInput_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardInput*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithInheritedStandardInput" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardInput">
     <span dir="auto">WithInheritedStandardInput()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L199"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L199"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to inherit stdin.</p>
@@ -517,7 +508,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithInheritedStandardInput()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithInheritedStandardInput</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -541,11 +532,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardOutput_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardOutput*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithInheritedStandardOutput_" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardOutput*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithInheritedStandardOutput" data-uid="Wasmtime.WasiConfiguration.WithInheritedStandardOutput">
     <span dir="auto">WithInheritedStandardOutput()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L246"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L246"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to inherit stdout.</p>
@@ -553,7 +544,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithInheritedStandardOutput()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithInheritedStandardOutput</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -577,11 +568,11 @@
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithPreopenedDirectory_" data-uid="Wasmtime.WasiConfiguration.WithPreopenedDirectory*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithPreopenedDirectory_" data-uid="Wasmtime.WasiConfiguration.WithPreopenedDirectory*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithPreopenedDirectory_System_String_System_String_System_Boolean_" data-uid="Wasmtime.WasiConfiguration.WithPreopenedDirectory(System.String,System.String,System.Boolean)">
     <span dir="auto">WithPreopenedDirectory(string, string, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L312"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L312"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Adds a preopen directory to the configuration.</p>
@@ -589,7 +580,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithPreopenedDirectory(string path, string guestPath, bool mutable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithPreopenedDirectory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> guestPath</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> mutable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -601,8 +592,8 @@
     <dd><p>The path the guest will use to open the directory.</p>
 </dd>
     <dt><code>mutable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>If true, operations that mutate the filesystem will be permitted under that path. If false, only
-read operations will be permitted under that path.</p>
+    <dd><p>If true, operations that mutate the filesystem will be permitted under that path.If false, only
+read operations will be permitted on under that path.</p>
 </dd>
   </dl>
 
@@ -623,11 +614,11 @@ read operations will be permitted under that path.</p>
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithStandardError_" data-uid="Wasmtime.WasiConfiguration.WithStandardError*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithStandardError_" data-uid="Wasmtime.WasiConfiguration.WithStandardError*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithStandardError_System_String_" data-uid="Wasmtime.WasiConfiguration.WithStandardError(System.String)">
     <span dir="auto">WithStandardError(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L259"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L259"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to use the given file path as stderr.</p>
@@ -635,7 +626,7 @@ read operations will be permitted under that path.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithStandardError(string path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithStandardError</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -662,11 +653,11 @@ read operations will be permitted under that path.</p>
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithStandardErrorCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardErrorCallback*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithStandardErrorCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardErrorCallback*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithStandardErrorCallback_Wasmtime_WasiOutputCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardErrorCallback(Wasmtime.WasiOutputCallback)">
     <span dir="auto">WithStandardErrorCallback(WasiOutputCallback)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L281"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L281"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to pass everything the guest writes to stderr to the given callback.</p>
@@ -674,7 +665,7 @@ read operations will be permitted under that path.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithStandardErrorCallback(WasiOutputCallback callback)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithStandardErrorCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">WasiOutputCallback</span><span class="__shiki_1mdqd5"> callback</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -705,11 +696,11 @@ for when and where the callback runs.</p>
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithStandardInput_" data-uid="Wasmtime.WasiConfiguration.WithStandardInput*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithStandardInput_" data-uid="Wasmtime.WasiConfiguration.WithStandardInput*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithStandardInput_System_String_" data-uid="Wasmtime.WasiConfiguration.WithStandardInput(System.String)">
     <span dir="auto">WithStandardInput(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L182"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L182"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to use the given file path as stdin.</p>
@@ -717,7 +708,7 @@ for when and where the callback runs.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithStandardInput(string path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithStandardInput</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -744,11 +735,11 @@ for when and where the callback runs.</p>
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithStandardOutput_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutput*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithStandardOutput_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutput*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithStandardOutput_System_String_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutput(System.String)">
     <span dir="auto">WithStandardOutput(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L211"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L211"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to use the given file path as stdout.</p>
@@ -756,7 +747,7 @@ for when and where the callback runs.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithStandardOutput(string path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithStandardOutput</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -783,11 +774,11 @@ for when and where the callback runs.</p>
 
 
 
-  <a id="Wasmtime_WasiConfiguration_WithStandardOutputCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutputCallback*" data-overload></a>
+  <a id="Wasmtime_WasiConfiguration_WithStandardOutputCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutputCallback*" data-overload=""></a>
 
   <h3 id="Wasmtime_WasiConfiguration_WithStandardOutputCallback_Wasmtime_WasiOutputCallback_" data-uid="Wasmtime.WasiConfiguration.WithStandardOutputCallback(Wasmtime.WasiOutputCallback)">
     <span dir="auto">WithStandardOutputCallback(WasiOutputCallback)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L233"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/WasiConfiguration.cs/#L233"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the configuration to pass everything the guest writes to stdout to the given callback.</p>
@@ -795,7 +786,7 @@ for when and where the callback runs.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public WasiConfiguration WithStandardOutputCallback(WasiOutputCallback callback)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> WasiConfiguration</span><span class="__shiki_1pcyq4"> WithStandardOutputCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">WasiOutputCallback</span><span class="__shiki_1mdqd5"> callback</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -828,27 +819,17 @@ for when and where the callback runs.</p>
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/WasiConfiguration.cs/#L25" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

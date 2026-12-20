@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Struct Caller | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Struct Caller | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents caller information for a function.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Caller.md&amp;value=---%0Auid%3A%20Wasmtime.Caller%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Struct Caller | Wasmtime for .NET</title>
+  <meta name="description" content="Represents caller information for a function.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Caller">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Caller">
 
 
 
   <h1 id="Wasmtime_Caller" data-uid="Wasmtime.Caller" class="text-break">
     <span dir="auto">Struct Caller</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L9"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public readonly ref struct Caller</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> readonly</span><span class="__shiki_bi6e0k"> ref</span><span class="__shiki_bi6e0k"> struct</span><span class="__shiki_mswuar"> Caller</span></span></code></pre>
   </div>
 
 
@@ -150,11 +141,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Caller_Fuel_" data-uid="Wasmtime.Caller.Fuel*" data-overload></a>
+  <a id="Wasmtime_Caller_Fuel_" data-uid="Wasmtime.Caller.Fuel*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_Fuel" data-uid="Wasmtime.Caller.Fuel">
     <span dir="auto">Fuel</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L151"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L151"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the fuel available for WebAssembly code to consume while executing.</p>
@@ -162,7 +153,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ulong Fuel { get; set; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1mdqd5"> Fuel</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; </span><span class="__shiki_1mdqd5">set</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -192,11 +183,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Caller_Store_" data-uid="Wasmtime.Caller.Store*" data-overload></a>
+  <a id="Wasmtime_Caller_Store_" data-uid="Wasmtime.Caller.Store*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_Store" data-uid="Wasmtime.Caller.Store">
     <span dir="auto">Store</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L136"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the <a class="xref" href="Wasmtime.Caller.html#Wasmtime_Caller_Store">Store</a> associated with this caller.</p>
@@ -204,7 +195,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Store Store { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> Store</span><span class="__shiki_1mdqd5"> Store</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -228,11 +219,11 @@ to account for relative costs of host functions, for example.
 </h2>
 
 
-  <a id="Wasmtime_Caller_GetData_" data-uid="Wasmtime.Caller.GetData*" data-overload></a>
+  <a id="Wasmtime_Caller_GetData_" data-uid="Wasmtime.Caller.GetData*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_GetData" data-uid="Wasmtime.Caller.GetData">
     <span dir="auto">GetData()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L161"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L161"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the user-defined data from the Store.</p>
@@ -240,14 +231,14 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public object? GetData()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetData</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
-    <dd><p>An object representing the user defined data from this Store</p>
+    <dd><p>An object represeting the user defined data from this Store</p>
 </dd>
   </dl>
 
@@ -261,11 +252,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Caller_GetFunction_" data-uid="Wasmtime.Caller.GetFunction*" data-overload></a>
+  <a id="Wasmtime_Caller_GetFunction_" data-uid="Wasmtime.Caller.GetFunction*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_GetFunction_System_String_" data-uid="Wasmtime.Caller.GetFunction(System.String)">
     <span dir="auto">GetFunction(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L109"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L109"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets an exported function of the caller by the given name.</p>
@@ -273,7 +264,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Function? GetFunction(string name)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Function</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -300,11 +291,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Caller_GetMemory_" data-uid="Wasmtime.Caller.GetMemory*" data-overload></a>
+  <a id="Wasmtime_Caller_GetMemory_" data-uid="Wasmtime.Caller.GetMemory*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_GetMemory_System_String_" data-uid="Wasmtime.Caller.GetMemory(System.String)">
     <span dir="auto">GetMemory(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L80"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets an exported memory of the caller by the given name.</p>
@@ -312,7 +303,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Memory? GetMemory(string name)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Memory</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetMemory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -339,11 +330,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Caller_SetData_" data-uid="Wasmtime.Caller.SetData*" data-overload></a>
+  <a id="Wasmtime_Caller_SetData_" data-uid="Wasmtime.Caller.SetData*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_SetData_System_Object_" data-uid="Wasmtime.Caller.SetData(System.Object)">
     <span dir="auto">SetData(object?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L166"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Replaces the user-defined data in the Store.</p>
@@ -351,7 +342,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetData(object? data)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetData</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">data</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -371,11 +362,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Caller_TryGetMemorySpan_" data-uid="Wasmtime.Caller.TryGetMemorySpan*" data-overload></a>
+  <a id="Wasmtime_Caller_TryGetMemorySpan_" data-uid="Wasmtime.Caller.TryGetMemorySpan*" data-overload=""></a>
 
   <h3 id="Wasmtime_Caller_TryGetMemorySpan__1_System_String_System_Int64_System_Int32_System_Span___0___" data-uid="Wasmtime.Caller.TryGetMemorySpan``1(System.String,System.Int64,System.Int32,System.Span{``0}@)">
     <span dir="auto">TryGetMemorySpan&lt;T&gt;(string, long, int, out Span&lt;T&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Caller.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a Span from an exported memory of the caller by the given name.</p>
@@ -383,7 +374,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool TryGetMemorySpan&lt;T&gt;(string name, long address, int length, out Span&lt;T&gt; result) where T : unmanaged</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1pcyq4"> TryGetMemorySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> length</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">out</span><span class="__shiki_mswuar"> Span</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">result</span><span class="__shiki_21fdqs">) </span><span class="__shiki_bi6e0k">where</span><span class="__shiki_mswuar"> T</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_bi6e0k">unmanaged</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -423,7 +414,7 @@ to account for relative costs of host functions, for example.
   <h4 class="section" id="Wasmtime_Caller_TryGetMemorySpan__1_System_String_System_Int64_System_Int32_System_Span___0____remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
+</p><p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
 
 <p>
@@ -441,27 +432,17 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Caller.cs/#L9" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

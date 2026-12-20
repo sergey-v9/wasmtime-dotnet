@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class Store | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Store | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents a Wasmtime store.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Store.md&amp;value=---%0Auid%3A%20Wasmtime.Store%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Store | Wasmtime for .NET</title>
+  <meta name="description" content="Represents a Wasmtime store.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Store">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Store">
 
 
 
   <h1 id="Wasmtime_Store" data-uid="Wasmtime.Store" class="text-break">
     <span dir="auto">Class Store</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L119"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L119"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Store : IDisposable</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
   </div>
 
 
@@ -170,11 +161,11 @@ simultaneously.</p>
 </h2>
 
 
-  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload></a>
+  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store__ctor_Wasmtime_Engine_" data-uid="Wasmtime.Store.#ctor(Wasmtime.Engine)">
     <span dir="auto">Store(Engine)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L125"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Constructs a new store.</p>
@@ -182,7 +173,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Store(Engine engine)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -203,11 +194,11 @@ simultaneously.</p>
 
 
 
-  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload></a>
+  <a id="Wasmtime_Store__ctor_" data-uid="Wasmtime.Store.#ctor*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store__ctor_Wasmtime_Engine_System_Object_" data-uid="Wasmtime.Store.#ctor(Wasmtime.Engine,System.Object)">
     <span dir="auto">Store(Engine, object?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L132"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L132"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Constructs a new store with the given context data.</p>
@@ -215,7 +206,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Store(Engine engine, object? data)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">data</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -243,11 +234,11 @@ simultaneously.</p>
 </h2>
 
 
-  <a id="Wasmtime_Store_Fuel_" data-uid="Wasmtime.Store.Fuel*" data-overload></a>
+  <a id="Wasmtime_Store_Fuel_" data-uid="Wasmtime.Store.Fuel*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_Fuel" data-uid="Wasmtime.Store.Fuel">
     <span dir="auto">Fuel</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L166"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the fuel available for WebAssembly code to consume while executing.</p>
@@ -255,7 +246,7 @@ simultaneously.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ulong Fuel { get; set; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> ulong</span><span class="__shiki_1mdqd5"> Fuel</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; </span><span class="__shiki_1mdqd5">set</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -289,11 +280,11 @@ to account for relative costs of host functions, for example.
 </h2>
 
 
-  <a id="Wasmtime_Store_Dispose_" data-uid="Wasmtime.Store.Dispose*" data-overload></a>
+  <a id="Wasmtime_Store_Dispose_" data-uid="Wasmtime.Store.Dispose*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_Dispose" data-uid="Wasmtime.Store.Dispose">
     <span dir="auto">Dispose()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L352"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L352"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
@@ -301,7 +292,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -316,11 +307,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_GC_" data-uid="Wasmtime.Store.GC*" data-overload></a>
+  <a id="Wasmtime_Store_GC_" data-uid="Wasmtime.Store.GC*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_GC" data-uid="Wasmtime.Store.GC">
     <span dir="auto">GC()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L230"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L230"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Perform garbage collection within the given store.</p>
@@ -328,7 +319,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void GC()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> GC</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -343,11 +334,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_GetData_" data-uid="Wasmtime.Store.GetData*" data-overload></a>
+  <a id="Wasmtime_Store_GetData_" data-uid="Wasmtime.Store.GetData*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_GetData" data-uid="Wasmtime.Store.GetData">
     <span dir="auto">GetData()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L259"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L259"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Retrieves the data stored in the Store context</p>
@@ -355,7 +346,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public object? GetData()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetData</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -375,11 +366,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetData_" data-uid="Wasmtime.Store.SetData*" data-overload></a>
+  <a id="Wasmtime_Store_SetData_" data-uid="Wasmtime.Store.SetData*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_SetData_System_Object_" data-uid="Wasmtime.Store.SetData(System.Object)">
     <span dir="auto">SetData(object?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L264"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L264"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Replaces the data stored in the Store context</p>
@@ -387,7 +378,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetData(object? data)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetData</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">data</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -407,11 +398,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetEpochDeadline_" data-uid="Wasmtime.Store.SetEpochDeadline*" data-overload></a>
+  <a id="Wasmtime_Store_SetEpochDeadline_" data-uid="Wasmtime.Store.SetEpochDeadline*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_SetEpochDeadline_System_UInt64_" data-uid="Wasmtime.Store.SetEpochDeadline(System.UInt64)">
     <span dir="auto">SetEpochDeadline(ulong)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L250"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L250"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures the relative deadline at which point WebAssembly code will trap.</p>
@@ -419,7 +410,7 @@ to account for relative costs of host functions, for example.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetEpochDeadline(ulong ticksBeyondCurrent)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetEpochDeadline</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> ticksBeyondCurrent</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -439,11 +430,11 @@ to account for relative costs of host functions, for example.
 
 
 
-  <a id="Wasmtime_Store_SetEpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback*" data-overload></a>
+  <a id="Wasmtime_Store_SetEpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_SetEpochDeadlineCallback_Wasmtime_Store_EpochDeadlineCallback_" data-uid="Wasmtime.Store.SetEpochDeadlineCallback(Wasmtime.Store.EpochDeadlineCallback)">
     <span dir="auto">SetEpochDeadlineCallback(EpochDeadlineCallback)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L292"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L292"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the callback invoked when WebAssembly code running in this store reaches its epoch
@@ -452,7 +443,7 @@ deadline, instead of trapping. Replaces any previously set callback.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetEpochDeadlineCallback(Store.EpochDeadlineCallback callback)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetEpochDeadlineCallback</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Store</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">EpochDeadlineCallback</span><span class="__shiki_1mdqd5"> callback</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -488,11 +479,11 @@ captures this store keeps the store alive as well; prefer the store passed to th
 
 
 
-  <a id="Wasmtime_Store_SetLimits_" data-uid="Wasmtime.Store.SetLimits*" data-overload></a>
+  <a id="Wasmtime_Store_SetLimits_" data-uid="Wasmtime.Store.SetLimits*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_SetLimits_System_Nullable_System_Int64__System_Nullable_System_UInt32__System_Nullable_System_Int64__System_Nullable_System_Int64__System_Nullable_System_Int64__" data-uid="Wasmtime.Store.SetLimits(System.Nullable{System.Int64},System.Nullable{System.UInt32},System.Nullable{System.Int64},System.Nullable{System.Int64},System.Nullable{System.Int64})">
     <span dir="auto">SetLimits(long?, uint?, long?, long?, long?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L196"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Limit the resources that this store may consume. Note that the limits are only used to limit the creation/growth of resources in the future,
@@ -501,7 +492,7 @@ this does not retroactively attempt to apply limits to the store.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetLimits(long? memorySize = null, uint? tableElements = null, long? instances = null, long? tables = null, long? memories = null)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetLimits</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">memorySize</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">uint</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">tableElements</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">instances</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">tables</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">memories</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -539,11 +530,11 @@ Pass in a null value to use the default value (10000)</p>
 
 
 
-  <a id="Wasmtime_Store_SetWasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration*" data-overload></a>
+  <a id="Wasmtime_Store_SetWasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration*" data-overload=""></a>
 
   <h3 id="Wasmtime_Store_SetWasiConfiguration_Wasmtime_WasiConfiguration_" data-uid="Wasmtime.Store.SetWasiConfiguration(Wasmtime.WasiConfiguration)">
     <span dir="auto">SetWasiConfiguration(WasiConfiguration)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L240"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Store.cs/#L240"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures WASI within the store.</p>
@@ -551,7 +542,7 @@ Pass in a null value to use the default value (10000)</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetWasiConfiguration(WasiConfiguration config)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetWasiConfiguration</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">WasiConfiguration</span><span class="__shiki_1mdqd5"> config</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -574,27 +565,17 @@ Pass in a null value to use the default value (10000)</p>
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Store.cs/#L119" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

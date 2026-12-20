@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class Global | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Global | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents a WebAssembly global value.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Global.md&amp;value=---%0Auid%3A%20Wasmtime.Global%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Global | Wasmtime for .NET</title>
+  <meta name="description" content="Represents a WebAssembly global value.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Global">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Global">
 
 
 
   <h1 id="Wasmtime_Global" data-uid="Wasmtime.Global" class="text-break">
     <span dir="auto">Class Global</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L90"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L90"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Global</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Global</span></span></code></pre>
   </div>
 
 
@@ -160,11 +151,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Global__ctor_" data-uid="Wasmtime.Global.#ctor*" data-overload></a>
+  <a id="Wasmtime_Global__ctor_" data-uid="Wasmtime.Global.#ctor*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global__ctor_Wasmtime_Store_Wasmtime_ValueKind_System_Object_Wasmtime_Mutability_" data-uid="Wasmtime.Global.#ctor(Wasmtime.Store,Wasmtime.ValueKind,System.Object,Wasmtime.Mutability)">
     <span dir="auto">Global(Store, ValueKind, object?, Mutability)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L99"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a new WebAssembly global value.</p>
@@ -172,7 +163,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Global(Store store, ValueKind kind, object? initialValue, Mutability mutability)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Global</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Store</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">ValueKind</span><span class="__shiki_1mdqd5"> kind</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">initialValue</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Mutability</span><span class="__shiki_1mdqd5"> mutability</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -206,11 +197,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Global_Kind_" data-uid="Wasmtime.Global.Kind*" data-overload></a>
+  <a id="Wasmtime_Global_Kind_" data-uid="Wasmtime.Global.Kind*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global_Kind" data-uid="Wasmtime.Global.Kind">
     <span dir="auto">Kind</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L212"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L212"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the value kind of the global.</p>
@@ -218,7 +209,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ValueKind Kind { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> ValueKind</span><span class="__shiki_1mdqd5"> Kind</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -238,11 +229,11 @@
 
 
 
-  <a id="Wasmtime_Global_Mutability_" data-uid="Wasmtime.Global.Mutability*" data-overload></a>
+  <a id="Wasmtime_Global_Mutability_" data-uid="Wasmtime.Global.Mutability*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global_Mutability" data-uid="Wasmtime.Global.Mutability">
     <span dir="auto">Mutability</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L217"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L217"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the mutability of the global.</p>
@@ -250,7 +241,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Mutability Mutability { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1mdqd5"> Mutability</span><span class="__shiki_1mdqd5"> Mutability</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -274,11 +265,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Global_GetValue_" data-uid="Wasmtime.Global.GetValue*" data-overload></a>
+  <a id="Wasmtime_Global_GetValue_" data-uid="Wasmtime.Global.GetValue*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global_GetValue" data-uid="Wasmtime.Global.GetValue">
     <span dir="auto">GetValue()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L142"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the value of the global.</p>
@@ -286,7 +277,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public object? GetValue()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetValue</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -307,11 +298,11 @@
 
 
 
-  <a id="Wasmtime_Global_SetValue_" data-uid="Wasmtime.Global.SetValue*" data-overload></a>
+  <a id="Wasmtime_Global_SetValue_" data-uid="Wasmtime.Global.SetValue*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global_SetValue_System_Object_" data-uid="Wasmtime.Global.SetValue(System.Object)">
     <span dir="auto">SetValue(object?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L163"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L163"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the value of the global.</p>
@@ -319,7 +310,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void SetValue(object? value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> SetValue</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">object</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -340,11 +331,11 @@
 
 
 
-  <a id="Wasmtime_Global_Wrap_" data-uid="Wasmtime.Global.Wrap*" data-overload></a>
+  <a id="Wasmtime_Global_Wrap_" data-uid="Wasmtime.Global.Wrap*" data-overload=""></a>
 
   <h3 id="Wasmtime_Global_Wrap__1" data-uid="Wasmtime.Global.Wrap``1">
     <span dir="auto">Wrap&lt;T&gt;()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L193"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Global.cs/#L193"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Wrap this global as a specific type, accessing through the wrapper avoids any boxing.</p>
@@ -352,7 +343,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Global.Accessor&lt;T&gt;? Wrap&lt;T&gt;()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Global</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">Accessor</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;? </span><span class="__shiki_1pcyq4">Wrap</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;()</span></span></code></pre>
   </div>
 
 
@@ -381,27 +372,17 @@
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Global.cs/#L90" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

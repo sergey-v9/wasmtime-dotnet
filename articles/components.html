@@ -1,101 +1,124 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Components | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Components | Wasmtime for .NET ">
-      
-      
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/components.md/#L1">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <h2>Examples</h2>
+          <a href="intro.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="global.html">Globals</a>
+          <a href="table.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="components.html" aria-current="page">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
 <h1 id="components">Components</h1>
 
+<p>A WebAssembly component imports a name from the host and exports a greeting function.</p>
+<h2 id="link-the-component">Link the component</h2>
 <p>The types in <a class="xref" href="../api/Wasmtime.Components.html">Wasmtime.Components</a> load and call WebAssembly components.</p>
 <p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. The host defines <code>name</code> in a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
-<h2 id="wasm-source">Wasm source</h2>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root.</p>
+<pre><code class="lang-text">cd examples/component
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/component">View examples/component on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="shiki nohighlight"><span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> System</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">IO</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_mswuar"> Wasmtime</span><span class="__shiki_21fdqs">.</span><span class="__shiki_mswuar">Components</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Engine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_21fdqs">().</span><span class="__shiki_1pcyq4">WithComponentModel</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">true</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> component</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">Component</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">Path</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Combine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">AppContext</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1mdqd5">BaseDirectory</span><span class="__shiki_21fdqs">, </span><span class="__shiki_pq9eft">"greeter.wat"</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> linker</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> ComponentLinker</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_bi6e0k"> var</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">new</span><span class="__shiki_mswuar"> Store</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">engine</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> root</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Root</span><span class="__shiki_21fdqs">())</span></span>
+<span class="line"><span class="__shiki_15waz9">using</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> host</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">root</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">AddInstance</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"host"</span><span class="__shiki_21fdqs">))</span></span>
+<span class="line"><span class="__shiki_21fdqs">{</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    host</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">DefineFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"name"</span><span class="__shiki_21fdqs">, (</span><span class="__shiki_1mdqd5">arguments</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">results</span><span class="__shiki_21fdqs">) =&gt;</span></span>
+<span class="line"><span class="__shiki_1mdqd5">        results</span><span class="__shiki_21fdqs">[</span><span class="__shiki_15zvqz">0</span><span class="__shiki_21fdqs">] = </span><span class="__shiki_1mdqd5">ComponentValue</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">String</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"WebAssembly"</span><span class="__shiki_21fdqs">));</span></span>
+<span class="line"><span class="__shiki_21fdqs">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> instance</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">linker</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Instantiate</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_1mdqd5">component</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_bi6e0k">var</span><span class="__shiki_1mdqd5"> greet</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_1mdqd5">instance</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">GetFunction</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"greet"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">if</span><span class="__shiki_21fdqs"> (</span><span class="__shiki_1mdqd5">greet</span><span class="__shiki_bi6e0k"> is</span><span class="__shiki_bi6e0k"> null</span><span class="__shiki_21fdqs">)</span></span>
+<span class="line"><span class="__shiki_21fdqs">{</span></span>
+<span class="line"><span class="__shiki_1mdqd5">    Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"error: greet export is missing"</span><span class="__shiki_21fdqs">);</span></span>
+<span class="line"><span class="__shiki_15waz9">    return</span><span class="__shiki_21fdqs">;</span></span>
+<span class="line"><span class="__shiki_21fdqs">}</span></span>
+<span class="line"></span>
+<span class="line"><span class="__shiki_1mdqd5">Console</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">WriteLine</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">greet</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">Call</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">ComponentValue</span><span class="__shiki_21fdqs">.</span><span class="__shiki_1pcyq4">String</span><span class="__shiki_21fdqs">(</span><span class="__shiki_pq9eft">"Wasmtime"</span><span class="__shiki_21fdqs">))!.</span><span class="__shiki_1pcyq4">AsString</span><span class="__shiki_21fdqs">());</span></span>
+<span class="line"></span></code></pre></section>
+<section id="wasm-source">
+<h2 id="greeterwat">greeter.wat</h2>
 <pre><code class="lang-wasm">;; A component that combines a caller-provided string with a host-provided name.
 ;;
 ;;   import name: func() -&gt; string
@@ -104,14 +127,14 @@
 ;; The core module needs an exported memory and realloc so that strings can cross
 ;; the component boundary.
 (component
-  (import &quot;host&quot; (instance $h
-    (export &quot;name&quot; (func (result string)))))
-  (alias export $h &quot;name&quot; (func $name))
+  (import "host" (instance $h
+    (export "name" (func (result string)))))
+  (alias export $h "name" (func $name))
 
   (core module $libc
-    (memory (export &quot;memory&quot;) 1)
+    (memory (export "memory") 1)
     (global $bump (mut i32) (i32.const 1024))
-    (func (export &quot;realloc&quot;) (param $old i32) (param $oldsz i32) (param $align i32) (param $n i32) (result i32)
+    (func (export "realloc") (param $old i32) (param $oldsz i32) (param $align i32) (param $n i32) (result i32)
       (local $r i32)
       (local.set $r (global.get $bump))
       (global.set $bump
@@ -122,16 +145,16 @@
 
   (core func $name_core
     (canon lower (func $name)
-      (memory (core memory $libc_i &quot;memory&quot;))
-      (realloc (core func $libc_i &quot;realloc&quot;))
+      (memory (core memory $libc_i "memory"))
+      (realloc (core func $libc_i "realloc"))
       string-encoding=utf8))
 
   (core module $m
-    (import &quot;libc&quot; &quot;memory&quot; (memory 1))
-    (import &quot;libc&quot; &quot;realloc&quot; (func $realloc (param i32 i32 i32 i32) (result i32)))
-    (import &quot;host&quot; &quot;name&quot; (func $name (param i32)))
+    (import "libc" "memory" (memory 1))
+    (import "libc" "realloc" (func $realloc (param i32 i32 i32 i32) (result i32)))
+    (import "host" "name" (func $name (param i32)))
 
-    (func (export &quot;greet&quot;) (param $ptr i32) (param $len i32) (result i32)
+    (func (export "greet") (param $ptr i32) (param $len i32) (result i32)
       (local $host_result i32)
       (local $host_ptr i32)
       (local $host_len i32)
@@ -139,7 +162,7 @@
       (local $suffix i32)
       (local $ret i32)
 
-      ;; Ask the host for its name, then build &quot;hello, &quot; ++ name ++ &quot; from &quot; ++ host name.
+      ;; Ask the host for its name, then build "hello, " ++ name ++ " from " ++ host name.
       (local.set $host_result (call $realloc (i32.const 0) (i32.const 0) (i32.const 4) (i32.const 8)))
       (call $name (local.get $host_result))
       (local.set $host_ptr (i32.load (local.get $host_result)))
@@ -173,71 +196,34 @@
       (local.get $ret))
   )
   (core instance $i (instantiate $m
-    (with &quot;libc&quot; (instance $libc_i))
-    (with &quot;host&quot; (instance (export &quot;name&quot; (func $name_core))))))
+    (with "libc" (instance $libc_i))
+    (with "host" (instance (export "name" (func $name_core))))))
 
-  (func (export &quot;greet&quot;) (param &quot;name&quot; string) (result string)
-    (canon lift (core func $i &quot;greet&quot;)
-      (memory (core memory $libc_i &quot;memory&quot;))
-      (realloc (core func $libc_i &quot;realloc&quot;))
+  (func (export "greet") (param "name" string) (result string)
+    (canon lift (core func $i "greet")
+      (memory (core memory $libc_i "memory"))
+      (realloc (core func $libc_i "realloc"))
       string-encoding=utf8))
 )
-</code></pre><h2 id="host-source">Host source</h2>
-<pre><code class="lang-csharp">using System;
-using System.IO;
-using Wasmtime;
-using Wasmtime.Components;
-
-using var engine = new Engine(new Config().WithComponentModel(true));
-using var component = Component.FromTextFile(engine, Path.Combine(AppContext.BaseDirectory, &quot;greeter.wat&quot;));
-using var linker = new ComponentLinker(engine);
-using var store = new Store(engine);
-
-using (var root = linker.Root())
-using (var host = root.AddInstance(&quot;host&quot;))
-{
-    host.DefineFunction(&quot;name&quot;, (arguments, results) =&gt;
-        results[0] = ComponentValue.String(&quot;WebAssembly&quot;));
-}
-
-var instance = linker.Instantiate(store, component);
-
-var greet = instance.GetFunction(&quot;greet&quot;);
-if (greet is null)
-{
-    Console.WriteLine(&quot;error: greet export is missing&quot;);
-    return;
-}
-
-Console.WriteLine(greet.Call(ComponentValue.String(&quot;Wasmtime&quot;))!.AsString());
-</code></pre><h2 id="output">Output</h2>
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
 <pre><code class="lang-text">hello, Wasmtime from WebAssembly
-</code></pre>
-<p>The program is in the repository as <a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/component">examples/component</a>.</p>
+</code></pre></section>
+</div>
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/docs/articles/components.md/#L1" class="edit-link">Edit this page</a>
-        </div>
 
-        <div class="next-article d-print-none border-top" id="nextArticle"></div>
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

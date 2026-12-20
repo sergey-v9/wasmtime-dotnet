@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class Memory | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Memory | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents a WebAssembly memory.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Memory.md&amp;value=---%0Auid%3A%20Wasmtime.Memory%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Memory | Wasmtime for .NET</title>
+  <meta name="description" content="Represents a WebAssembly memory.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Memory">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Memory">
 
 
 
   <h1 id="Wasmtime_Memory" data-uid="Wasmtime.Memory" class="text-break">
     <span dir="auto">Class Memory</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L11"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Memory</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Memory</span></span></code></pre>
   </div>
 
 
@@ -160,11 +151,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Memory__ctor_" data-uid="Wasmtime.Memory.#ctor*" data-overload></a>
+  <a id="Wasmtime_Memory__ctor_" data-uid="Wasmtime.Memory.#ctor*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory__ctor_Wasmtime_Store_System_Int64_System_Nullable_System_Int64__System_Boolean_" data-uid="Wasmtime.Memory.#ctor(Wasmtime.Store,System.Int64,System.Nullable{System.Int64},System.Boolean)">
     <span dir="auto">Memory(Store, long, long?, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a new WebAssembly memory.</p>
@@ -172,7 +163,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Memory(Store store, long minimum = 0, long? maximum = null, bool is64Bit = false)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Memory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_1mdqd5">Store</span><span class="__shiki_1mdqd5"> store</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> minimum</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_15zvqz">0</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">maximum</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> is64Bit</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">false</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -209,7 +200,7 @@
 
   <h3 id="Wasmtime_Memory_PageSize" data-uid="Wasmtime.Memory.PageSize">
     <span dir="auto">PageSize</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L77"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L77"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The size, in bytes, of a WebAssembly memory page.</p>
@@ -217,7 +208,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public const int PageSize = 65536</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> const</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_1mdqd5"> PageSize</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_15zvqz">65536</span></span></code></pre>
   </div>
 
 
@@ -241,11 +232,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Memory_Is64Bit_" data-uid="Wasmtime.Memory.Is64Bit*" data-overload></a>
+  <a id="Wasmtime_Memory_Is64Bit_" data-uid="Wasmtime.Memory.Is64Bit*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Is64Bit" data-uid="Wasmtime.Memory.Is64Bit">
     <span dir="auto">Is64Bit</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L95"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a value that indicates whether this type of memory represents a 64-bit memory.</p>
@@ -253,7 +244,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool Is64Bit { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> Is64Bit</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -274,11 +265,11 @@
 
 
 
-  <a id="Wasmtime_Memory_IsShared_" data-uid="Wasmtime.Memory.IsShared*" data-overload></a>
+  <a id="Wasmtime_Memory_IsShared_" data-uid="Wasmtime.Memory.IsShared*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_IsShared" data-uid="Wasmtime.Memory.IsShared">
     <span dir="auto">IsShared</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L101"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a value that indicates whether this memory is shared.</p>
@@ -286,7 +277,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool IsShared { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> bool</span><span class="__shiki_1mdqd5"> IsShared</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -307,11 +298,11 @@
 
 
 
-  <a id="Wasmtime_Memory_Maximum_" data-uid="Wasmtime.Memory.Maximum*" data-overload></a>
+  <a id="Wasmtime_Memory_Maximum_" data-uid="Wasmtime.Memory.Maximum*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Maximum" data-uid="Wasmtime.Memory.Maximum">
     <span dir="auto">Maximum</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L89"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L89"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the maximum memory size (in WebAssembly page units).</p>
@@ -319,7 +310,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long? Maximum { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">Maximum</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -340,11 +331,11 @@
 
 
 
-  <a id="Wasmtime_Memory_Minimum_" data-uid="Wasmtime.Memory.Minimum*" data-overload></a>
+  <a id="Wasmtime_Memory_Minimum_" data-uid="Wasmtime.Memory.Minimum*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Minimum" data-uid="Wasmtime.Memory.Minimum">
     <span dir="auto">Minimum</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L83"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the minimum memory size (in WebAssembly page units).</p>
@@ -352,7 +343,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long Minimum { get; }</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1mdqd5"> Minimum</span><span class="__shiki_21fdqs"> { </span><span class="__shiki_1mdqd5">get</span><span class="__shiki_21fdqs">; }</span></span></code></pre>
   </div>
 
 
@@ -377,11 +368,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Memory_GetLength_" data-uid="Wasmtime.Memory.GetLength*" data-overload></a>
+  <a id="Wasmtime_Memory_GetLength_" data-uid="Wasmtime.Memory.GetLength*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetLength" data-uid="Wasmtime.Memory.GetLength">
     <span dir="auto">GetLength()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L118"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L118"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the current length of the memory, in bytes.</p>
@@ -389,7 +380,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long GetLength()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1pcyq4"> GetLength</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -410,11 +401,11 @@
 
 
 
-  <a id="Wasmtime_Memory_GetPointer_" data-uid="Wasmtime.Memory.GetPointer*" data-overload></a>
+  <a id="Wasmtime_Memory_GetPointer_" data-uid="Wasmtime.Memory.GetPointer*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetPointer" data-uid="Wasmtime.Memory.GetPointer">
     <span dir="auto">GetPointer()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L142"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L142"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Returns a pointer to the start of the memory. The length for which the pointer
@@ -423,7 +414,7 @@ is valid can be retrieved with <a class="xref" href="Wasmtime.Memory.html#Wasmti
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public nint GetPointer()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> nint</span><span class="__shiki_1pcyq4"> GetPointer</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -443,7 +434,7 @@ is valid can be retrieved with <a class="xref" href="Wasmtime.Memory.html#Wasmti
   <h4 class="section" id="Wasmtime_Memory_GetPointer_remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The pointer may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
+</p><p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
 
 <p>
@@ -455,11 +446,11 @@ after calling into WebAssembly code.
 
 
 
-  <a id="Wasmtime_Memory_GetSize_" data-uid="Wasmtime.Memory.GetSize*" data-overload></a>
+  <a id="Wasmtime_Memory_GetSize_" data-uid="Wasmtime.Memory.GetSize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetSize" data-uid="Wasmtime.Memory.GetSize">
     <span dir="auto">GetSize()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L107"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L107"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the current size of the memory, in WebAssembly page units.</p>
@@ -467,7 +458,7 @@ after calling into WebAssembly code.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long GetSize()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1pcyq4"> GetSize</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -488,11 +479,11 @@ after calling into WebAssembly code.
 
 
 
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan(System.Int64,System.Int32)">
     <span dir="auto">GetSpan(long, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L167"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L167"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a span of a section of the memory.</p>
@@ -500,7 +491,7 @@ after calling into WebAssembly code.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;byte&gt; GetSpan(long address, int length)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Span</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">GetSpan</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> length</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -529,7 +520,7 @@ after calling into WebAssembly code.
   <h4 class="section" id="Wasmtime_Memory_GetSpan_System_Int64_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
+</p><p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
 
 <p>
@@ -541,11 +532,11 @@ after calling into WebAssembly code.
 
 
 
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetSpan__1_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int32)">
     <span dir="auto">GetSpan&lt;T&gt;(int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L195"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the span of the memory viewed as a specific type, starting at a given address.</p>
@@ -553,7 +544,7 @@ after calling into WebAssembly code.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(int address) where T : unmanaged</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Span</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">GetSpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">) </span><span class="__shiki_bi6e0k">where</span><span class="__shiki_mswuar"> T</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_bi6e0k">unmanaged</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -584,7 +575,7 @@ after calling into WebAssembly code.
   <h4 class="section" id="Wasmtime_Memory_GetSpan__1_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
+</p><p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
 
 <p>
@@ -607,11 +598,11 @@ represented by a <a class="xref" href="https://learn.microsoft.com/dotnet/api/sy
 
 
 
-  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload></a>
+  <a id="Wasmtime_Memory_GetSpan_" data-uid="Wasmtime.Memory.GetSpan*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.GetSpan``1(System.Int64,System.Int32)">
     <span dir="auto">GetSpan&lt;T&gt;(long, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L223"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L223"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a span of a section of the memory.</p>
@@ -619,7 +610,7 @@ represented by a <a class="xref" href="https://learn.microsoft.com/dotnet/api/sy
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Span&lt;T&gt; GetSpan&lt;T&gt;(long address, int length) where T : unmanaged</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Span</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1pcyq4">GetSpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> length</span><span class="__shiki_21fdqs">) </span><span class="__shiki_bi6e0k">where</span><span class="__shiki_mswuar"> T</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_bi6e0k">unmanaged</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -653,7 +644,7 @@ represented by a <a class="xref" href="https://learn.microsoft.com/dotnet/api/sy
   <h4 class="section" id="Wasmtime_Memory_GetSpan__1_System_Int64_System_Int32__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The span may become invalid if the memory grows.
-<p>This may happen if the memory is explicitly requested to grow or
+</p><p>This may happen if the memory is explicitly requested to grow or
 grows as a result of WebAssembly execution.</p>
 
 <p>
@@ -669,11 +660,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_Grow_" data-uid="Wasmtime.Memory.Grow*" data-overload></a>
+  <a id="Wasmtime_Memory_Grow_" data-uid="Wasmtime.Memory.Grow*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Grow_System_Int64_" data-uid="Wasmtime.Memory.Grow(System.Int64)">
     <span dir="auto">Grow(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L508"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L508"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Grows the memory by the specified number of pages.</p>
@@ -681,7 +672,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long Grow(long delta)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1pcyq4"> Grow</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> delta</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -711,11 +702,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_Read_" data-uid="Wasmtime.Memory.Read*" data-overload></a>
+  <a id="Wasmtime_Memory_Read_" data-uid="Wasmtime.Memory.Read*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Read__1_System_Int64_" data-uid="Wasmtime.Memory.Read``1(System.Int64)">
     <span dir="auto">Read&lt;T&gt;(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L271"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L271"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Read a struct from memory.</p>
@@ -723,7 +714,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public T Read&lt;T&gt;(long address) where T : unmanaged</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> T</span><span class="__shiki_1pcyq4"> Read</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">) </span><span class="__shiki_bi6e0k">where</span><span class="__shiki_mswuar"> T</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_bi6e0k">unmanaged</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -762,11 +753,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadByte_" data-uid="Wasmtime.Memory.ReadByte*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadByte_" data-uid="Wasmtime.Memory.ReadByte*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadByte_System_Int64_" data-uid="Wasmtime.Memory.ReadByte(System.Int64)">
     <span dir="auto">ReadByte(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L356"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L356"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a byte from memory.</p>
@@ -774,7 +765,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public byte ReadByte(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> byte</span><span class="__shiki_1pcyq4"> ReadByte</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -801,11 +792,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadDouble_" data-uid="Wasmtime.Memory.ReadDouble*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadDouble_" data-uid="Wasmtime.Memory.ReadDouble*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadDouble_System_Int64_" data-uid="Wasmtime.Memory.ReadDouble(System.Int64)">
     <span dir="auto">ReadDouble(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L487"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L487"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a double from memory.</p>
@@ -813,7 +804,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public double ReadDouble(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> double</span><span class="__shiki_1pcyq4"> ReadDouble</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -840,11 +831,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadInt16_" data-uid="Wasmtime.Memory.ReadInt16*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadInt16_" data-uid="Wasmtime.Memory.ReadInt16*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadInt16_System_Int64_" data-uid="Wasmtime.Memory.ReadInt16(System.Int64)">
     <span dir="auto">ReadInt16(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L376"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L376"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a short from memory.</p>
@@ -852,7 +843,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public short ReadInt16(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> short</span><span class="__shiki_1pcyq4"> ReadInt16</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -879,11 +870,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadInt32_" data-uid="Wasmtime.Memory.ReadInt32*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadInt32_" data-uid="Wasmtime.Memory.ReadInt32*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadInt32_System_Int64_" data-uid="Wasmtime.Memory.ReadInt32(System.Int64)">
     <span dir="auto">ReadInt32(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L396"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L396"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads an int from memory.</p>
@@ -891,7 +882,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int ReadInt32(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_1pcyq4"> ReadInt32</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -918,11 +909,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadInt64_" data-uid="Wasmtime.Memory.ReadInt64*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadInt64_" data-uid="Wasmtime.Memory.ReadInt64*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadInt64_System_Int64_" data-uid="Wasmtime.Memory.ReadInt64(System.Int64)">
     <span dir="auto">ReadInt64(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L416"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L416"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a long from memory.</p>
@@ -930,7 +921,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public long ReadInt64(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> long</span><span class="__shiki_1pcyq4"> ReadInt64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -957,11 +948,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadIntPtr_" data-uid="Wasmtime.Memory.ReadIntPtr*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadIntPtr_" data-uid="Wasmtime.Memory.ReadIntPtr*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadIntPtr_System_Int64_" data-uid="Wasmtime.Memory.ReadIntPtr(System.Int64)">
     <span dir="auto">ReadIntPtr(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L436"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L436"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads an IntPtr from memory.</p>
@@ -969,7 +960,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public nint ReadIntPtr(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> nint</span><span class="__shiki_1pcyq4"> ReadIntPtr</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -996,11 +987,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadNullTerminatedString_" data-uid="Wasmtime.Memory.ReadNullTerminatedString*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadNullTerminatedString_" data-uid="Wasmtime.Memory.ReadNullTerminatedString*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadNullTerminatedString_System_Int64_" data-uid="Wasmtime.Memory.ReadNullTerminatedString(System.Int64)">
     <span dir="auto">ReadNullTerminatedString(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L314"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L314"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a null-terminated UTF-8 string from memory.</p>
@@ -1008,7 +999,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string ReadNullTerminatedString(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> ReadNullTerminatedString</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1035,11 +1026,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadSingle_" data-uid="Wasmtime.Memory.ReadSingle*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadSingle_" data-uid="Wasmtime.Memory.ReadSingle*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadSingle_System_Int64_" data-uid="Wasmtime.Memory.ReadSingle(System.Int64)">
     <span dir="auto">ReadSingle(long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L467"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L467"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a single from memory.</p>
@@ -1047,7 +1038,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public float ReadSingle(long address)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> float</span><span class="__shiki_1pcyq4"> ReadSingle</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1074,11 +1065,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_ReadString_" data-uid="Wasmtime.Memory.ReadString*" data-overload></a>
+  <a id="Wasmtime_Memory_ReadString_" data-uid="Wasmtime.Memory.ReadString*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Text_Encoding_" data-uid="Wasmtime.Memory.ReadString(System.Int64,System.Int32,System.Text.Encoding)">
     <span dir="auto">ReadString(long, int, Encoding?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L302"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L302"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Reads a string from memory with the specified encoding.</p>
@@ -1086,7 +1077,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public string ReadString(long address, int length, Encoding? encoding = null)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> string</span><span class="__shiki_1pcyq4"> ReadString</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> length</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Encoding</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">encoding</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1119,11 +1110,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_Write_" data-uid="Wasmtime.Memory.Write*" data-overload></a>
+  <a id="Wasmtime_Memory_Write_" data-uid="Wasmtime.Memory.Write*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_Write__1_System_Int64___0_" data-uid="Wasmtime.Memory.Write``1(System.Int64,``0)">
     <span dir="auto">Write&lt;T&gt;(long, T)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L289"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L289"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Write a struct to memory.</p>
@@ -1131,7 +1122,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Write&lt;T&gt;(long address, T value) where T : unmanaged</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Write</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_mswuar">T</span><span class="__shiki_21fdqs">&gt;(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">T</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">) </span><span class="__shiki_bi6e0k">where</span><span class="__shiki_mswuar"> T</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_bi6e0k">unmanaged</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1166,11 +1157,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteByte_" data-uid="Wasmtime.Memory.WriteByte*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteByte_" data-uid="Wasmtime.Memory.WriteByte*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteByte_System_Int64_System_Byte_" data-uid="Wasmtime.Memory.WriteByte(System.Int64,System.Byte)">
     <span dir="auto">WriteByte(long, byte)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L366"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L366"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a byte to memory.</p>
@@ -1178,7 +1169,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteByte(long address, byte value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteByte</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1202,11 +1193,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteDouble_" data-uid="Wasmtime.Memory.WriteDouble*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteDouble_" data-uid="Wasmtime.Memory.WriteDouble*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteDouble_System_Int64_System_Double_" data-uid="Wasmtime.Memory.WriteDouble(System.Int64,System.Double)">
     <span dir="auto">WriteDouble(long, double)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L497"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L497"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a double to memory.</p>
@@ -1214,7 +1205,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteDouble(long address, double value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteDouble</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">double</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1238,11 +1229,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteInt16_" data-uid="Wasmtime.Memory.WriteInt16*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteInt16_" data-uid="Wasmtime.Memory.WriteInt16*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteInt16_System_Int64_System_Int16_" data-uid="Wasmtime.Memory.WriteInt16(System.Int64,System.Int16)">
     <span dir="auto">WriteInt16(long, short)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L386"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L386"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a short to memory.</p>
@@ -1250,7 +1241,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteInt16(long address, short value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteInt16</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">short</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1274,11 +1265,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteInt32_" data-uid="Wasmtime.Memory.WriteInt32*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteInt32_" data-uid="Wasmtime.Memory.WriteInt32*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteInt32_System_Int64_System_Int32_" data-uid="Wasmtime.Memory.WriteInt32(System.Int64,System.Int32)">
     <span dir="auto">WriteInt32(long, int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L406"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L406"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes an int to memory.</p>
@@ -1286,7 +1277,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteInt32(long address, int value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteInt32</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1310,11 +1301,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteInt64_" data-uid="Wasmtime.Memory.WriteInt64*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteInt64_" data-uid="Wasmtime.Memory.WriteInt64*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteInt64_System_Int64_System_Int64_" data-uid="Wasmtime.Memory.WriteInt64(System.Int64,System.Int64)">
     <span dir="auto">WriteInt64(long, long)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L426"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L426"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a long to memory.</p>
@@ -1322,7 +1313,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteInt64(long address, long value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteInt64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1346,11 +1337,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteIntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteIntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteIntPtr_System_Int64_System_IntPtr_" data-uid="Wasmtime.Memory.WriteIntPtr(System.Int64,System.IntPtr)">
     <span dir="auto">WriteIntPtr(long, nint)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L450"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L450"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes an IntPtr to memory.</p>
@@ -1358,7 +1349,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteIntPtr(long address, nint value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteIntPtr</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">nint</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1382,11 +1373,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteSingle_" data-uid="Wasmtime.Memory.WriteSingle*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteSingle_" data-uid="Wasmtime.Memory.WriteSingle*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteSingle_System_Int64_System_Single_" data-uid="Wasmtime.Memory.WriteSingle(System.Int64,System.Single)">
     <span dir="auto">WriteSingle(long, float)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L477"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L477"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a single to memory.</p>
@@ -1394,7 +1385,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteSingle(long address, float value)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> WriteSingle</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">float</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1418,11 +1409,11 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 
-  <a id="Wasmtime_Memory_WriteString_" data-uid="Wasmtime.Memory.WriteString*" data-overload></a>
+  <a id="Wasmtime_Memory_WriteString_" data-uid="Wasmtime.Memory.WriteString*" data-overload=""></a>
 
   <h3 id="Wasmtime_Memory_WriteString_System_Int64_System_String_System_Text_Encoding_" data-uid="Wasmtime.Memory.WriteString(System.Int64,System.String,System.Text.Encoding)">
     <span dir="auto">WriteString(long, string, Encoding?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L339"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Memory.cs/#L339"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Writes a string at the given address with the given encoding.</p>
@@ -1430,7 +1421,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int WriteString(long address, string value, Encoding? encoding = null)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> int</span><span class="__shiki_1pcyq4"> WriteString</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">long</span><span class="__shiki_1mdqd5"> address</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> value</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">Encoding</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">encoding</span><span class="__shiki_21fdqs"> = </span><span class="__shiki_bi6e0k">null</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1449,8 +1440,7 @@ that use big endian, you will need to convert numeric values accordingly.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>Returns the number of bytes written.</p>
-</dd>
+    <dd></dd>
   </dl>
 
 
@@ -1465,27 +1455,17 @@ that use big endian, you will need to convert numeric values accordingly.
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Memory.cs/#L11" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class Config | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Config | Wasmtime for .NET ">
-      
-      <meta name="description" content="Represents a configuration used to create  instances.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Config.md&amp;value=---%0Auid%3A%20Wasmtime.Config%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Config | Wasmtime for .NET</title>
+  <meta name="description" content="Represents a configuration used to create  instances.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Config">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Config">
 
 
 
   <h1 id="Wasmtime_Config" data-uid="Wasmtime.Config" class="text-break">
     <span dir="auto">Class Config</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Config : IDisposable</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
   </div>
 
 
@@ -166,11 +157,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Config__ctor_" data-uid="Wasmtime.Config.#ctor*" data-overload></a>
+  <a id="Wasmtime_Config__ctor_" data-uid="Wasmtime.Config.#ctor*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config__ctor" data-uid="Wasmtime.Config.#ctor">
     <span dir="auto">Config()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L72"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a new configuration.</p>
@@ -178,7 +169,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_1pcyq4"> Config</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -197,11 +188,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Config_Dispose_" data-uid="Wasmtime.Config.Dispose*" data-overload></a>
+  <a id="Wasmtime_Config_Dispose_" data-uid="Wasmtime.Config.Dispose*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_Dispose" data-uid="Wasmtime.Config.Dispose">
     <span dir="auto">Dispose()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L549"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L549"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
@@ -209,7 +200,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -224,11 +215,11 @@
 
 
 
-  <a id="Wasmtime_Config_WithBranchHinting_" data-uid="Wasmtime.Config.WithBranchHinting*" data-overload></a>
+  <a id="Wasmtime_Config_WithBranchHinting_" data-uid="Wasmtime.Config.WithBranchHinting*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithBranchHinting_System_Boolean_" data-uid="Wasmtime.Config.WithBranchHinting(System.Boolean)">
     <span dir="auto">WithBranchHinting(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L275"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L275"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether the WebAssembly branch-hinting proposal is enabled.</p>
@@ -236,7 +227,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithBranchHinting(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithBranchHinting</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -263,11 +254,11 @@
 
 
 
-  <a id="Wasmtime_Config_WithBulkMemory_" data-uid="Wasmtime.Config.WithBulkMemory*" data-overload></a>
+  <a id="Wasmtime_Config_WithBulkMemory_" data-uid="Wasmtime.Config.WithBulkMemory*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithBulkMemory_System_Boolean_" data-uid="Wasmtime.Config.WithBulkMemory(System.Boolean)">
     <span dir="auto">WithBulkMemory(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L220"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L220"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly bulk memory support.</p>
@@ -275,7 +266,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithBulkMemory(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithBulkMemory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -302,11 +293,11 @@
 
 
 
-  <a id="Wasmtime_Config_WithCacheConfig_" data-uid="Wasmtime.Config.WithCacheConfig*" data-overload></a>
+  <a id="Wasmtime_Config_WithCacheConfig_" data-uid="Wasmtime.Config.WithCacheConfig*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithCacheConfig_System_String_" data-uid="Wasmtime.Config.WithCacheConfig(System.String)">
     <span dir="auto">WithCacheConfig(string?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L462"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L462"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the path to the Wasmtime cache configuration to use.</p>
@@ -314,7 +305,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithCacheConfig(string? path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithCacheConfig</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -344,11 +335,11 @@
 
 
 
-  <a id="Wasmtime_Config_WithCompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy*" data-overload></a>
+  <a id="Wasmtime_Config_WithCompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithCompilerStrategy_Wasmtime_CompilerStrategy_" data-uid="Wasmtime.Config.WithCompilerStrategy(Wasmtime.CompilerStrategy)">
     <span dir="auto">WithCompilerStrategy(CompilerStrategy)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L321"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L321"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the compiler strategy to use.</p>
@@ -356,7 +347,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithCompilerStrategy(CompilerStrategy strategy)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithCompilerStrategy</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">CompilerStrategy</span><span class="__shiki_1mdqd5"> strategy</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -383,11 +374,11 @@
 
 
 
-  <a id="Wasmtime_Config_WithComponentModel_" data-uid="Wasmtime.Config.WithComponentModel*" data-overload></a>
+  <a id="Wasmtime_Config_WithComponentModel_" data-uid="Wasmtime.Config.WithComponentModel*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithComponentModel_System_Boolean_" data-uid="Wasmtime.Config.WithComponentModel(System.Boolean)">
     <span dir="auto">WithComponentModel(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L542"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L542"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether the WebAssembly component-model proposal will be enabled for compilation. For more
@@ -397,7 +388,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithComponentModel(bool enabled)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithComponentModel</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enabled</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -423,11 +414,11 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithCraneliftDebugVerifier_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier*" data-overload></a>
+  <a id="Wasmtime_Config_WithCraneliftDebugVerifier_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithCraneliftDebugVerifier_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftDebugVerifier(System.Boolean)">
     <span dir="auto">WithCraneliftDebugVerifier(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L337"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L337"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable the Cranelift debug verifier.</p>
@@ -435,7 +426,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithCraneliftDebugVerifier(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithCraneliftDebugVerifier</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -462,16 +453,16 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithCraneliftNaNCanonicalization_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization*" data-overload></a>
+  <a id="Wasmtime_Config_WithCraneliftNaNCanonicalization_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithCraneliftNaNCanonicalization_System_Boolean_" data-uid="Wasmtime.Config.WithCraneliftNaNCanonicalization(System.Boolean)">
     <span dir="auto">WithCraneliftNaNCanonicalization(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L367"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L367"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether Cranelift should perform a NaN-canonicalization pass.</p>
 <p>When Cranelift is used as a code generation backend this will configure
-it to replace NaNs with a single canonical value. This is useful for users
+it to replace NaNs with a single canonical value.This is useful for users
 requiring entirely deterministic WebAssembly computation.</p>
 <p>This is not required by the WebAssembly spec, so it is not enabled by default.</p>
 <p>The default value for this is <code>false</code></p>
@@ -479,7 +470,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithCraneliftNaNCanonicalization(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithCraneliftNaNCanonicalization</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -506,11 +497,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithDebugInfo_" data-uid="Wasmtime.Config.WithDebugInfo*" data-overload></a>
+  <a id="Wasmtime_Config_WithDebugInfo_" data-uid="Wasmtime.Config.WithDebugInfo*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithDebugInfo_System_Boolean_" data-uid="Wasmtime.Config.WithDebugInfo(System.Boolean)">
     <span dir="auto">WithDebugInfo(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L92"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not to enable debug information.</p>
@@ -518,7 +509,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithDebugInfo(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithDebugInfo</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -545,11 +536,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithEpochInterruption_" data-uid="Wasmtime.Config.WithEpochInterruption*" data-overload></a>
+  <a id="Wasmtime_Config_WithEpochInterruption_" data-uid="Wasmtime.Config.WithEpochInterruption*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithEpochInterruption_System_Boolean_" data-uid="Wasmtime.Config.WithEpochInterruption(System.Boolean)">
     <span dir="auto">WithEpochInterruption(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L103"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L103"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not to enable epoch-based interruption of WebAssembly code.</p>
@@ -557,7 +548,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithEpochInterruption(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithEpochInterruption</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -584,11 +575,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithExceptions_" data-uid="Wasmtime.Config.WithExceptions*" data-overload></a>
+  <a id="Wasmtime_Config_WithExceptions_" data-uid="Wasmtime.Config.WithExceptions*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithExceptions_System_Boolean_" data-uid="Wasmtime.Config.WithExceptions(System.Boolean)">
     <span dir="auto">WithExceptions(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L286"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L286"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether the WebAssembly exceptions proposal is enabled.</p>
@@ -596,7 +587,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithExceptions(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithExceptions</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -623,11 +614,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithFuelConsumption_" data-uid="Wasmtime.Config.WithFuelConsumption*" data-overload></a>
+  <a id="Wasmtime_Config_WithFuelConsumption_" data-uid="Wasmtime.Config.WithFuelConsumption*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithFuelConsumption_System_Boolean_" data-uid="Wasmtime.Config.WithFuelConsumption(System.Boolean)">
     <span dir="auto">WithFuelConsumption(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L114"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L114"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not to enable fuel consumption for WebAssembly code.</p>
@@ -635,7 +626,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithFuelConsumption(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithFuelConsumption</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -662,11 +653,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithFunctionReferences_" data-uid="Wasmtime.Config.WithFunctionReferences*" data-overload></a>
+  <a id="Wasmtime_Config_WithFunctionReferences_" data-uid="Wasmtime.Config.WithFunctionReferences*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithFunctionReferences_System_Boolean_" data-uid="Wasmtime.Config.WithFunctionReferences(System.Boolean)">
     <span dir="auto">WithFunctionReferences(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L136"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L136"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether the WebAssembly typed function reference types proposal is enabled.</p>
@@ -674,7 +665,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithFunctionReferences(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithFunctionReferences</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -701,11 +692,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithGc_" data-uid="Wasmtime.Config.WithGc*" data-overload></a>
+  <a id="Wasmtime_Config_WithGc_" data-uid="Wasmtime.Config.WithGc*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithGc_System_Boolean_" data-uid="Wasmtime.Config.WithGc(System.Boolean)">
     <span dir="auto">WithGc(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L147"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L147"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether the WebAssembly GC proposal is enabled.</p>
@@ -713,7 +704,7 @@ requiring entirely deterministic WebAssembly computation.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithGc(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithGc</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -740,11 +731,11 @@ requiring entirely deterministic WebAssembly computation.</p>
 
 
 
-  <a id="Wasmtime_Config_WithMacosMachPorts_" data-uid="Wasmtime.Config.WithMacosMachPorts*" data-overload></a>
+  <a id="Wasmtime_Config_WithMacosMachPorts_" data-uid="Wasmtime.Config.WithMacosMachPorts*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMacosMachPorts_System_Boolean_" data-uid="Wasmtime.Config.WithMacosMachPorts(System.Boolean)">
     <span dir="auto">WithMacosMachPorts(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L483"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L483"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether, when on macOS, Mach ports are used for exception handling
@@ -756,7 +747,7 @@ Wasmtime decides this once per process, so every engine in a process must use th
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMacosMachPorts(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMacosMachPorts</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -783,11 +774,11 @@ Wasmtime decides this once per process, so every engine in a process must use th
 
 
 
-  <a id="Wasmtime_Config_WithMaximumStackSize_" data-uid="Wasmtime.Config.WithMaximumStackSize*" data-overload></a>
+  <a id="Wasmtime_Config_WithMaximumStackSize_" data-uid="Wasmtime.Config.WithMaximumStackSize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMaximumStackSize_System_Int32_" data-uid="Wasmtime.Config.WithMaximumStackSize(System.Int32)">
     <span dir="auto">WithMaximumStackSize(int)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L158"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L158"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the maximum WebAssembly stack size.</p>
@@ -795,7 +786,7 @@ Wasmtime decides this once per process, so every engine in a process must use th
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMaximumStackSize(int size)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMaximumStackSize</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">int</span><span class="__shiki_1mdqd5"> size</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -822,11 +813,11 @@ Wasmtime decides this once per process, so every engine in a process must use th
 
 
 
-  <a id="Wasmtime_Config_WithMemory64_" data-uid="Wasmtime.Config.WithMemory64*" data-overload></a>
+  <a id="Wasmtime_Config_WithMemory64_" data-uid="Wasmtime.Config.WithMemory64*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMemory64_System_Boolean_" data-uid="Wasmtime.Config.WithMemory64(System.Boolean)">
     <span dir="auto">WithMemory64(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L253"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L253"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly memory64 support.</p>
@@ -834,7 +825,7 @@ Wasmtime decides this once per process, so every engine in a process must use th
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMemory64(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMemory64</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -861,11 +852,11 @@ Wasmtime decides this once per process, so every engine in a process must use th
 
 
 
-  <a id="Wasmtime_Config_WithMemoryGuardSize_" data-uid="Wasmtime.Config.WithMemoryGuardSize*" data-overload></a>
+  <a id="Wasmtime_Config_WithMemoryGuardSize_" data-uid="Wasmtime.Config.WithMemoryGuardSize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMemoryGuardSize_System_UInt64_" data-uid="Wasmtime.Config.WithMemoryGuardSize(System.UInt64)">
     <span dir="auto">WithMemoryGuardSize(ulong)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L448"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L448"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the size of the guard region used at the end of a linear memory’s address space reservation</p>
@@ -873,7 +864,7 @@ Wasmtime decides this once per process, so every engine in a process must use th
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMemoryGuardSize(ulong size)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMemoryGuardSize</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> size</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -900,24 +891,24 @@ Wasmtime decides this once per process, so every engine in a process must use th
 
 
 
-  <a id="Wasmtime_Config_WithMemoryInitCopyOnWrite_" data-uid="Wasmtime.Config.WithMemoryInitCopyOnWrite*" data-overload></a>
+  <a id="Wasmtime_Config_WithMemoryInitCopyOnWrite_" data-uid="Wasmtime.Config.WithMemoryInitCopyOnWrite*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMemoryInitCopyOnWrite_System_Boolean_" data-uid="Wasmtime.Config.WithMemoryInitCopyOnWrite(System.Boolean)">
     <span dir="auto">WithMemoryInitCopyOnWrite(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L437"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L437"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether copy-on-write memory-mapped data is used to initialize a linear memory.
 Initializing linear memory via a copy-on-write mapping can drastically improve instantiation costs of a
-WebAssembly module because copying memory is deferred. Additionally if a page of memory is only ever read
-from WebAssembly and never written to then the same underlying page of data will be reused between
+WebAssembly module because copying memory is deferred.Additionally if a page of memory is only ever read
+from WebAssembly and never written too then the same underlying page of data will be reused between
 all instantiations of a module meaning that if a module is instantiated many times this can lower the
 overall memory required needed to run that module.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMemoryInitCopyOnWrite(bool enabled)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMemoryInitCopyOnWrite</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enabled</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -944,11 +935,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithMemoryMayMove_" data-uid="Wasmtime.Config.WithMemoryMayMove*" data-overload></a>
+  <a id="Wasmtime_Config_WithMemoryMayMove_" data-uid="Wasmtime.Config.WithMemoryMayMove*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMemoryMayMove_System_Boolean_" data-uid="Wasmtime.Config.WithMemoryMayMove(System.Boolean)">
     <span dir="auto">WithMemoryMayMove(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L348"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L348"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether memory_reservation is the maximal size of linear memory. <a class="xref" href="Wasmtime.Config.html#Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_">WithStaticMemoryMaximumSize(ulong)</a></p>
@@ -956,7 +947,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMemoryMayMove(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMemoryMayMove</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -983,11 +974,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithMemoryReservationForGrowth_" data-uid="Wasmtime.Config.WithMemoryReservationForGrowth*" data-overload></a>
+  <a id="Wasmtime_Config_WithMemoryReservationForGrowth_" data-uid="Wasmtime.Config.WithMemoryReservationForGrowth*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMemoryReservationForGrowth_System_UInt64_" data-uid="Wasmtime.Config.WithMemoryReservationForGrowth(System.UInt64)">
     <span dir="auto">WithMemoryReservationForGrowth(ulong)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L421"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L421"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures the size, in bytes, of the extra virtual memory space reserved for memories to grow into after being relocated.</p>
@@ -995,7 +986,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMemoryReservationForGrowth(ulong size)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMemoryReservationForGrowth</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> size</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1022,11 +1013,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithMultiMemory_" data-uid="Wasmtime.Config.WithMultiMemory*" data-overload></a>
+  <a id="Wasmtime_Config_WithMultiMemory_" data-uid="Wasmtime.Config.WithMultiMemory*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMultiMemory_System_Boolean_" data-uid="Wasmtime.Config.WithMultiMemory(System.Boolean)">
     <span dir="auto">WithMultiMemory(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L242"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L242"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly multi-memory support.</p>
@@ -1034,7 +1025,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMultiMemory(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMultiMemory</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1061,11 +1052,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithMultiValue_" data-uid="Wasmtime.Config.WithMultiValue*" data-overload></a>
+  <a id="Wasmtime_Config_WithMultiValue_" data-uid="Wasmtime.Config.WithMultiValue*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithMultiValue_System_Boolean_" data-uid="Wasmtime.Config.WithMultiValue(System.Boolean)">
     <span dir="auto">WithMultiValue(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L231"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L231"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly multi-value support.</p>
@@ -1073,7 +1064,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithMultiValue(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithMultiValue</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1100,11 +1091,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithOptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel*" data-overload></a>
+  <a id="Wasmtime_Config_WithOptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithOptimizationLevel_Wasmtime_OptimizationLevel_" data-uid="Wasmtime.Config.WithOptimizationLevel(Wasmtime.OptimizationLevel)">
     <span dir="auto">WithOptimizationLevel(OptimizationLevel)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L378"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L378"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the optimization level to use.</p>
@@ -1112,7 +1103,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithOptimizationLevel(OptimizationLevel level)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithOptimizationLevel</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">OptimizationLevel</span><span class="__shiki_1mdqd5"> level</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1139,11 +1130,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithParallelCompilation_" data-uid="Wasmtime.Config.WithParallelCompilation*" data-overload></a>
+  <a id="Wasmtime_Config_WithParallelCompilation_" data-uid="Wasmtime.Config.WithParallelCompilation*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithParallelCompilation_System_Boolean_" data-uid="Wasmtime.Config.WithParallelCompilation(System.Boolean)">
     <span dir="auto">WithParallelCompilation(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L310"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L310"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether wasmtime should compile a module using multiple threads.</p>
@@ -1151,7 +1142,7 @@ overall memory required needed to run that module.</p>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithParallelCompilation(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithParallelCompilation</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1178,11 +1169,11 @@ overall memory required needed to run that module.</p>
 
 
 
-  <a id="Wasmtime_Config_WithPoolingAllocationStrategy_" data-uid="Wasmtime.Config.WithPoolingAllocationStrategy*" data-overload></a>
+  <a id="Wasmtime_Config_WithPoolingAllocationStrategy_" data-uid="Wasmtime.Config.WithPoolingAllocationStrategy*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithPoolingAllocationStrategy_Wasmtime_PoolingAllocationConfig_" data-uid="Wasmtime.Config.WithPoolingAllocationStrategy(Wasmtime.PoolingAllocationConfig)">
     <span dir="auto">WithPoolingAllocationStrategy(PoolingAllocationConfig)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L529"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L529"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the Wasmtime allocation strategy to use the pooling allocator. For more
@@ -1192,7 +1183,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithPoolingAllocationStrategy(PoolingAllocationConfig strategy)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithPoolingAllocationStrategy</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">PoolingAllocationConfig</span><span class="__shiki_1mdqd5"> strategy</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1218,11 +1209,11 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy*" data-overload></a>
+  <a id="Wasmtime_Config_WithProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithProfilingStrategy_Wasmtime_ProfilingStrategy_" data-uid="Wasmtime.Config.WithProfilingStrategy(Wasmtime.ProfilingStrategy)">
     <span dir="auto">WithProfilingStrategy(ProfilingStrategy)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L394"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L394"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets the profiling strategy to use.</p>
@@ -1230,7 +1221,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithProfilingStrategy(ProfilingStrategy strategy)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithProfilingStrategy</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">ProfilingStrategy</span><span class="__shiki_1mdqd5"> strategy</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1257,11 +1248,11 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithReferenceTypes_" data-uid="Wasmtime.Config.WithReferenceTypes*" data-overload></a>
+  <a id="Wasmtime_Config_WithReferenceTypes_" data-uid="Wasmtime.Config.WithReferenceTypes*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithReferenceTypes_System_Boolean_" data-uid="Wasmtime.Config.WithReferenceTypes(System.Boolean)">
     <span dir="auto">WithReferenceTypes(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L185"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L185"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly reference types support.</p>
@@ -1269,7 +1260,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithReferenceTypes(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithReferenceTypes</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1296,11 +1287,11 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithRelaxedSIMD_" data-uid="Wasmtime.Config.WithRelaxedSIMD*" data-overload></a>
+  <a id="Wasmtime_Config_WithRelaxedSIMD_" data-uid="Wasmtime.Config.WithRelaxedSIMD*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithRelaxedSIMD_System_Boolean_System_Boolean_" data-uid="Wasmtime.Config.WithRelaxedSIMD(System.Boolean,System.Boolean)">
     <span dir="auto">WithRelaxedSIMD(bool, bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L208"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L208"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not to enable WebAssembly Relaxed SIMD support. New SIMD instructions that may be non-deterministic across different hosts unless deterministic mode is enabled.</p>
@@ -1308,7 +1299,7 @@ information see the Rust documentation at
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithRelaxedSIMD(bool enable, bool deterministic)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithRelaxedSIMD</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> deterministic</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1338,11 +1329,11 @@ information see the Rust documentation at
 
 
 
-  <a id="Wasmtime_Config_WithSignalsBasedTraps_" data-uid="Wasmtime.Config.WithSignalsBasedTraps*" data-overload></a>
+  <a id="Wasmtime_Config_WithSignalsBasedTraps_" data-uid="Wasmtime.Config.WithSignalsBasedTraps*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithSignalsBasedTraps_System_Boolean_" data-uid="Wasmtime.Config.WithSignalsBasedTraps(System.Boolean)">
     <span dir="auto">WithSignalsBasedTraps(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L516"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L516"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether traps such as out-of-bounds memory accesses, division by zero and <code>unreachable</code> are
@@ -1357,7 +1348,7 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithSignalsBasedTraps(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithSignalsBasedTraps</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1384,11 +1375,11 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithSIMD_" data-uid="Wasmtime.Config.WithSIMD*" data-overload></a>
+  <a id="Wasmtime_Config_WithSIMD_" data-uid="Wasmtime.Config.WithSIMD*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithSIMD_System_Boolean_" data-uid="Wasmtime.Config.WithSIMD(System.Boolean)">
     <span dir="auto">WithSIMD(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L196"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L196"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly SIMD support.</p>
@@ -1396,7 +1387,7 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithSIMD(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithSIMD</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1423,19 +1414,19 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithStaticMemoryMaximumSize_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize*" data-overload></a>
+  <a id="Wasmtime_Config_WithStaticMemoryMaximumSize_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithStaticMemoryMaximumSize_System_UInt64_" data-uid="Wasmtime.Config.WithStaticMemoryMaximumSize(System.UInt64)">
     <span dir="auto">WithStaticMemoryMaximumSize(ulong)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L410"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L410"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Configures the size, in bytes, of initial memory reservation size for linear memories. If <a class="xref" href="Wasmtime.Config.html#Wasmtime_Config_WithMemoryMayMove_System_Boolean_">WithMemoryMayMove(bool)</a> is not set, this is the maximum size of memory.</p>
+  <div class="markdown level1 summary"><p>Configures the size, in bytes, of initial memory reservation size for linear memories. If <a class="xref" href="Wasmtime.Config.html#Wasmtime_Config_WithMemoryMayMove_System_Boolean_">WithMemoryMayMove(bool)</a> if not set, this is the maximum size of memory.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithStaticMemoryMaximumSize(ulong size)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithStaticMemoryMaximumSize</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">ulong</span><span class="__shiki_1mdqd5"> size</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1462,11 +1453,11 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithTailCalls_" data-uid="Wasmtime.Config.WithTailCalls*" data-overload></a>
+  <a id="Wasmtime_Config_WithTailCalls_" data-uid="Wasmtime.Config.WithTailCalls*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithTailCalls_System_Boolean_" data-uid="Wasmtime.Config.WithTailCalls(System.Boolean)">
     <span dir="auto">WithTailCalls(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L125"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L125"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not to the WebAssembly tail call proposal is enabled.</p>
@@ -1474,13 +1465,13 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithTailCalls(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithTailCalls</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd><p>True to enable tail calls or false to disable.</p>
+    <dd><p>True to enable tails calls or false to disable.</p>
 </dd>
   </dl>
 
@@ -1501,11 +1492,11 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithUnwindInfo_" data-uid="Wasmtime.Config.WithUnwindInfo*" data-overload></a>
+  <a id="Wasmtime_Config_WithUnwindInfo_" data-uid="Wasmtime.Config.WithUnwindInfo*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithUnwindInfo_System_Boolean_" data-uid="Wasmtime.Config.WithUnwindInfo(System.Boolean)">
     <span dir="auto">WithUnwindInfo(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L496"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L496"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Configures whether to generate native unwind information (e.g. .eh_frame on Linux).</p>
@@ -1514,7 +1505,7 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithUnwindInfo(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithUnwindInfo</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1541,11 +1532,11 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithWasmThreads_" data-uid="Wasmtime.Config.WithWasmThreads*" data-overload></a>
+  <a id="Wasmtime_Config_WithWasmThreads_" data-uid="Wasmtime.Config.WithWasmThreads*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithWasmThreads_System_Boolean_" data-uid="Wasmtime.Config.WithWasmThreads(System.Boolean)">
     <span dir="auto">WithWasmThreads(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L174"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L174"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether or not enable WebAssembly threads support.</p>
@@ -1553,7 +1544,7 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithWasmThreads(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithWasmThreads</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1580,11 +1571,11 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 
-  <a id="Wasmtime_Config_WithWideArithmetic_" data-uid="Wasmtime.Config.WithWideArithmetic*" data-overload></a>
+  <a id="Wasmtime_Config_WithWideArithmetic_" data-uid="Wasmtime.Config.WithWideArithmetic*" data-overload=""></a>
 
   <h3 id="Wasmtime_Config_WithWideArithmetic_System_Boolean_" data-uid="Wasmtime.Config.WithWideArithmetic(System.Boolean)">
     <span dir="auto">WithWideArithmetic(bool)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L264"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Config.cs/#L264"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Sets whether the WebAssembly wide-arithmetic proposal is enabled.</p>
@@ -1592,7 +1583,7 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Config WithWideArithmetic(bool enable)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> Config</span><span class="__shiki_1pcyq4"> WithWideArithmetic</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">bool</span><span class="__shiki_1mdqd5"> enable</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -1621,27 +1612,17 @@ instead of throwing a <a class="xref" href="Wasmtime.TrapException.html">TrapExc
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Config.cs/#L67" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

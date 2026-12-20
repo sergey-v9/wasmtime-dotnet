@@ -1,102 +1,93 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-      <title>Class Component | Wasmtime for .NET </title>
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Class Component | Wasmtime for .NET ">
-      
-      <meta name="description" content="Representation of a component in the component model.">
-      <link rel="icon" href="../favicon.ico">
-      <link rel="stylesheet" href="../public/docfx.min.css">
-      <link rel="stylesheet" href="../public/main.css">
-      <meta name="docfx:navrel" content="../toc.html">
-      <meta name="docfx:tocrel" content="toc.html">
-      
-      <meta name="docfx:rel" content="../">
-      
-      
-      <meta name="docfx:docurl" content="https://github.com/bytecodealliance/wasmtime-dotnet/new/main/apiSpec/new?filename=Wasmtime_Components_Component.md&amp;value=---%0Auid%3A%20Wasmtime.Components.Component%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
-      <meta name="loc:inThisArticle" content="In this article">
-      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
-      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
-      <meta name="loc:tocFilter" content="Filter by title">
-      <meta name="loc:nextArticle" content="Next">
-      <meta name="loc:prevArticle" content="Previous">
-      <meta name="loc:pagePrev" content="Previous">
-      <meta name="loc:pageNext" content="Next">
-      <meta name="loc:anchor" content="Anchor">
-      <meta name="loc:themeLight" content="Light">
-      <meta name="loc:themeDark" content="Dark">
-      <meta name="loc:themeAuto" content="Auto">
-      <meta name="loc:changeTheme" content="Change theme">
-      <meta name="loc:changeVersion" content="Change version">
-      <meta name="loc:changeLocale" content="Change locale">
-      <meta name="loc:changeMoniker" content="Change moniker">
-      <meta name="loc:copy" content="Copy">
-      <meta name="loc:downloadPdf" content="Download PDF">
-
-      <script type="module" src="./../public/docfx.min.js"></script>
-
-      <script>
-        const theme = localStorage.getItem('theme') || 'auto'
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-      </script>
-
-  </head>
-
-  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
-    <header class="bg-body border-bottom">
-      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
-        <div class="container-xxl flex-nowrap">
-          <a class="navbar-brand" href="../index.html">
-            <img id="logo" class="svg" src="../logo.svg" alt="Wasmtime 51.0.2 for .NET">
-            Wasmtime 51.0.2 for .NET
-          </a>
-          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="bi bi-three-dots"></i>
-          </button>
-          <div class="collapse navbar-collapse" id="navpanel">
-            <div id="navbar">
-              <form class="search" role="search" id="search">
-                <i class="bi bi-search"></i>
-                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
-              </form>
-            </div>
-          </div>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Component | Wasmtime for .NET</title>
+  <meta name="description" content="Representation of a component in the component model.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled="">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
         </div>
       </nav>
-    </header>
-
-    <main class="container-xxl">
-      <div class="toc-offcanvas">
-        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <nav class="toc" id="toc"></nav>
-          </div>
-        </div>
-      </div>
-
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
-          </button>
-
-          <nav id="breadcrumb"></nav>
-        </div>
-
-        <article data-uid="Wasmtime.Components.Component">
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.Components.Component">
 
 
 
   <h1 id="Wasmtime_Components_Component" data-uid="Wasmtime.Components.Component" class="text-break">
     <span dir="auto">Class Component</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L12"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -109,7 +100,7 @@
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class Component : IDisposable</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> class</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_21fdqs"> : </span><span class="__shiki_mswuar">IDisposable</span></span></code></pre>
   </div>
 
 
@@ -166,11 +157,11 @@
 </h2>
 
 
-  <a id="Wasmtime_Components_Component_Deserialize_" data-uid="Wasmtime.Components.Component.Deserialize*" data-overload></a>
+  <a id="Wasmtime_Components_Component_Deserialize_" data-uid="Wasmtime.Components.Component.Deserialize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_Deserialize_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Components.Component.Deserialize(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
     <span dir="auto">Deserialize(Engine, ReadOnlySpan&lt;byte&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L146"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Deserializes a previously serialized component from a span of bytes.</p>
@@ -178,7 +169,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Component Deserialize(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_1pcyq4"> Deserialize</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">bytes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -211,11 +202,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_DeserializeFile_" data-uid="Wasmtime.Components.Component.DeserializeFile*" data-overload></a>
+  <a id="Wasmtime_Components_Component_DeserializeFile_" data-uid="Wasmtime.Components.Component.DeserializeFile*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_DeserializeFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.DeserializeFile(Wasmtime.Engine,System.String)">
     <span dir="auto">DeserializeFile(Engine, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L175"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L175"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Deserializes a previously serialized component from a file.</p>
@@ -223,7 +214,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Component DeserializeFile(Engine engine, string path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_1pcyq4"> DeserializeFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -256,11 +247,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_Dispose_" data-uid="Wasmtime.Components.Component.Dispose*" data-overload></a>
+  <a id="Wasmtime_Components_Component_Dispose_" data-uid="Wasmtime.Components.Component.Dispose*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_Dispose" data-uid="Wasmtime.Components.Component.Dispose">
     <span dir="auto">Dispose()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L36"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</p>
@@ -268,7 +259,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> void</span><span class="__shiki_1pcyq4"> Dispose</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -283,11 +274,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_FromBytes_" data-uid="Wasmtime.Components.Component.FromBytes*" data-overload></a>
+  <a id="Wasmtime_Components_Component_FromBytes_" data-uid="Wasmtime.Components.Component.FromBytes*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_FromBytes_Wasmtime_Engine_System_ReadOnlySpan_System_Byte__" data-uid="Wasmtime.Components.Component.FromBytes(Wasmtime.Engine,System.ReadOnlySpan{System.Byte})">
     <span dir="auto">FromBytes(Engine, ReadOnlySpan&lt;byte&gt;)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L47"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> given bytes.</p>
@@ -295,7 +286,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Component FromBytes(Engine engine, ReadOnlySpan&lt;byte&gt; bytes)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_1pcyq4"> FromBytes</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ReadOnlySpan</span><span class="__shiki_21fdqs">&lt;</span><span class="__shiki_bi6e0k">byte</span><span class="__shiki_21fdqs">&gt; </span><span class="__shiki_1mdqd5">bytes</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -325,11 +316,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_FromText_" data-uid="Wasmtime.Components.Component.FromText*" data-overload></a>
+  <a id="Wasmtime_Components_Component_FromText_" data-uid="Wasmtime.Components.Component.FromText*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_FromText_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.FromText(Wasmtime.Engine,System.String)">
     <span dir="auto">FromText(Engine, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L75"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> based on a WebAssembly text format representation.</p>
@@ -337,7 +328,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Component FromText(Engine engine, string text)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_1pcyq4"> FromText</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> text</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -367,11 +358,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_FromTextFile_" data-uid="Wasmtime.Components.Component.FromTextFile*" data-overload></a>
+  <a id="Wasmtime_Components_Component_FromTextFile_" data-uid="Wasmtime.Components.Component.FromTextFile*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_FromTextFile_Wasmtime_Engine_System_String_" data-uid="Wasmtime.Components.Component.FromTextFile(Wasmtime.Engine,System.String)">
     <span dir="auto">FromTextFile(Engine, string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L113"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a <a class="xref" href="Wasmtime.Components.Component.html">Component</a> from a file in the WebAssembly text format.</p>
@@ -379,7 +370,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Component FromTextFile(Engine engine, string path)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> static</span><span class="__shiki_mswuar"> Component</span><span class="__shiki_1pcyq4"> FromTextFile</span><span class="__shiki_21fdqs">(</span><span class="__shiki_mswuar">Engine</span><span class="__shiki_1mdqd5"> engine</span><span class="__shiki_21fdqs">, </span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> path</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -415,11 +406,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload></a>
+  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_GetExport_System_String_" data-uid="Wasmtime.Components.Component.GetExport(System.String)">
     <span dir="auto">GetExport(string)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L197"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L197"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Looks up an export of this component by name.</p>
@@ -427,7 +418,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ComponentExport? GetExport(string name)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> ComponentExport</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetExport</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -460,11 +451,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload></a>
+  <a id="Wasmtime_Components_Component_GetExport_" data-uid="Wasmtime.Components.Component.GetExport*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_GetExport_System_String_Wasmtime_Components_ComponentExport_" data-uid="Wasmtime.Components.Component.GetExport(System.String,Wasmtime.Components.ComponentExport)">
     <span dir="auto">GetExport(string, ComponentExport?)</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L209"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L209"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Looks up an export of this component by name, within an exported instance.</p>
@@ -472,7 +463,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ComponentExport? GetExport(string name, ComponentExport? instance_export_index)</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_mswuar"> ComponentExport</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1pcyq4">GetExport</span><span class="__shiki_21fdqs">(</span><span class="__shiki_bi6e0k">string</span><span class="__shiki_1mdqd5"> name</span><span class="__shiki_21fdqs">, </span><span class="__shiki_mswuar">ComponentExport</span><span class="__shiki_21fdqs">? </span><span class="__shiki_1mdqd5">instance_export_index</span><span class="__shiki_21fdqs">)</span></span></code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -508,11 +499,11 @@
 
 
 
-  <a id="Wasmtime_Components_Component_Serialize_" data-uid="Wasmtime.Components.Component.Serialize*" data-overload></a>
+  <a id="Wasmtime_Components_Component_Serialize_" data-uid="Wasmtime.Components.Component.Serialize*" data-overload=""></a>
 
   <h3 id="Wasmtime_Components_Component_Serialize" data-uid="Wasmtime.Components.Component.Serialize">
     <span dir="auto">Serialize()</span>
-  <a class="header-action link-secondary" title="View Source" href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/Components/Component.cs/#L127"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>This function serializes compiled component artifacts as blob data.</p>
@@ -520,7 +511,7 @@
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public byte[] Serialize()</code></pre>
+    <pre><code class="shiki nohighlight hljs"><span class="line"><span class="__shiki_bi6e0k">public</span><span class="__shiki_bi6e0k"> byte</span><span class="__shiki_21fdqs">[] </span><span class="__shiki_1pcyq4">Serialize</span><span class="__shiki_21fdqs">()</span></span></code></pre>
   </div>
 
 
@@ -543,27 +534,17 @@
 
 
 </article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus="">
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
 
-        <div class="contribution d-print-none">
-          <a href="https://github.com/sergey-v9/wasmtime-dotnet/blob/v51.0.2-docs-test/src/Components/Component.cs/#L12" class="edit-link">Edit this page</a>
-        </div>
 
-
-      </div>
-
-      <div class="affix">
-        <nav id="affix"></nav>
-      </div>
-    </main>
-
-    <div class="container-xxl search-results" id="search-results"></div>
-
-    <footer class="border-top text-secondary">
-      <div class="container-xxl">
-        <div class="flex-fill">
-          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
-        </div>
-      </div>
-    </footer>
-  </body>
-</html>
+</body></html>

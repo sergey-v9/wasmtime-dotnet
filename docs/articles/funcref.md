@@ -19,22 +19,28 @@ dotnet run
 
 <div class="sample-files">
 
-<a id="host-source"></a>
+<section id="host-source">
 
 ## Program.cs
 
 [!code-csharp[](../../examples/funcref/Program.cs)]
 
-<a id="wasm-source"></a>
+</section>
+
+<section id="wasm-source">
 
 ## funcref.wat
 
 [!code-wasm[](../../examples/funcref/funcref.wat)]
 
-<a id="output"></a>
+</section>
+
+<section id="output">
 
 ## Expected output
 
 [!code-text[](../../examples/funcref/output.txt)]
+
+</section>
 
 </div>

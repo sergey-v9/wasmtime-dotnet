@@ -21,22 +21,28 @@ dotnet run
 
 <div class="sample-files">
 
-<a id="host-source"></a>
+<section id="host-source">
 
 ## Program.cs
 
 [!code-csharp[](../../examples/consumefuel/Program.cs)]
 
-<a id="wasm-source"></a>
+</section>
+
+<section id="wasm-source">
 
 ## consumefuel.wat
 
 [!code-wasm[](../../examples/consumefuel/consumefuel.wat)]
 
-<a id="output"></a>
+</section>
+
+<section id="output">
 
 ## Expected output
 
 [!code-text[](../../examples/consumefuel/output.txt)]
+
+</section>
 
 </div>

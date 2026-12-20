@@ -61,8 +61,7 @@ async function guideNavigation() {
   pager.setAttribute('aria-label', 'Adjacent pages');
   const next = links[index + 1] || document.querySelector('header nav a:last-child');
   pager.append(links[index - 1].cloneNode(true), next.cloneNode(true));
-  if (main.classList.contains('example')) main.append(pager);
-  else article.append(pager);
+  article.append(pager);
 }
 
 function isCurrent(link) {
@@ -75,7 +74,9 @@ function markCurrentPage() {
 }
 
 function sectionLinks() {
-  const headings = [...article.querySelectorAll(':scope > h2[id], :scope > h3[id]:not([data-uid]), .api-overloads > h3')];
+  const headings = [...article.querySelectorAll(
+    ':scope > h2[id], :scope > h3[id]:not([data-uid]), .api-overloads > h3, .sample-files h2'
+  )];
   if (!headings.length) return;
   const links = headings.map(heading => {
     const link = element('a', heading.textContent.trim());
@@ -83,6 +84,7 @@ function sectionLinks() {
     return link;
   });
   outline.append(element('h2', 'On this page'), ...links);
+  if (article.querySelector('.sample-files')) article.prepend(outline);
   function update() {
     const last = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const active = last ? headings.length - 1 : Math.max(0,
@@ -119,56 +121,6 @@ function overview(used) {
   place();
 }
 
-function example(files) {
-  const headings = [...files.querySelectorAll('h2')];
-  const blocks = [...files.querySelectorAll('pre')];
-  if (blocks.length !== 3 || headings.length !== 3) return;
-  const tabs = element('div');
-  tabs.className = 'tabs';
-  tabs.setAttribute('role', 'group');
-  tabs.setAttribute('aria-label', 'Example files');
-  function select(index) {
-    for (const [i, button] of [...tabs.children].entries()) {
-      button.setAttribute('aria-pressed', index === i);
-      blocks[i].hidden = index !== i;
-    }
-  }
-  for (const [i, heading] of headings.slice(0, 2).entries()) {
-    const button = element('button', heading.textContent);
-    button.onclick = () => select(i);
-    tabs.append(button);
-    heading.hidden = true;
-  }
-  files.prepend(tabs);
-  files.classList.add('tabbed');
-  main.classList.add('example');
-  main.append(files);
-
-  // The old article anchors and the filename headings both remain linkable.
-  function reveal(hash) {
-    if (hash === '#wasm-source' || hash === '#' + headings[1].id) select(1);
-    else if (hash === '#host-source' || hash === '#' + headings[0].id) select(0);
-    else if (hash === '#output' || hash === '#' + headings[2].id) {
-      headings[2].scrollIntoView();
-      return;
-    } else return;
-    if (matchMedia('(max-width: 900px)').matches) files.scrollIntoView();
-  }
-  select(0);
-  reveal(location.hash);
-  window.addEventListener('hashchange', () => reveal(location.hash));
-  for (const link of article.querySelectorAll('a[href^="#"]')) {
-    link.addEventListener('click', () => reveal(link.hash));
-  }
-  const jump = element('button', 'View source and output');
-  jump.className = 'mobile jump';
-  jump.onclick = () => {
-    files.scrollIntoView();
-    tabs.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
-  };
-  article.querySelector('p').after(jump);
-}
-
 // DocFX's modern template supplies highlighting, copy buttons and the search index.
 export default {
   start() {
@@ -182,9 +134,7 @@ export default {
       return;
     }
     guideNavigation().then(markCurrentPage).catch(console.error);
-    const files = article.querySelector('.sample-files');
-    if (files) example(files);
-    else sectionLinks();
+    sectionLinks();
     const used = article.querySelector('.used');
     if (used) overview(used);
   },

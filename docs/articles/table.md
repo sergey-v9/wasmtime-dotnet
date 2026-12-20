@@ -19,22 +19,28 @@ dotnet run
 
 <div class="sample-files">
 
-<a id="host-source"></a>
+<section id="host-source">
 
 ## Program.cs
 
 [!code-csharp[](../../examples/table/Program.cs)]
 
-<a id="wasm-source"></a>
+</section>
+
+<section id="wasm-source">
 
 ## table.wat
 
 [!code-wasm[](../../examples/table/table.wat)]
 
-<a id="output"></a>
+</section>
+
+<section id="output">
 
 ## Expected output
 
 [!code-text[](../../examples/table/output.txt)]
+
+</section>
 
 </div>

@@ -36,22 +36,28 @@ For the roles of the <xref:Wasmtime.Engine>, <xref:Wasmtime.Store> and <xref:Was
 
 <div class="sample-files">
 
-<a id="host-source"></a>
+<section id="host-source">
 
 ## Program.cs
 
 [!code-csharp[](../../examples/hello/Program.cs)]
 
-<a id="wasm-source"></a>
+</section>
+
+<section id="wasm-source">
 
 ## hello.wat
 
 [!code-wasm[](../../examples/hello/hello.wat)]
 
-<a id="output"></a>
+</section>
+
+<section id="output">
 
 ## Expected output
 
 [!code-text[](../../examples/hello/output.txt)]
+
+</section>
 
 </div>

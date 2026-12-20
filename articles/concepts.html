@@ -93,7 +93,7 @@
         <article data-uid="">
 <h1 id="how-it-fits-together">How it fits together</h1>
 
-<p>Five types do most of the work.</p>
+<p>These types do most of the work.</p>
 <pre><code class="lang-mermaid">flowchart LR
     Config --&gt; Engine
     Engine --&gt; Module
@@ -113,12 +113,12 @@
 <p>The module, linker and store used together must come from the same engine.</p>
 <h2 id="threads">Threads</h2>
 <p>An engine and its modules can be shared between threads. A store can be moved to another thread, but it and everything that belongs to it must only be used by one thread at a time.</p>
-<p>A common pattern is one engine and one compiled module for the process, and a new store and instance for each request.</p>
+<p>So a host that handles many requests can share one engine and one compiled module, and create a new store and instance for each request.</p>
 <h2 id="versions">Versions</h2>
 <p>A package has the same version number as the Wasmtime release it contains. A new major version of Wasmtime can change the API, and so can a new major version of this package.</p>
 <p>The version these pages describe is shown at the top of every page.</p>
 <h2 id="reading-more">Reading more</h2>
-<p>Many of the options on <a class="xref" href="../api/Wasmtime.Config.html">Config</a> link to Wasmtime's own documentation. For background on Wasmtime itself, see the <a href="https://docs.wasmtime.dev/">Wasmtime book</a>.</p>
+<p>Most options on <a class="xref" href="../api/Wasmtime.Config.html">Config</a> correspond to options in Wasmtime's <a href="https://docs.wasmtime.dev/api/wasmtime/struct.Config.html">Rust API</a>, whose documentation describes them in more detail. For background on Wasmtime itself, see the <a href="https://docs.wasmtime.dev/">Wasmtime book</a>.</p>
 
 </article>
 

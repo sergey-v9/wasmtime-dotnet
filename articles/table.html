@@ -93,7 +93,7 @@
         <article data-uid="">
 <h1 id="tables">Tables</h1>
 
-<p>A <a class="xref" href="../api/Wasmtime.Table.html">Table</a> holds references that the guest can call by index. Here the host fills a table with C# functions, and the guest's <code>call_indirect</code> picks one of them.</p>
+<p>A <a class="xref" href="../api/Wasmtime.Table.html">Table</a> holds references, such as references to functions. Here the host fills a table with C# functions, and the guest calls one of them by its index with <code>call_indirect</code>.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">(module
   (import &quot;&quot; &quot;table&quot; (table $t 4 funcref))

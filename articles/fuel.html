@@ -95,7 +95,7 @@
 
 <p>Fuel is a way to stop a guest that runs for too long. When fuel consumption is on, the guest burns fuel as it runs and traps when the store has none left.</p>
 <p>Turn it on with <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithFuelConsumption_System_Boolean_">WithFuelConsumption(bool)</a> and give the store some fuel through <a class="xref" href="../api/Wasmtime.Store.html#Wasmtime_Store_Fuel">Fuel</a>. A host function can also charge for its own work through <a class="xref" href="../api/Wasmtime.Caller.html#Wasmtime_Caller_Fuel">Fuel</a>.</p>
-<p>Here the host charges fuel for each call, and the last call fails because the store doesn't have enough left.</p>
+<p>Here the host function takes 1000 units of fuel on each call. When less than that is left, its <code>checked</code> subtraction throws, and the call fails with a <a class="xref" href="../api/Wasmtime.WasmtimeException.html">WasmtimeException</a>.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">(module
   (import &quot;&quot; &quot;expensive&quot; (func $.expensive))

@@ -94,7 +94,7 @@
 <h1 id="components">Components</h1>
 
 <p>The types in <a class="xref" href="../api/Wasmtime.Components.html">Wasmtime.Components</a> load and call WebAssembly components.</p>
-<p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. The host defines <code>name</code> on a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
+<p>This component imports a <code>name</code> function from the host and exports a <code>greet</code> function. The host defines <code>name</code> in a <a class="xref" href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>, instantiates the component and calls <code>greet</code>. Arguments and results are passed as <a class="xref" href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>.</p>
 <h2 id="wasm-source">Wasm source</h2>
 <pre><code class="lang-wasm">;; A component that combines a caller-provided string with a host-provided name.
 ;;

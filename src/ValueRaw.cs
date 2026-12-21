@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 #if NET5_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 #endif
 
 namespace Wasmtime
@@ -34,11 +35,6 @@ namespace Wasmtime
         [FieldOffset(0)]
         public IntPtr funcref;
 
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Creating converter instances for tuple types requires runtime code generation which is not supported with AOT compilation.")]
-        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL3050:RequiresDynamicCode",
-            Justification = "Tuple converters require MakeGenericType which is annotated with RequiresDynamicCode.")]
-#endif
         public static IValueRawConverter<T> Converter<T>()
         {
             // Ensure we are on a little endian system. For big endian, we would need
@@ -51,18 +47,28 @@ namespace Wasmtime
 
             if (typeof(T).IsTupleType())
             {
-                var args = typeof(T).GetGenericArguments();
-                var converter = (args.Length) switch
+                // Tuples registered ahead of time need no code generated at run time
+                var registered = ReturnTypes.Registered<T>.Converter;
+                if (registered != null)
                 {
-                    2 => typeof(Tuple2ValueRawConverter<,>),
-                    3 => typeof(Tuple3ValueRawConverter<,,>),
-                    4 => typeof(Tuple4ValueRawConverter<,,,>),
-                    _ => throw new InvalidOperationException($"Cannot convert tuple with {args.Length} elements"),
-                };
+                    return registered;
+                }
 
-                var instance = converter.MakeGenericType(args).GetField("Instance", BindingFlags.Public | BindingFlags.Static);
+                var args = typeof(T).GetGenericArguments();
 
-                return (IValueRawConverter<T>)instance!.GetValue(null)!;
+                if (args.Length < 2 || args.Length > 4)
+                {
+                    throw new InvalidOperationException($"Cannot convert tuple with {args.Length} elements");
+                }
+
+#if NET5_0_OR_GREATER
+                if (!RuntimeFeature.IsDynamicCodeSupported)
+                {
+                    throw ReturnTypes.NotRegistered(typeof(T));
+                }
+#endif
+
+                return TupleConverter<T>(args);
             }
 
             if (typeof(T) == typeof(int))
@@ -101,6 +107,25 @@ namespace Wasmtime
             }
 
             throw new InvalidOperationException($"Cannot convert type '{typeof(T).Name}' into a WASM parameter type");
+        }
+
+#if NET5_0_OR_GREATER
+        [RequiresDynamicCode("Creating converter instances for tuple types requires runtime code generation which is not supported with AOT compilation.")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2075:DynamicallyAccessedMembers",
+            Justification = "The tuple converters are referenced here, so their Instance fields are preserved.")]
+#endif
+        private static IValueRawConverter<T> TupleConverter<T>(Type[] args)
+        {
+            var converter = (args.Length) switch
+            {
+                2 => typeof(Tuple2ValueRawConverter<,>),
+                3 => typeof(Tuple3ValueRawConverter<,,>),
+                _ => typeof(Tuple4ValueRawConverter<,,,>),
+            };
+
+            var instance = converter.MakeGenericType(args).GetField("Instance", BindingFlags.Public | BindingFlags.Static);
+
+            return (IValueRawConverter<T>)instance!.GetValue(null)!;
         }
     }
 
@@ -347,10 +372,6 @@ namespace Wasmtime
         private readonly IValueRawConverter<T1> Converter1;
         private readonly IValueRawConverter<T2> Converter2;
 
-#if NET5_0_OR_GREATER
-        [UnconditionalSuppressMessage("AOT", "IL3050:RequiresDynamicCode",
-            Justification = "Tuple converters are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
-#endif
         public Tuple2ValueRawConverter()
         {
             Converter1 = ValueRaw.Converter<T1>();
@@ -387,10 +408,6 @@ namespace Wasmtime
         private readonly IValueRawConverter<T2> Converter2;
         private readonly IValueRawConverter<T3> Converter3;
 
-#if NET5_0_OR_GREATER
-        [UnconditionalSuppressMessage("AOT", "IL3050:RequiresDynamicCode",
-            Justification = "Tuple converters are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
-#endif
         public Tuple3ValueRawConverter()
         {
             Converter1 = ValueRaw.Converter<T1>();
@@ -431,10 +448,6 @@ namespace Wasmtime
         private readonly IValueRawConverter<T3> Converter3;
         private readonly IValueRawConverter<T4> Converter4;
 
-#if NET5_0_OR_GREATER
-        [UnconditionalSuppressMessage("AOT", "IL3050:RequiresDynamicCode",
-            Justification = "Tuple converters are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
-#endif
         public Tuple4ValueRawConverter()
         {
             Converter1 = ValueRaw.Converter<T1>();

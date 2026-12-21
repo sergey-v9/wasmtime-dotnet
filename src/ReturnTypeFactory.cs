@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 #if NET5_0_OR_GREATER
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 #endif
 
 namespace Wasmtime
@@ -13,60 +14,104 @@ namespace Wasmtime
         TReturn? Create(StoreContext storeContext, Store store, IntPtr trap, Span<ValueRaw> values);
     }
 
-    internal static class ReturnTypeFactory<TReturn>
+    internal static class ReturnTypeFactory<
+#if NET5_0_OR_GREATER
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
+#endif
+        TReturn>
     {
+        public static IReturnTypeFactory<TReturn> Create()
+        {
+            // Types registered ahead of time need no code generated at run time
+            var registered = ReturnTypes.Registered<TReturn>.Factory;
+            if (registered != null)
+            {
+                return registered;
+            }
+
+            if (typeof(TReturn) == typeof(ActionResult))
+            {
+                return (IReturnTypeFactory<TReturn>)(object)new ActionResultFactory<ActionResult, ActionResultBuilder>();
+            }
+
+            // Check if the value is a result builder
+            var resultInterface = typeof(TReturn).TryGetResultInterface();
+            if (resultInterface != null)
+            {
+#if NET5_0_OR_GREATER
+                if (!RuntimeFeature.IsDynamicCodeSupported)
+                {
+                    throw ReturnTypes.NotRegistered(typeof(TReturn));
+                }
+#endif
+
+                return CreateResultFactory(resultInterface);
+            }
+
+            var types = GetTupleTypes();
+
+            if (types == null)
+            {
+                return new NonTupleTypeFactory<TReturn>();
+            }
+
+#if NET5_0_OR_GREATER
+            if (!RuntimeFeature.IsDynamicCodeSupported)
+            {
+                throw ReturnTypes.NotRegistered(typeof(TReturn));
+            }
+#endif
+
+            return CreateTupleFactory(types);
+        }
+
 #if NET5_0_OR_GREATER
         [RequiresDynamicCode("Creating factory instances requires runtime code generation which is not supported with AOT compilation.")]
-        [RequiresUnreferencedCode("Creating factory instances requires reflection which may break with trimming.")]
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2055:MakeGenericType",
             Justification = "The generic types are constrained by the function signature and will be available at runtime.")]
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2072:DynamicallyAccessedMembers",
             Justification = "The factory types have parameterless constructors by design.")]
 #endif
-        public static IReturnTypeFactory<TReturn> Create()
+        private static IReturnTypeFactory<TReturn> CreateResultFactory(Type resultInterface)
         {
-            // First, check if the value is a result builder
-            var resultInterface = typeof(TReturn).TryGetResultInterface();
-            if (resultInterface != null)
+            if (resultInterface.GetGenericTypeDefinition() == typeof(IActionResult<,>))
             {
-                if (resultInterface.GetGenericTypeDefinition() == typeof(IActionResult<,>))
-                {
-                    var genericArgs = resultInterface.GetGenericArguments();
-                    var builderType = genericArgs[1];
-                    var returnType = genericArgs[0];
+                var genericArgs = resultInterface.GetGenericArguments();
+                var builderType = genericArgs[1];
+                var returnType = genericArgs[0];
 
-                    return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(typeof(ActionResultFactory<,>).MakeGenericType(returnType, builderType))!;
-                }
-
-                if (resultInterface.GetGenericTypeDefinition() == typeof(IFunctionResult<,,>))
-                {
-                    var genericArgs = resultInterface.GetGenericArguments();
-                    var resultType = genericArgs[0];
-                    var valueType = genericArgs[1];
-                    var builderType = genericArgs[2];
-
-                    return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(typeof(FunctionResultFactory<,,>).MakeGenericType(resultType, valueType, builderType))!;
-                }
-
-                // If this happens checks that this method and `TryGetResultInterface` both handle the same set of interfaces!
-                throw new InvalidOperationException("Unknown Result type");
+                return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(typeof(ActionResultFactory<,>).MakeGenericType(returnType, builderType))!;
             }
-            else
+
+            if (resultInterface.GetGenericTypeDefinition() == typeof(IFunctionResult<,,>))
             {
-                var types = GetTupleTypes();
+                var genericArgs = resultInterface.GetGenericArguments();
+                var resultType = genericArgs[0];
+                var valueType = genericArgs[1];
+                var builderType = genericArgs[2];
 
-                if (types == null)
-                {
-                    return new NonTupleTypeFactory<TReturn>();
-                }
-
-                // All of the factories take parameters: <TupleType, Item1Type, Item2Type... etc>
-                // Add TupleType to the start of the list
-                types.Insert(0, typeof(TReturn));
-
-                Type factoryType = GetTupleFactoryType(types.Count - 1);
-                return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(factoryType.MakeGenericType(types.ToArray()))!;
+                return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(typeof(FunctionResultFactory<,,>).MakeGenericType(resultType, valueType, builderType))!;
             }
+
+            // If this happens checks that this method and `TryGetResultInterface` both handle the same set of interfaces!
+            throw new InvalidOperationException("Unknown Result type");
+        }
+
+#if NET5_0_OR_GREATER
+        [RequiresDynamicCode("Creating factory instances requires runtime code generation which is not supported with AOT compilation.")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2055:MakeGenericType",
+            Justification = "The generic types are constrained by the function signature and will be available at runtime.")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2072:DynamicallyAccessedMembers",
+            Justification = "The factory types have parameterless constructors by design.")]
+#endif
+        private static IReturnTypeFactory<TReturn> CreateTupleFactory(List<Type> types)
+        {
+            // All of the factories take parameters: <TupleType, Item1Type, Item2Type... etc>
+            // Add TupleType to the start of the list
+            types.Insert(0, typeof(TReturn));
+
+            Type factoryType = GetTupleFactoryType(types.Count - 1);
+            return (IReturnTypeFactory<TReturn>)Activator.CreateInstance(factoryType.MakeGenericType(types.ToArray()))!;
         }
 
         private static Type GetTupleFactoryType(int arity)
@@ -119,17 +164,17 @@ namespace Wasmtime
         }
     }
 
-    internal class FunctionResultFactory<TResult, TValue, TBuilder>
+    internal class FunctionResultFactory<TResult,
+#if NET5_0_OR_GREATER
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
+#endif
+        TValue, TBuilder>
         : IReturnTypeFactory<TResult>
         where TBuilder : struct, IFunctionResultBuilder<TResult, TValue>
         where TResult : struct
     {
         private readonly IReturnTypeFactory<TValue> _valueFactory;
 
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Calls Wasmtime.ReturnTypeFactory<TReturn>.Create()")]
-        [RequiresDynamicCode("Calls Wasmtime.ReturnTypeFactory<TReturn>.Create()")]
-#endif
         public FunctionResultFactory()
         {
             _valueFactory = ReturnTypeFactory<TValue>.Create();
@@ -155,10 +200,6 @@ namespace Wasmtime
     {
         private readonly IValueRawConverter<TReturn> converter;
 
-#if NET5_0_OR_GREATER
-        [UnconditionalSuppressMessage("AOT", "IL3050:RequiresDynamicCode",
-            Justification = "NonTupleTypeFactory is instantiated through reflection-based code paths that are already marked with RequiresDynamicCode.")]
-#endif
         public NonTupleTypeFactory()
         {
             converter = ValueRaw.Converter<TReturn>();
@@ -181,19 +222,24 @@ namespace Wasmtime
     {
         protected TFunc Factory { get; }
 
+        protected BaseTupleFactory(TFunc factory)
+        {
+            Factory = factory;
+        }
+
 #if NET5_0_OR_GREATER
         [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2060:MakeGenericMethod",
             Justification = "The ValueTuple.Create method is available for all tuple arities used.")]
         [RequiresDynamicCode("Calls System.Reflection.MethodInfo.MakeGenericMethod(params Type[])")]
 #endif
-        protected BaseTupleFactory()
+        protected static TFunc CreateFactory()
         {
             // Get all the generic arguments of TFunc. All of the Parameters, followed by the return type
             var args = typeof(TFunc).GetGenericArguments();
 
             Array.Resize(ref args, args.Length - 1);
 
-            Factory = (TFunc)GetCreateMethodInfo(args.Length)
+            return (TFunc)GetCreateMethodInfo(args.Length)
                 .MakeGenericMethod(args)
                 .CreateDelegate(typeof(TFunc));
         }
@@ -221,6 +267,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory2()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory2(Func<TA?, TB?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();
@@ -252,6 +304,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory3()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory3(Func<TA?, TB?, TC?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();
@@ -286,6 +344,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory4()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory4(Func<TA?, TB?, TC?, TD?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();
@@ -323,6 +387,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory5()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory5(Func<TA?, TB?, TC?, TD?, TE?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();
@@ -363,6 +433,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory6()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory6(Func<TA?, TB?, TC?, TD?, TE?, TF?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();
@@ -406,6 +482,12 @@ namespace Wasmtime
             Justification = "Tuple factories are only instantiated through reflection which is already marked with RequiresDynamicCode.")]
 #endif
         public TupleFactory7()
+            : this(CreateFactory())
+        {
+        }
+
+        public TupleFactory7(Func<TA?, TB?, TC?, TD?, TE?, TF?, TG?, TReturn> factory)
+            : base(factory)
         {
             converterA = ValueRaw.Converter<TA>();
             converterB = ValueRaw.Converter<TB>();

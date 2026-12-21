@@ -81,9 +81,6 @@ namespace Wasmtime
         /// <param name="name">The name of the exported function.</param>
         /// <typeparam name="TA">Parameter type</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action<TA>? GetAction<TA>(string name)
         {
             return GetFunction(name)
@@ -97,9 +94,6 @@ namespace Wasmtime
         /// <typeparam name="TA">First parameter type</typeparam>
         /// <typeparam name="TB">Second parameter type</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action<TA, TB>? GetAction<TA, TB>(string name)
         {
             return GetFunction(name)
@@ -115,9 +109,6 @@ namespace Wasmtime
         /// <typeparam name="TC">Third parameter type</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action<TA, TB, TC>? GetAction<TA, TB, TC>(string name)
         {
             return GetFunction(name)
@@ -134,9 +125,6 @@ namespace Wasmtime
         /// <typeparam name="TD">Fourth parameter type</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action<TA, TB, TC, TD>? GetAction<TA, TB, TC, TD>(string name)
         {
             return GetFunction(name)
@@ -154,9 +142,6 @@ namespace Wasmtime
         /// <typeparam name="TE">Fifth parameter type</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
-#if NET5_0_OR_GREATER
-        [RequiresDynamicCode("Wrapping functions may require runtime code generation for parameter types.")]
-#endif
         public Action<TA, TB, TC, TD, TE>? GetAction<TA, TB, TC, TD, TE>(string name)
         {
             return GetFunction(name)
@@ -169,11 +154,11 @@ namespace Wasmtime
         /// <param name="name">The name of the exported function.</param>
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
+        public Func<TR?>? GetFunction<
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TR?>? GetFunction<TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TR>();
@@ -186,11 +171,11 @@ namespace Wasmtime
         /// <typeparam name="TA">First parameter type</typeparam>
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
+        public Func<TA, TR?>? GetFunction<TA, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TR?>? GetFunction<TA, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TR>();
@@ -204,11 +189,11 @@ namespace Wasmtime
         /// <typeparam name="TB">Second parameter type</typeparam>
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
+        public Func<TA, TB, TR?>? GetFunction<TA, TB, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TR?>? GetFunction<TA, TB, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TR>();
@@ -223,11 +208,11 @@ namespace Wasmtime
         /// <typeparam name="TC">Third parameter type</typeparam>
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
+        public Func<TA, TB, TC, TR?>? GetFunction<TA, TB, TC, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TR?>? GetFunction<TA, TB, TC, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TR>();
@@ -244,11 +229,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TR?>? GetFunction<TA, TB, TC, TD, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TR?>? GetFunction<TA, TB, TC, TD, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TR>();
@@ -266,11 +251,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TR?>? GetFunction<TA, TB, TC, TD, TE, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TR?>? GetFunction<TA, TB, TC, TD, TE, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TR>();
@@ -289,11 +274,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TR>();
@@ -313,11 +298,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TR>();
@@ -338,11 +323,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TR>();
@@ -364,11 +349,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TR>();
@@ -391,11 +376,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TR>();
@@ -419,11 +404,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TR>();
@@ -448,11 +433,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TR>();
@@ -478,11 +463,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TR>();
@@ -509,11 +494,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TR>();
@@ -541,11 +526,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TR>();
@@ -574,11 +559,11 @@ namespace Wasmtime
         /// <typeparam name="TR">Return type. Use a tuple for multiple return values</typeparam>
         /// <returns>Returns the function if a function of that name and type was exported or null if not.</returns>
         [ExcludeFromCodeCoverage]
+        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, 
 #if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("Wrapping functions with return types may require reflection.")]
-        [RequiresDynamicCode("Wrapping functions with return types may require runtime code generation for tuple types.")]
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)]
 #endif
-        public Func<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, TR?>? GetFunction<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, TR>(string name)
+            TR>(string name)
         {
             return GetFunction(name)
                  ?.WrapFunc<TA, TB, TC, TD, TE, TF, TG, TH, TI, TJ, TK, TL, TM, TN, TO, TP, TR>();

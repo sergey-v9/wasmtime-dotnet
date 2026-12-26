@@ -94,6 +94,7 @@
 <p><code>DeserializeFile</code> maps the file into memory, so don't change it while the module is in use. Windows keeps the file locked until you dispose the module and every store that uses it.</p>
 <h2 id="use-the-cache-instead">Use the cache instead</h2>
 <p>Wasmtime can also do this on its own. With <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithCacheConfig_System_String_">WithCacheConfig(string?)</a>, it saves every module that it compiles, and loads it from the cache the next time you create a module from the same bytes. The cache does notice patch releases.</p>
+<p>The cache starts empty again after each new build of your application, because it depends on the file time of the executable. If you start the application with <code>dotnet app.dll</code>, that executable is <code>dotnet</code> itself, so the cache stays.</p>
 <p>Pass <code>null</code> for the default settings, or the path to a <a href="https://docs.wasmtime.dev/cli-cache.html">configuration file</a>.</p>
 <h2 id="run-the-example">Run the example</h2>
 <p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>

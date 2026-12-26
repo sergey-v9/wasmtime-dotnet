@@ -94,8 +94,9 @@
 <p><code>TrapException</code> derives from <code>WasmtimeException</code>, so catch it first. Its <code>Frames</code> list the guest functions that were running, innermost first.</p>
 <p>A missing export doesn't throw. <code>GetFunction</code> and <code>GetAction</code> return <code>null</code> if the module has no export with that name, or if its type isn't the one you asked for. An <code>i32</code> is an <code>int</code> and an <code>i64</code> is a <code>long</code>, so asking for a <code>uint</code> gives you <code>null</code> too.</p>
 <p>If you expect traps, use <a class="xref" href="../api/Wasmtime.FunctionResult-1.html">FunctionResult</a> or <a class="xref" href="../api/Wasmtime.ActionResult.html">ActionResult</a> as the return type. The call then returns the trap instead of throwing it. An exception from your callback is still thrown.</p>
-<h2 id="call-the-guest-again">Call the guest again</h2>
-<p>A trap ends the call, but you can keep using the instance. Its memory and globals stay the way the guest left them, maybe halfway through a change. If that's a problem, create a new store and instance.</p>
+<h2 id="use-a-new-instance-after-a-trap">Use a new instance after a trap</h2>
+<p>After a trap, create a new store and instance. The guest stopped in the middle of something, so you can't know what state its memory and globals are in. The same goes for an exception from your callback.</p>
+<p>You can still call the old instance, but you probably shouldn't, unless the guest is very simple, like the one in the example.</p>
 <p><a href="components.html">Components</a> are different. A trap in a component is thrown as a plain <code>WasmtimeException</code>. After a trap or an exception from your callback, nothing in that store can be called any more, so you do need a new store.</p>
 <h2 id="traps-on-windows">Traps on Windows</h2>
 <p>On Windows x64, an application that targets .NET 9 or later runs with hardware stack protection (Intel CET) if the processor supports it. Wasmtime can't handle a trap there. The process ends with exit code <code>0xC0000409</code> and nothing is thrown. To avoid that, turn the protection off in the project file, as the example does.</p>

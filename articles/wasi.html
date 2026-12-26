@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WASI | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
+          <h2>Examples</h2>
+          <a href="host-functions.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html" aria-current="page">WASI</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
+<h1 id="wasi">WASI</h1>
+
+<p>A program compiled for WASI gets its arguments, files and output from the host. Wasmtime provides the functions that the program imports, and you decide what it can use.</p>
+<p>This page is about modules that import <code>wasi_snapshot_preview1</code>. Compilers often call this target <code>wasip1</code>.</p>
+<h2 id="run-a-program">Run a program</h2>
+<p>Add the WASI functions with <a class="xref" href="../api/Wasmtime.Linker.html#Wasmtime_Linker_DefineWasi">DefineWasi()</a> and give the store a configuration with <a class="xref" href="../api/Wasmtime.Store.html#Wasmtime_Store_SetWasiConfiguration_">SetWasiConfiguration</a>. Don't leave out the configuration, even if it's empty. Without one, the first WASI call ends your process.</p>
+<p>Then call the export <code>_start</code>, which runs the program. The example uses the text format. To load a compiled program, use <code>Module.FromFile(engine, &quot;program.wasm&quot;)</code>.</p>
+<p>If the program calls <code>exit</code>, <code>_start</code> throws a <a class="xref" href="../api/Wasmtime.WasmtimeException.html">WasmtimeException</a> with the code in <code>ExitCode</code>, even if the code is 0. Wasmtime only accepts codes up to 125. With a higher one, <code>ExitCode</code> is <code>null</code>.</p>
+<p>A library has no <code>_start</code>. If it exports <code>_initialize</code>, call that once before you call anything else.</p>
+<h2 id="choose-what-it-can-use">Choose what it can use</h2>
+<p>With an empty configuration, the program has no arguments, environment variables or files, and its output is thrown away. Add what it needs.</p>
+<pre><code class="nohighlight"><span class="cs-variable">store</span>.<span class="cs-function">SetWasiConfiguration</span>(<span class="cs-keyword">new</span> <span class="cs-type">WasiConfiguration</span>()
+    .<span class="cs-function">WithArgs</span>(<span class="cs-string">&quot;convert&quot;</span>, <span class="cs-string">&quot;/data/input.txt&quot;</span>)
+    .<span class="cs-function">WithEnvironmentVariable</span>(<span class="cs-string">&quot;LANG&quot;</span>, <span class="cs-string">&quot;en_US&quot;</span>)
+    .<span class="cs-function">WithPreopenedDirectory</span>(<span class="cs-string">&quot;jobs/42&quot;</span>, <span class="cs-string">&quot;/data&quot;</span>, <span class="cs-variable">mutable</span>: <span class="cs-keyword">false</span>)
+    .<span class="cs-function">WithInheritedStandardOutput</span>());
+</code></pre>
+<p>The first argument is the name of the program. The program sees the directory <code>jobs/42</code> as <code>/data</code> and can't open anything outside of it. It can only read there, unless <code>mutable</code> is <code>true</code>.</p>
+<p>To get the output as bytes, pass a callback like the example does. The callback runs on another thread while your call waits for it, so don't use the store in it. When the call returns, you have all the output.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/wasi
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/wasi">View examples/wasi on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">System</span>.<span class="cs-type">IO</span>;
+<span class="cs-control">using</span> <span class="cs-type">System</span>.<span class="cs-type">Text</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>();
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">module</span> = <span class="cs-variable">Module</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;wasi.wat&quot;</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">linker</span> = <span class="cs-keyword">new</span> <span class="cs-type">Linker</span>(<span class="cs-variable">engine</span>);
+<span class="cs-variable">linker</span>.<span class="cs-function">DefineWasi</span>();
+
+<span class="cs-function">Run</span>(<span class="cs-string">&quot;greet&quot;</span>, <span class="cs-string">&quot;Ada&quot;</span>);
+<span class="cs-function">Run</span>(<span class="cs-string">&quot;greet&quot;</span>);
+
+<span class="cs-keyword">void</span> <span class="cs-function">Run</span>(<span class="cs-keyword">params</span> <span class="cs-keyword">string</span>[] <span class="cs-variable">arguments</span>)
+{
+<span class="cs-comment">    // The output can arrive in pieces, so decode it at the end.</span>
+    <span class="cs-keyword">var</span> <span class="cs-variable">output</span> = <span class="cs-keyword">new</span> <span class="cs-type">MemoryStream</span>();
+    <span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+    <span class="cs-variable">store</span>.<span class="cs-function">SetWasiConfiguration</span>(<span class="cs-keyword">new</span> <span class="cs-type">WasiConfiguration</span>()
+        .<span class="cs-function">WithArgs</span>(<span class="cs-variable">arguments</span>)
+        .<span class="cs-function">WithStandardOutputCallback</span>(<span class="cs-variable">bytes</span> =&gt; <span class="cs-variable">output</span>.<span class="cs-function">Write</span>(<span class="cs-variable">bytes</span>)));
+
+    <span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-variable">linker</span>.<span class="cs-function">Instantiate</span>(<span class="cs-variable">store</span>, <span class="cs-variable">module</span>);
+    <span class="cs-keyword">var</span> <span class="cs-variable">exitCode</span> = <span class="cs-number">0</span>;
+    <span class="cs-control">try</span>
+    {
+        <span class="cs-variable">instance</span>.<span class="cs-function">GetAction</span>(<span class="cs-string">&quot;_start&quot;</span>)!();
+    }
+    <span class="cs-control">catch</span> (<span class="cs-type">WasmtimeException</span> <span class="cs-variable">ex</span>) <span class="cs-control">when</span> (<span class="cs-variable">ex</span>.<span class="cs-variable">ExitCode</span> <span class="cs-keyword">is</span> <span class="cs-keyword">not</span> <span class="cs-keyword">null</span>)
+    {
+        <span class="cs-variable">exitCode</span> = <span class="cs-variable">ex</span>.<span class="cs-variable">ExitCode</span>.<span class="cs-variable">Value</span>;
+    }
+
+    <span class="cs-variable">Console</span>.<span class="cs-function">Write</span>(<span class="cs-variable">Encoding</span>.<span class="cs-variable">UTF8</span>.<span class="cs-function">GetString</span>(<span class="cs-variable">output</span>.<span class="cs-function">ToArray</span>()));
+    <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;Exit code </span>{<span class="cs-variable">exitCode</span>}<span class="cs-string">&quot;</span>);
+}
+</code></pre></section>
+<section id="wasm-source">
+<h2 id="wasiwat">wasi.wat</h2>
+<pre><code class="lang-wasm">;; Stands in for a compiled program. It greets its first
+;; argument, or exits with code 2 if there is none.
+(module
+  (import &quot;wasi_snapshot_preview1&quot; &quot;args_sizes_get&quot;
+    (func $args_sizes_get (param i32 i32) (result i32)))
+  (import &quot;wasi_snapshot_preview1&quot; &quot;args_get&quot;
+    (func $args_get (param i32 i32) (result i32)))
+  (import &quot;wasi_snapshot_preview1&quot; &quot;fd_write&quot;
+    (func $fd_write (param i32 i32 i32 i32) (result i32)))
+  (import &quot;wasi_snapshot_preview1&quot; &quot;proc_exit&quot;
+    (func $proc_exit (param i32)))
+
+  (memory (export &quot;memory&quot;) 1)
+  (data (i32.const 32) &quot;Hello, &quot;)
+  (data (i32.const 40) &quot;Usage: greet &lt;name&gt;\n&quot;)
+
+  (func (export &quot;_start&quot;)
+    ;; Store the number of arguments at 0 and their size at 4.
+    (drop (call $args_sizes_get (i32.const 0) (i32.const 4)))
+    (if (i32.lt_u (i32.load (i32.const 0)) (i32.const 2))
+      (then
+        (call $print (i32.const 40) (i32.const 20))
+        (call $proc_exit (i32.const 2))))
+
+    ;; Store the arguments at 256 and their addresses at 64.
+    (drop (call $args_get (i32.const 64) (i32.const 256)))
+    (call $print (i32.const 32) (i32.const 7))
+
+    ;; The name is the last argument. It ends with a zero
+    ;; byte, which is replaced with a line break.
+    (i32.store8
+      (i32.add (i32.const 255) (i32.load (i32.const 4)))
+      (i32.const 10))
+    (call $print
+      (i32.load (i32.const 68))
+      (i32.sub
+        (i32.add (i32.const 256) (i32.load (i32.const 4)))
+        (i32.load (i32.const 68)))))
+
+  ;; Writes a string to standard output.
+  (func $print (param $address i32) (param $length i32)
+    (i32.store (i32.const 8) (local.get $address))
+    (i32.store (i32.const 12) (local.get $length))
+    (drop (call $fd_write
+      (i32.const 1) (i32.const 8) (i32.const 1) (i32.const 16))))
+)
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
+<pre><code class="lang-text">Hello, Ada
+Exit code 0
+Usage: greet &lt;name&gt;
+Exit code 2
+</code></pre></section>
+</div>
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class ReturnTypes | Wasmtime for .NET</title>
+  <meta name="description" content="Registers function result types ahead of time.">
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  <link rel="stylesheet" href="../public/api.css">
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Guide</a>
+        <a href="../api/index.html" aria-current="true">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap api">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <h2>API reference</h2>
+        <a href="../api/index.html">All types</a>
+        <a href="../api/Wasmtime.html">Wasmtime</a>
+        <a href="../api/Wasmtime.Components.html">Wasmtime.Components</a>
+        <h2>Modules</h2>
+        <a href="../api/Wasmtime.Config.html">Config</a>
+        <a href="../api/Wasmtime.Engine.html">Engine</a>
+        <a href="../api/Wasmtime.Module.html">Module</a>
+        <a href="../api/Wasmtime.Linker.html">Linker</a>
+        <a href="../api/Wasmtime.Store.html">Store</a>
+        <a href="../api/Wasmtime.Instance.html">Instance</a>
+        <h2>Host and guest</h2>
+        <a href="../api/Wasmtime.Caller.html">Caller</a>
+        <a href="../api/Wasmtime.Function.html">Function</a>
+        <a href="../api/Wasmtime.Memory.html">Memory</a>
+        <a href="../api/Wasmtime.Global.html">Global</a>
+        <a href="../api/Wasmtime.Table.html">Table</a>
+        <a href="../api/Wasmtime.TrapException.html">TrapException</a>
+        <h2>Components</h2>
+        <a href="../api/Wasmtime.Components.Component.html">Component</a>
+        <a href="../api/Wasmtime.Components.ComponentLinker.html">ComponentLinker</a>
+        <a href="../api/Wasmtime.Components.ComponentInstance.html">ComponentInstance</a>
+        <a href="../api/Wasmtime.Components.ComponentValue.html">ComponentValue</a>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="Wasmtime.ReturnTypes">
+
+
+
+  <h1 id="Wasmtime_ReturnTypes" data-uid="Wasmtime.ReturnTypes" class="text-break">
+    <span dir="auto">Class ReturnTypes</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Wasmtime.html">Wasmtime</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wasmtime.Dotnet.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Registers function result types ahead of time.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">class</span> <span class="cs-type">ReturnTypes</span></code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ReturnTypes</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="Wasmtime_ReturnTypes_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Tuples and result types are normally set up with code generated at run time. Where that is not available
+(for example with native AOT), each such type must be registered once before a function uses it.
+Registration is optional everywhere else.</p>
+</div>
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterActionResult_" data-uid="Wasmtime.ReturnTypes.RegisterActionResult*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterActionResult__2" data-uid="Wasmtime.ReturnTypes.RegisterActionResult``2">
+    <span dir="auto">RegisterActionResult&lt;TResult, TBuilder&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a result type for functions without a return value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterActionResult</span>&lt;<span class="cs-type">TResult</span>, <span class="cs-type">TBuilder</span>&gt;() <span class="cs-keyword">where</span> <span class="cs-type">TResult</span> : <span class="cs-keyword">struct</span>, <span class="cs-type">IActionResult</span>&lt;<span class="cs-type">TResult</span>, <span class="cs-type">TBuilder</span>&gt; <span class="cs-keyword">where</span> <span class="cs-type">TBuilder</span> : <span class="cs-keyword">struct</span>, <span class="cs-type">IActionResultBuilder</span>&lt;<span class="cs-type">TResult</span>&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResult</code></dt>
+    <dd><p>The result type</p>
+</dd>
+    <dt><code>TBuilder</code></dt>
+    <dd><p>Type of the builder used to construct TResult</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterFunctionResult_" data-uid="Wasmtime.ReturnTypes.RegisterFunctionResult*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterFunctionResult__1" data-uid="Wasmtime.ReturnTypes.RegisterFunctionResult``1">
+    <span dir="auto">RegisterFunctionResult&lt;TOk&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L84"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers <a class="xref" href="Wasmtime.FunctionResult-1.html">FunctionResult&lt;T&gt;</a> for the given type of return value.
+If the return value is a tuple, register the tuple first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterFunctionResult</span>&lt;<span class="cs-type">TOk</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TOk</code></dt>
+    <dd><p>Type contained in the result in the success case</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterFunctionResult_" data-uid="Wasmtime.ReturnTypes.RegisterFunctionResult*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterFunctionResult__3" data-uid="Wasmtime.ReturnTypes.RegisterFunctionResult``3">
+    <span dir="auto">RegisterFunctionResult&lt;TResult, TOk, TBuilder&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a result type for functions with a return value.
+If the return value is a tuple, register the tuple first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterFunctionResult</span>&lt;<span class="cs-type">TResult</span>, <span class="cs-type">TOk</span>, <span class="cs-type">TBuilder</span>&gt;() <span class="cs-keyword">where</span> <span class="cs-type">TResult</span> : <span class="cs-keyword">struct</span>, <span class="cs-type">IFunctionResult</span>&lt;<span class="cs-type">TResult</span>, <span class="cs-type">TOk</span>, <span class="cs-type">TBuilder</span>&gt; <span class="cs-keyword">where</span> <span class="cs-type">TBuilder</span> : <span class="cs-keyword">struct</span>, <span class="cs-type">IFunctionResultBuilder</span>&lt;<span class="cs-type">TResult</span>, <span class="cs-type">TOk</span>&gt;</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TResult</code></dt>
+    <dd><p>The result type</p>
+</dd>
+    <dt><code>TOk</code></dt>
+    <dd><p>Type contained in the result in the success case</p>
+</dd>
+    <dt><code>TBuilder</code></dt>
+    <dd><p>Type of the builder used to construct TResult</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__2" data-uid="Wasmtime.ReturnTypes.RegisterTuple``2">
+    <span dir="auto">RegisterTuple&lt;TA, TB&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of two values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__3" data-uid="Wasmtime.ReturnTypes.RegisterTuple``3">
+    <span dir="auto">RegisterTuple&lt;TA, TB, TC&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of three values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+    <dt><code>TC</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__4" data-uid="Wasmtime.ReturnTypes.RegisterTuple``4">
+    <span dir="auto">RegisterTuple&lt;TA, TB, TC, TD&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of four values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+    <dt><code>TC</code></dt>
+    <dd></dd>
+    <dt><code>TD</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__5" data-uid="Wasmtime.ReturnTypes.RegisterTuple``5">
+    <span dir="auto">RegisterTuple&lt;TA, TB, TC, TD, TE&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L46"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of five values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+    <dt><code>TC</code></dt>
+    <dd></dd>
+    <dt><code>TD</code></dt>
+    <dd></dd>
+    <dt><code>TE</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__6" data-uid="Wasmtime.ReturnTypes.RegisterTuple``6">
+    <span dir="auto">RegisterTuple&lt;TA, TB, TC, TD, TE, TF&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of six values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+    <dt><code>TC</code></dt>
+    <dd></dd>
+    <dt><code>TD</code></dt>
+    <dd></dd>
+    <dt><code>TE</code></dt>
+    <dd></dd>
+    <dt><code>TF</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Wasmtime_ReturnTypes_RegisterTuple_" data-uid="Wasmtime.ReturnTypes.RegisterTuple*" data-overload></a>
+
+  <h3 id="Wasmtime_ReturnTypes_RegisterTuple__7" data-uid="Wasmtime.ReturnTypes.RegisterTuple``7">
+    <span dir="auto">RegisterTuple&lt;TA, TB, TC, TD, TE, TF, TG&gt;()</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/bytecodealliance/wasmtime-dotnet/blob/main/src/ReturnTypes.cs/#L62"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a tuple of seven values as a function result.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="nohighlight hljs"><span class="cs-keyword">public</span> <span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">RegisterTuple</span>&lt;<span class="cs-type">TA</span>, <span class="cs-type">TB</span>, <span class="cs-type">TC</span>, <span class="cs-type">TD</span>, <span class="cs-type">TE</span>, <span class="cs-type">TF</span>, <span class="cs-type">TG</span>&gt;()</code></pre>
+  </div>
+
+
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TA</code></dt>
+    <dd></dd>
+    <dt><code>TB</code></dt>
+    <dd></dd>
+    <dt><code>TC</code></dt>
+    <dd></dd>
+    <dt><code>TD</code></dt>
+    <dd></dd>
+    <dt><code>TE</code></dt>
+    <dd></dd>
+    <dt><code>TF</code></dt>
+    <dd></dd>
+    <dt><code>TG</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

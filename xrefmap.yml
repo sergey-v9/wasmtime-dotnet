@@ -7649,6 +7649,114 @@ references:
   commentId: F:Wasmtime.ResultType.Trap
   fullName: Wasmtime.ResultType.Trap
   nameWithType: ResultType.Trap
+- uid: Wasmtime.ReturnTypes
+  name: ReturnTypes
+  href: api/Wasmtime.ReturnTypes.html
+  commentId: T:Wasmtime.ReturnTypes
+  fullName: Wasmtime.ReturnTypes
+  nameWithType: ReturnTypes
+- uid: Wasmtime.ReturnTypes.RegisterActionResult*
+  name: RegisterActionResult
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterActionResult_
+  commentId: Overload:Wasmtime.ReturnTypes.RegisterActionResult
+  isSpec: "True"
+  fullName: Wasmtime.ReturnTypes.RegisterActionResult
+  nameWithType: ReturnTypes.RegisterActionResult
+- uid: Wasmtime.ReturnTypes.RegisterActionResult``2
+  name: RegisterActionResult<TResult, TBuilder>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterActionResult__2
+  commentId: M:Wasmtime.ReturnTypes.RegisterActionResult``2
+  name.vb: RegisterActionResult(Of TResult, TBuilder)()
+  fullName: Wasmtime.ReturnTypes.RegisterActionResult<TResult, TBuilder>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterActionResult(Of TResult, TBuilder)()
+  nameWithType: ReturnTypes.RegisterActionResult<TResult, TBuilder>()
+  nameWithType.vb: ReturnTypes.RegisterActionResult(Of TResult, TBuilder)()
+- uid: Wasmtime.ReturnTypes.RegisterFunctionResult*
+  name: RegisterFunctionResult
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterFunctionResult_
+  commentId: Overload:Wasmtime.ReturnTypes.RegisterFunctionResult
+  isSpec: "True"
+  fullName: Wasmtime.ReturnTypes.RegisterFunctionResult
+  nameWithType: ReturnTypes.RegisterFunctionResult
+- uid: Wasmtime.ReturnTypes.RegisterFunctionResult``1
+  name: RegisterFunctionResult<TOk>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterFunctionResult__1
+  commentId: M:Wasmtime.ReturnTypes.RegisterFunctionResult``1
+  name.vb: RegisterFunctionResult(Of TOk)()
+  fullName: Wasmtime.ReturnTypes.RegisterFunctionResult<TOk>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterFunctionResult(Of TOk)()
+  nameWithType: ReturnTypes.RegisterFunctionResult<TOk>()
+  nameWithType.vb: ReturnTypes.RegisterFunctionResult(Of TOk)()
+- uid: Wasmtime.ReturnTypes.RegisterFunctionResult``3
+  name: RegisterFunctionResult<TResult, TOk, TBuilder>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterFunctionResult__3
+  commentId: M:Wasmtime.ReturnTypes.RegisterFunctionResult``3
+  name.vb: RegisterFunctionResult(Of TResult, TOk, TBuilder)()
+  fullName: Wasmtime.ReturnTypes.RegisterFunctionResult<TResult, TOk, TBuilder>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterFunctionResult(Of TResult, TOk, TBuilder)()
+  nameWithType: ReturnTypes.RegisterFunctionResult<TResult, TOk, TBuilder>()
+  nameWithType.vb: ReturnTypes.RegisterFunctionResult(Of TResult, TOk, TBuilder)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple*
+  name: RegisterTuple
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple_
+  commentId: Overload:Wasmtime.ReturnTypes.RegisterTuple
+  isSpec: "True"
+  fullName: Wasmtime.ReturnTypes.RegisterTuple
+  nameWithType: ReturnTypes.RegisterTuple
+- uid: Wasmtime.ReturnTypes.RegisterTuple``2
+  name: RegisterTuple<TA, TB>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__2
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``2
+  name.vb: RegisterTuple(Of TA, TB)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple``3
+  name: RegisterTuple<TA, TB, TC>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__3
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``3
+  name.vb: RegisterTuple(Of TA, TB, TC)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB, TC>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB, TC)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB, TC>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB, TC)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple``4
+  name: RegisterTuple<TA, TB, TC, TD>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__4
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``4
+  name.vb: RegisterTuple(Of TA, TB, TC, TD)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB, TC, TD>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB, TC, TD)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB, TC, TD>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB, TC, TD)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple``5
+  name: RegisterTuple<TA, TB, TC, TD, TE>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__5
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``5
+  name.vb: RegisterTuple(Of TA, TB, TC, TD, TE)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple``6
+  name: RegisterTuple<TA, TB, TC, TD, TE, TF>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__6
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``6
+  name.vb: RegisterTuple(Of TA, TB, TC, TD, TE, TF)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE, TF>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE, TF)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE, TF>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE, TF)()
+- uid: Wasmtime.ReturnTypes.RegisterTuple``7
+  name: RegisterTuple<TA, TB, TC, TD, TE, TF, TG>()
+  href: api/Wasmtime.ReturnTypes.html#Wasmtime_ReturnTypes_RegisterTuple__7
+  commentId: M:Wasmtime.ReturnTypes.RegisterTuple``7
+  name.vb: RegisterTuple(Of TA, TB, TC, TD, TE, TF, TG)()
+  fullName: Wasmtime.ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE, TF, TG>()
+  fullName.vb: Wasmtime.ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE, TF, TG)()
+  nameWithType: ReturnTypes.RegisterTuple<TA, TB, TC, TD, TE, TF, TG>()
+  nameWithType.vb: ReturnTypes.RegisterTuple(Of TA, TB, TC, TD, TE, TF, TG)()
 - uid: Wasmtime.Store
   name: Store
   href: api/Wasmtime.Store.html

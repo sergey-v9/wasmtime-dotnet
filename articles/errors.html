@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors and traps | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
+          <h2>Examples</h2>
+          <a href="host-functions.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="errors.html" aria-current="page">Errors and traps</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
+<h1 id="errors-and-traps">Errors and traps</h1>
+
+<p>A guest that does something invalid, like dividing by zero, stops with a trap. A call into the guest can also fail because one of your callbacks threw an exception. You can tell the two apart by the exception you get.</p>
+<h2 id="catch-the-right-exception">Catch the right exception</h2>
+<ul>
+<li>A trap throws a <a class="xref" href="../api/Wasmtime.TrapException.html">TrapException</a>. Its <code>Type</code> tells you the reason.</li>
+<li>An exception from your callback becomes a <a class="xref" href="../api/Wasmtime.WasmtimeException.html">WasmtimeException</a>, with your exception in <code>InnerException</code>.</li>
+<li>An invalid module or a missing import throws a <a class="xref" href="../api/Wasmtime.WasmtimeException.html">WasmtimeException</a> when you load or instantiate the module.</li>
+<li>A <a href="wasi.html">WASI program</a> that calls <code>exit</code> throws a <a class="xref" href="../api/Wasmtime.WasmtimeException.html">WasmtimeException</a> with the code in <code>ExitCode</code>.</li>
+</ul>
+<p><code>TrapException</code> derives from <code>WasmtimeException</code>, so catch it first. Its <code>Frames</code> list the guest functions that were running, innermost first.</p>
+<p>A missing export doesn't throw. <code>GetFunction</code> and <code>GetAction</code> return <code>null</code> if the module has no export with that name, or if its type isn't the one you asked for. An <code>i32</code> is an <code>int</code> and an <code>i64</code> is a <code>long</code>, so asking for a <code>uint</code> gives you <code>null</code> too.</p>
+<p>If you expect traps, use <a class="xref" href="../api/Wasmtime.FunctionResult-1.html">FunctionResult</a> or <a class="xref" href="../api/Wasmtime.ActionResult.html">ActionResult</a> as the return type. The call then returns the trap instead of throwing it. An exception from your callback is still thrown.</p>
+<h2 id="call-the-guest-again">Call the guest again</h2>
+<p>A trap ends the call, but you can keep using the instance. Its memory and globals stay the way the guest left them, maybe halfway through a change. If that's a problem, create a new store and instance.</p>
+<p><a href="components.html">Components</a> are different. A trap in a component is thrown as a plain <code>WasmtimeException</code>. After a trap or an exception from your callback, nothing in that store can be called any more, so you do need a new store.</p>
+<h2 id="traps-on-windows">Traps on Windows</h2>
+<p>On Windows x64, an application that targets .NET 9 or later runs with hardware stack protection (Intel CET) if the processor supports it. Wasmtime can't handle a trap there. The process ends with exit code <code>0xC0000409</code> and nothing is thrown. To avoid that, turn the protection off in the project file, as the example does.</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;CETCompat&gt;false&lt;/CETCompat&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<p>If you need the protection, call <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithSignalsBasedTraps_System_Boolean_">WithSignalsBasedTraps(false)</a> on the <a class="xref" href="../api/Wasmtime.Config.html">Config</a> instead. The guest's code then checks for traps itself. It can take up to twice as long, and it has no Spectre mitigations.</p>
+<p>None of this affects a guest that runs out of <a href="fuel.html">fuel</a> or <a href="limits.html">time</a>, or an application that you start with <code>dotnet app.dll</code>.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/errors
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/errors">View examples/errors on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+
+<span class="cs-comment">// Windows also needs the CETCompat setting in errors.csproj. Without it,</span>
+<span class="cs-comment">// the first trap ends the process.</span>
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>();
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">module</span> = <span class="cs-variable">Module</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;errors.wat&quot;</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">linker</span> = <span class="cs-keyword">new</span> <span class="cs-type">Linker</span>(<span class="cs-variable">engine</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+
+<span class="cs-variable">linker</span>.<span class="cs-function">DefineFunction</span>(<span class="cs-string">&quot;host&quot;</span>, <span class="cs-string">&quot;price&quot;</span>, (<span class="cs-keyword">int</span> <span class="cs-variable">product</span>) =&gt;
+    <span class="cs-variable">product</span> == <span class="cs-number">1</span>
+        ? <span class="cs-number">25</span>
+        : <span class="cs-control">throw</span> <span class="cs-keyword">new</span> <span class="cs-type">ArgumentException</span>(<span class="cs-string">$&quot;There is no product </span>{<span class="cs-variable">product</span>}<span class="cs-string">.&quot;</span>));
+
+<span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-variable">linker</span>.<span class="cs-function">Instantiate</span>(<span class="cs-variable">store</span>, <span class="cs-variable">module</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">total</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>&gt;(<span class="cs-string">&quot;total&quot;</span>)!;
+<span class="cs-keyword">var</span> <span class="cs-variable">divide</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>&gt;(<span class="cs-string">&quot;divide&quot;</span>)!;
+
+<span class="cs-function">Print</span>(() =&gt; <span class="cs-function">total</span>(<span class="cs-number">1</span>, <span class="cs-number">2</span>));
+<span class="cs-function">Print</span>(() =&gt; <span class="cs-function">total</span>(<span class="cs-number">7</span>, <span class="cs-number">2</span>));
+<span class="cs-function">Print</span>(() =&gt; <span class="cs-function">divide</span>(<span class="cs-number">6</span>, <span class="cs-number">0</span>));
+<span class="cs-function">Print</span>(() =&gt; <span class="cs-function">divide</span>(<span class="cs-number">6</span>, <span class="cs-number">3</span>));
+
+<span class="cs-comment">// A FunctionResult holds the trap, so nothing is thrown.</span>
+<span class="cs-keyword">var</span> <span class="cs-variable">tryDivide</span> =
+    <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>, <span class="cs-type">FunctionResult</span>&lt;<span class="cs-keyword">int</span>&gt;&gt;(<span class="cs-string">&quot;divide&quot;</span>)!;
+<span class="cs-keyword">var</span> <span class="cs-variable">result</span> = <span class="cs-function">tryDivide</span>(<span class="cs-number">6</span>, <span class="cs-number">0</span>);
+<span class="cs-control">if</span> (<span class="cs-variable">result</span>.<span class="cs-variable">Type</span> == <span class="cs-variable">ResultType</span>.<span class="cs-variable">Trap</span>)
+{
+    <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;Returned a trap: </span>{<span class="cs-variable">result</span>.<span class="cs-variable">Trap</span>.<span class="cs-variable">Type</span>}<span class="cs-string">&quot;</span>);
+}
+
+<span class="cs-keyword">static</span> <span class="cs-keyword">void</span> <span class="cs-function">Print</span>(<span class="cs-type">Func</span>&lt;<span class="cs-keyword">int</span>&gt; <span class="cs-variable">call</span>)
+{
+    <span class="cs-control">try</span>
+    {
+        <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-function">call</span>());
+    }
+    <span class="cs-control">catch</span> (<span class="cs-type">TrapException</span> <span class="cs-variable">ex</span>)
+    {
+        <span class="cs-keyword">var</span> <span class="cs-variable">function</span> = <span class="cs-variable">ex</span>.<span class="cs-variable">Frames</span>![<span class="cs-number">0</span>].<span class="cs-variable">FunctionName</span>;
+        <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;The guest trapped in </span>{<span class="cs-variable">function</span>}<span class="cs-string">: </span>{<span class="cs-variable">ex</span>.<span class="cs-variable">Type</span>}<span class="cs-string">&quot;</span>);
+    }
+    <span class="cs-control">catch</span> (<span class="cs-type">WasmtimeException</span> <span class="cs-variable">ex</span>) <span class="cs-control">when</span> (<span class="cs-variable">ex</span>.<span class="cs-variable">InnerException</span> <span class="cs-keyword">is</span> <span class="cs-keyword">not</span> <span class="cs-keyword">null</span>)
+    {
+        <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;The callback threw: </span>{<span class="cs-variable">ex</span>.<span class="cs-variable">InnerException</span>.<span class="cs-variable">Message</span>}<span class="cs-string">&quot;</span>);
+    }
+}
+</code></pre></section>
+<section id="wasm-source">
+<h2 id="errorswat">errors.wat</h2>
+<pre><code class="lang-wasm">(module
+  (import &quot;host&quot; &quot;price&quot;
+    (func $price (param i32) (result i32)))
+
+  ;; Asks the host for the price, so the callback can fail.
+  (func $total (export &quot;total&quot;)
+    (param $product i32) (param $count i32) (result i32)
+    local.get $product
+    call $price
+    local.get $count
+    i32.mul)
+
+  ;; Traps when the second number is zero.
+  (func $divide (export &quot;divide&quot;) (param i32 i32) (result i32)
+    local.get 0
+    local.get 1
+    i32.div_s)
+)
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
+<pre><code class="lang-text">50
+The callback threw: There is no product 7.
+The guest trapped in divide: IntegerDivisionByZero
+2
+Returned a trap: IntegerDivisionByZero
+</code></pre></section>
+</div>
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

@@ -57,6 +57,7 @@
           <h2>Getting started</h2>
           <a href="../index.html">Overview</a>
           <a href="concepts.html" aria-current="page">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
           <h2>Examples</h2>
           <a href="host-functions.html">Host functions</a>
           <a href="memory.html">Linear memory</a>
@@ -65,7 +66,11 @@
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
           <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
           <a href="components.html">Components</a>
         </div>
         <div class="resources">
@@ -82,8 +87,8 @@
 <h2 id="from-engine-to-instance">From engine to instance</h2>
 <ul>
 <li>An <a class="xref" href="../api/Wasmtime.Engine.html">Engine</a> compiles and runs WebAssembly. It is created from a <a class="xref" href="../api/Wasmtime.Config.html">Config</a>, and one engine per process is usually enough.</li>
-<li>A <a class="xref" href="../api/Wasmtime.Module.html">Module</a> is compiled WebAssembly code. Compiling is the expensive step, so keep the module and instantiate it as often as you need. A compiled module can also be saved with <code>Serialize</code> and loaded again with <code>Deserialize</code>.</li>
-<li>A <a class="xref" href="../api/Wasmtime.Store.html">Store</a> owns everything that exists while code runs: instances, memories, globals, tables and host functions. Disposing the store frees them. Limits such as fuel are set per store.</li>
+<li>A <a class="xref" href="../api/Wasmtime.Module.html">Module</a> is compiled WebAssembly code. Compiling is the expensive step, so keep the module and instantiate it as often as you need. You can also <a href="compiled-modules.html">save the compiled module</a> and load it the next time.</li>
+<li>A <a class="xref" href="../api/Wasmtime.Store.html">Store</a> owns everything that exists while code runs: instances, memories, globals, tables and host functions. Disposing the store frees them. Limits on <a href="limits.html">time, memory</a> and <a href="fuel.html">fuel</a> are set per store.</li>
 <li>A <a class="xref" href="../api/Wasmtime.Linker.html">Linker</a> is where the host defines what a module imports.</li>
 <li>An <a class="xref" href="../api/Wasmtime.Instance.html">Instance</a> is a module instantiated in a store. Its exports are how the host calls into the guest.</li>
 </ul>

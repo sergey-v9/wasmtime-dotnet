@@ -57,6 +57,7 @@
           <h2>Getting started</h2>
           <a href="../index.html">Overview</a>
           <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
           <h2>Examples</h2>
           <a href="host-functions.html">Host functions</a>
           <a href="memory.html" aria-current="page">Linear memory</a>
@@ -65,7 +66,11 @@
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
           <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
           <a href="components.html">Components</a>
         </div>
         <div class="resources">
@@ -83,8 +88,9 @@
 <p>In <a href="#wasm-source">memory.wat</a>, the guest's memory starts with <code>Hello World</code> at offset zero, and the guest calls <code>log</code> with the values <code>0</code> and <code>11</code>.</p>
 <p>The <a class="xref" href="../api/Wasmtime.Caller.html">Caller</a> gives the host access to the exported <a class="xref" href="../api/Wasmtime.Memory.html">Memory</a> named <code>mem</code>. <a class="xref" href="../api/Wasmtime.Memory.html#Wasmtime_Memory_ReadString_System_Int64_System_Int32_System_Text_Encoding_">Memory.ReadString</a> decodes those 11 bytes as UTF-8.</p>
 <h2 id="run-the-example">Run the example</h2>
-<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root.</p>
-<pre><code class="lang-text">cd examples/memory
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/memory
 dotnet run
 </code></pre>
 <p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/memory">View examples/memory on GitHub</a></p>

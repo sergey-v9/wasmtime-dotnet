@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time and memory limits | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
+          <h2>Examples</h2>
+          <a href="host-functions.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html" aria-current="page">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
+<h1 id="time-and-memory-limits">Time and memory limits</h1>
+
+<p>A guest can loop forever or keep asking for more memory. You can limit both for each store.</p>
+<h2 id="limit-the-time">Limit the time</h2>
+<p>Turn on epoch interruption with <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithEpochInterruption_System_Boolean_">WithEpochInterruption(bool)</a>. The engine then has a counter, the epoch, that goes up when you call <a class="xref" href="../api/Wasmtime.Engine.html#Wasmtime_Engine_IncrementEpoch">IncrementEpoch()</a>. Each store has a deadline. Once the epoch gets there, the guest traps, and the call throws a <a href="errors.html">TrapException</a> with the type <code>Interrupt</code>.</p>
+<p>Increment the epoch at a fixed interval. One thread can do that for every store of the engine. Don't use a <code>Timer</code>, because its callbacks run on the thread pool. When guests keep the pool busy, they come too late.</p>
+<p>Set the deadline with <a class="xref" href="../api/Wasmtime.Store.html#Wasmtime_Store_SetEpochDeadline_System_UInt64_">SetEpochDeadline(ulong)</a> before each call to the guest. It counts from the current epoch. The example allows 10 steps of 100 ms, so the guest is stopped after about a second. Without a deadline, the guest is stopped right away.</p>
+<p>Only the guest's own code is interrupted. If it's waiting for one of your callbacks, the call ends after the callback returns.</p>
+<h2 id="cancel-a-call">Cancel a call</h2>
+<p>A deadline can also run a callback instead of stopping the guest. The callback returns the number of steps until the next deadline, or throws an exception to stop the guest. This is how you connect a <code>CancellationToken</code>.</p>
+<pre><code class="nohighlight"><span class="cs-variable">store</span>.<span class="cs-function">SetEpochDeadline</span>(<span class="cs-number">1</span>);
+<span class="cs-variable">store</span>.<span class="cs-function">SetEpochDeadlineCallback</span>(<span class="cs-variable">_</span> =&gt;
+{
+    <span class="cs-variable">cancellationToken</span>.<span class="cs-function">ThrowIfCancellationRequested</span>();
+    <span class="cs-control">return</span> <span class="cs-number">1</span>;
+});
+</code></pre>
+<p>The call then throws a <code>WasmtimeException</code> with the <code>OperationCanceledException</code> in <code>InnerException</code>.</p>
+<h2 id="limit-the-memory">Limit the memory</h2>
+<p><a class="xref" href="../api/Wasmtime.Store.html#Wasmtime_Store_SetLimits_">SetLimits</a> sets how large a memory can get. When the guest asks for more, <code>memory.grow</code> returns -1, and the guest has to deal with it. A module that starts with more memory than that can't be instantiated.</p>
+<p>The size applies to each memory, so the example also limits the number of memories. Set the limits before you instantiate the module.</p>
+<h2 id="other-limits">Other limits</h2>
+<p><a href="fuel.html">Fuel</a> counts instructions instead of time. The same call always stops at the same place, but fuel slows the guest down more than a deadline does.</p>
+<p>The guest can use 512 KiB of stack, so endless recursion traps with the type <code>StackOverflow</code>. You can change this with <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithMaximumStackSize_System_Int32_">WithMaximumStackSize(int)</a>. The thread that calls the guest needs a larger stack than that, or the process ends instead.</p>
+<p>None of this limits compiling a module, or what your callbacks do.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/limits
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/limits">View examples/limits on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">System</span>.<span class="cs-type">Threading</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>(<span class="cs-keyword">new</span> <span class="cs-type">Config</span>().<span class="cs-function">WithEpochInterruption</span>(<span class="cs-keyword">true</span>));
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">module</span> = <span class="cs-variable">Module</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;limits.wat&quot;</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+
+<span class="cs-comment">// Advance the epoch every 100 ms, on a thread that no guest can occupy.</span>
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">stop</span> = <span class="cs-keyword">new</span> <span class="cs-type">ManualResetEvent</span>(<span class="cs-keyword">false</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">clock</span> = <span class="cs-keyword">new</span> <span class="cs-type">Thread</span>(() =&gt;
+{
+    <span class="cs-control">while</span> (!<span class="cs-variable">stop</span>.<span class="cs-function">WaitOne</span>(<span class="cs-number">100</span>))
+    {
+        <span class="cs-variable">engine</span>.<span class="cs-function">IncrementEpoch</span>();
+    }
+});
+<span class="cs-variable">clock</span>.<span class="cs-function">Start</span>();
+
+<span class="cs-comment">// Allow one memory of up to 10 pages. A page is 64 KiB.</span>
+<span class="cs-variable">store</span>.<span class="cs-function">SetLimits</span>(<span class="cs-variable">memorySize</span>: <span class="cs-number">10</span> * <span class="cs-variable">Memory</span>.<span class="cs-variable">PageSize</span>, <span class="cs-variable">memories</span>: <span class="cs-number">1</span>);
+
+<span class="cs-variable">store</span>.<span class="cs-function">SetEpochDeadline</span>(<span class="cs-number">10</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-keyword">new</span> <span class="cs-type">Instance</span>(<span class="cs-variable">store</span>, <span class="cs-variable">module</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">grow</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>&gt;(<span class="cs-string">&quot;grow&quot;</span>)!;
+<span class="cs-keyword">var</span> <span class="cs-variable">spin</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetAction</span>(<span class="cs-string">&quot;spin&quot;</span>)!;
+
+<span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;Adding 9 pages returns </span>{<span class="cs-function">grow</span>(<span class="cs-number">9</span>)}<span class="cs-string">&quot;</span>);
+<span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;Adding 1 more returns </span>{<span class="cs-function">grow</span>(<span class="cs-number">1</span>)}<span class="cs-string">&quot;</span>);
+
+<span class="cs-control">try</span>
+{
+    <span class="cs-variable">store</span>.<span class="cs-function">SetEpochDeadline</span>(<span class="cs-number">10</span>);
+    <span class="cs-function">spin</span>();
+}
+<span class="cs-control">catch</span> (<span class="cs-type">TrapException</span> <span class="cs-variable">ex</span>) <span class="cs-control">when</span> (<span class="cs-variable">ex</span>.<span class="cs-variable">Type</span> == <span class="cs-variable">TrapCode</span>.<span class="cs-variable">Interrupt</span>)
+{
+    <span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">&quot;The guest ran for too long and was stopped&quot;</span>);
+}
+
+<span class="cs-variable">stop</span>.<span class="cs-function">Set</span>();
+<span class="cs-variable">clock</span>.<span class="cs-function">Join</span>();
+</code></pre></section>
+<section id="wasm-source">
+<h2 id="limitswat">limits.wat</h2>
+<pre><code class="lang-wasm">(module
+  (memory 1)
+
+  ;; Adds pages to the memory. Returns the size
+  ;; before that, or -1 if it could not grow.
+  (func (export &quot;grow&quot;) (param i32) (result i32)
+    local.get 0
+    memory.grow)
+
+  ;; Never returns.
+  (func (export &quot;spin&quot;)
+    (loop
+      br 0))
+)
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
+<pre><code class="lang-text">Adding 9 pages returns 1
+Adding 1 more returns -1
+The guest ran for too long and was stopped
+</code></pre></section>
+</div>
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

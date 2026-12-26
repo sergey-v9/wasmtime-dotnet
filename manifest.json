@@ -951,6 +951,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "api/Wasmtime.ReturnTypes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wasmtime.ReturnTypes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wasmtime.ReturnTypes",
+      "Summary": "<p sourcefile=\"api/Wasmtime.ReturnTypes.yml\" sourcestartlinenumber=\"1\">Registers function result types ahead of time.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "api/Wasmtime.Store.EpochDeadlineCallback.yml",
       "output": {
         ".html": {
@@ -1240,6 +1254,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "articles/compiled-modules.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/compiled-modules.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "articles/components.md",
       "output": {
         ".html": {
@@ -1254,6 +1278,16 @@
       "output": {
         ".html": {
           "relative_path": "articles/concepts.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/errors.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/errors.html"
         }
       },
       "version": ""
@@ -1310,10 +1344,30 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "articles/limits.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/limits.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "articles/memory.md",
       "output": {
         ".html": {
           "relative_path": "articles/memory.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/native-aot.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/native-aot.html"
         }
       },
       "version": ""
@@ -1347,6 +1401,16 @@
         },
         ".json": {
           "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/wasi.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/wasi.html"
         }
       },
       "version": ""

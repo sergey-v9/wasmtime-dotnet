@@ -57,6 +57,7 @@
           <h2>Getting started</h2>
           <a href="../index.html">Overview</a>
           <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
           <h2>Examples</h2>
           <a href="host-functions.html">Host functions</a>
           <a href="memory.html">Linear memory</a>
@@ -65,7 +66,11 @@
           <a href="externref.html">Passing .NET objects</a>
           <a href="funcref.html">Function references</a>
           <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
           <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
           <a href="components.html">Components</a>
         </div>
         <div class="resources">
@@ -82,8 +87,9 @@
 <h2 id="choose-an-operation">Choose an operation</h2>
 <p>The host fills four <a class="xref" href="../api/Wasmtime.Table.html">Table</a> slots with callbacks for addition, subtraction, multiplication and division. The guest uses <code>call_indirect</code> to invoke the selected slot.</p>
 <h2 id="run-the-example">Run the example</h2>
-<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root.</p>
-<pre><code class="lang-text">cd examples/table
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/table
 dotnet run
 </code></pre>
 <p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/table">View examples/table on GitHub</a></p>

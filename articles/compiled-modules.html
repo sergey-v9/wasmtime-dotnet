@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saving compiled modules | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html">Native AOT</a>
+          <h2>Examples</h2>
+          <a href="host-functions.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html" aria-current="page">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
+<h1 id="saving-compiled-modules">Saving compiled modules</h1>
+
+<p>Loading a compiled module is much faster than compiling it. You can compile a module once, save the result to a file and load that file every time the application starts.</p>
+<h2 id="save-and-load-a-module">Save and load a module</h2>
+<p><a class="xref" href="../api/Wasmtime.Module.html#Wasmtime_Module_Serialize">Serialize()</a> returns the compiled code as an array of bytes. <a class="xref" href="../api/Wasmtime.Module.html#Wasmtime_Module_DeserializeFile_">DeserializeFile</a> loads it from a file, and <a class="xref" href="../api/Wasmtime.Module.html#Wasmtime_Module_Deserialize_">Deserialize</a> loads it from memory. A <a class="xref" href="../api/Wasmtime.Components.Component.html">Component</a> has the same methods.</p>
+<h2 id="know-when-to-compile-again">Know when to compile again</h2>
+<p>A file only loads with the same major version of Wasmtime, on the same operating system and type of processor, and in an engine with the same settings. In any other case you get a <code>WasmtimeException</code>. Keep the original module, so that you can compile it again.</p>
+<p>Wasmtime doesn't notice a patch release. Code compiled by 51.0.1 still loads in 51.0.2, even if the update fixes a bug in the compiler. The example puts the version of the package in the file name, so an update never loads an old file.</p>
+<h2 id="only-load-files-you-made-yourself">Only load files you made yourself</h2>
+<p>A compiled module is machine code, and Wasmtime doesn't check that code when it loads the file. Anyone who can change the file can run their own code in your process. If other people give you modules to run, ask for the <code>.wasm</code> file and compile it yourself.</p>
+<p><code>DeserializeFile</code> maps the file into memory, so don't change it while the module is in use. Windows keeps the file locked until you dispose the module and every store that uses it.</p>
+<h2 id="use-the-cache-instead">Use the cache instead</h2>
+<p>Wasmtime can also do this on its own. With <a class="xref" href="../api/Wasmtime.Config.html#Wasmtime_Config_WithCacheConfig_System_String_">WithCacheConfig(string?)</a>, it saves every module that it compiles, and loads it from the cache the next time you create a module from the same bytes. The cache does notice patch releases.</p>
+<p>Pass <code>null</code> for the default settings, or the path to a <a href="https://docs.wasmtime.dev/cli-cache.html">configuration file</a>.</p>
+<h2 id="run-the-example">Run the example</h2>
+<p>In a local copy of <a href="https://github.com/bytecodealliance/wasmtime-dotnet">wasmtime-dotnet</a>, run these commands from the repository root. The first one also downloads Wasmtime.</p>
+<pre><code class="lang-text">dotnet build src
+cd examples/serialize
+dotnet run
+</code></pre>
+<p><a href="https://github.com/bytecodealliance/wasmtime-dotnet/tree/main/examples/serialize">View examples/serialize on GitHub</a></p>
+<div class="sample-files">
+<section id="host-source">
+<h2 id="programcs">Program.cs</h2>
+<pre><code class="nohighlight"><span class="cs-control">using</span> <span class="cs-type">System</span>;
+<span class="cs-control">using</span> <span class="cs-type">System</span>.<span class="cs-type">IO</span>;
+<span class="cs-control">using</span> <span class="cs-type">Wasmtime</span>;
+
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">engine</span> = <span class="cs-keyword">new</span> <span class="cs-type">Engine</span>();
+
+<span class="cs-comment">// After a patch update, Wasmtime would still load the old file. With the</span>
+<span class="cs-comment">// version in the name, the update needs a new one.</span>
+<span class="cs-keyword">var</span> <span class="cs-variable">version</span> = <span class="cs-keyword">typeof</span>(<span class="cs-type">Module</span>).<span class="cs-variable">Assembly</span>.<span class="cs-function">GetName</span>().<span class="cs-variable">Version</span>;
+<span class="cs-keyword">var</span> <span class="cs-variable">path</span> = <span class="cs-variable">Path</span>.<span class="cs-function">Combine</span>(<span class="cs-variable">AppContext</span>.<span class="cs-variable">BaseDirectory</span>, <span class="cs-string">$&quot;gcd-</span>{<span class="cs-variable">version</span>}<span class="cs-string">.cwasm&quot;</span>);
+
+<span class="cs-comment">// Do this once: compile the module and save the result.</span>
+<span class="cs-control">using</span> (<span class="cs-keyword">var</span> <span class="cs-variable">compiled</span> = <span class="cs-variable">Module</span>.<span class="cs-function">FromTextFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;serialize.wat&quot;</span>))
+{
+    <span class="cs-variable">File</span>.<span class="cs-function">WriteAllBytes</span>(<span class="cs-variable">path</span>, <span class="cs-variable">compiled</span>.<span class="cs-function">Serialize</span>());
+}
+
+<span class="cs-comment">// Do this every time the application starts: load it, without compiling.</span>
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">module</span> = <span class="cs-variable">Module</span>.<span class="cs-function">DeserializeFile</span>(<span class="cs-variable">engine</span>, <span class="cs-string">&quot;gcd&quot;</span>, <span class="cs-variable">path</span>);
+<span class="cs-control">using</span> <span class="cs-keyword">var</span> <span class="cs-variable">store</span> = <span class="cs-keyword">new</span> <span class="cs-type">Store</span>(<span class="cs-variable">engine</span>);
+
+<span class="cs-keyword">var</span> <span class="cs-variable">instance</span> = <span class="cs-keyword">new</span> <span class="cs-type">Instance</span>(<span class="cs-variable">store</span>, <span class="cs-variable">module</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">gcd</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>&gt;(<span class="cs-string">&quot;gcd&quot;</span>)!;
+<span class="cs-variable">Console</span>.<span class="cs-function">WriteLine</span>(<span class="cs-string">$&quot;gcd(27, 6) = </span>{<span class="cs-function">gcd</span>(<span class="cs-number">27</span>, <span class="cs-number">6</span>)}<span class="cs-string">&quot;</span>);
+</code></pre></section>
+<section id="wasm-source">
+<h2 id="serializewat">serialize.wat</h2>
+<pre><code class="lang-wasm">(module
+  ;; The greatest common divisor of two numbers.
+  (func (export &quot;gcd&quot;) (param $a i32) (param $b i32) (result i32)
+    (local $rest i32)
+    (loop $next
+      (if (local.get $b)
+        (then
+          (local.set $rest
+            (i32.rem_u (local.get $a) (local.get $b)))
+          (local.set $a (local.get $b))
+          (local.set $b (local.get $rest))
+          (br $next))))
+    local.get $a)
+)
+</code></pre></section>
+<section id="output">
+<h2 id="expected-output">Expected output</h2>
+<pre><code class="lang-text">gcd(27, 6) = 3
+</code></pre></section>
+</div>
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native AOT | Wasmtime for .NET</title>
+  
+  <meta name="loc:copy" content="Copy code">
+  <meta name="loc:anchor" content="Link to this section">
+  <meta name="docfx:rel" content="../">
+  <!-- Bytecode Alliance favicon from https://bytecodealliance.org/images/favicon.png (Apache-2.0) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../public/favicon.png">
+  <link rel="preload" href="../public/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../public/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../public/main.css">
+  
+  <noscript><style>main.wrap { display: block } main aside { display: block; position: static; height: auto; border: 0 } header button { display: none !important }</style></noscript>
+  <script>
+    const preference = localStorage.getItem('theme') || 'auto';
+    document.documentElement.dataset.bsTheme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : preference;
+  </script>
+  <script type="module" src="../public/docfx.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <button id="menu" aria-label="Open navigation" aria-controls="drawer" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+      <a class="brand" href="../index.html">Wasmtime <span>for .NET</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html" aria-current="true">Guide</a>
+        <a href="../api/index.html">API reference</a>
+      </nav>
+      <button id="search" aria-label="Search docs" aria-keyshortcuts="/" disabled>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+        <span>Search docs</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <a class="github" href="https://github.com/bytecodealliance/wasmtime-dotnet">GitHub</a>
+      <button id="theme" aria-label="Dark mode" disabled>
+        <svg class="moon" viewbox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+        <svg class="sun" viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap ">
+    <aside>
+      <nav aria-label="Topics" id="topics">
+        <div class="mobile">
+          <a href="../index.html">Guide</a>
+          <a href="../api/index.html">API reference</a>
+        </div>
+        <div id="guide">
+          <h2>Getting started</h2>
+          <a href="../index.html">Overview</a>
+          <a href="concepts.html">How it fits together</a>
+          <a href="native-aot.html" aria-current="page">Native AOT</a>
+          <h2>Examples</h2>
+          <a href="host-functions.html">Host functions</a>
+          <a href="memory.html">Linear memory</a>
+          <a href="globals.html">Globals</a>
+          <a href="tables.html">Tables</a>
+          <a href="externref.html">Passing .NET objects</a>
+          <a href="funcref.html">Function references</a>
+          <a href="storedata.html">Store data</a>
+          <a href="errors.html">Errors and traps</a>
+          <a href="fuel.html">Fuel limits</a>
+          <a href="limits.html">Time and memory limits</a>
+          <a href="compiled-modules.html">Saving compiled modules</a>
+          <a href="wasi.html">WASI</a>
+          <a href="components.html">Components</a>
+        </div>
+        <div class="resources">
+          <a href="https://www.nuget.org/packages/Wasmtime/51.0.2">Wasmtime 51.0.2 on NuGet</a>
+          <a href="https://docs.wasmtime.dev/">Wasmtime book</a>
+          <a href="https://github.com/bytecodealliance/wasmtime-dotnet" class="mobile">GitHub</a>
+        </div>
+      </nav>
+    </aside>
+    <article id="content" tabindex="-1" data-uid="">
+<h1 id="native-aot">Native AOT</h1>
+
+<p>An application that uses Wasmtime can be published with <a href="https://learn.microsoft.com/dotnet/core/deploying/native-aot/">native AOT</a>. Set <code>PublishAot</code> in the project file, then publish as usual.</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;PublishAot&gt;true&lt;/PublishAot&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<pre><code class="lang-text">dotnet publish -c Release
+</code></pre>
+<p>The Wasmtime library is deployed next to the executable, as it is for any other application.</p>
+<h2 id="link-wasmtime-into-the-executable">Link Wasmtime into the executable</h2>
+<p>To get a single executable, also add the <code>BytecodeAlliance.Wasmtime.Static</code> package, in the same version as <code>Wasmtime</code>. It needs no other settings.</p>
+<pre><code class="lang-text">dotnet add package BytecodeAlliance.Wasmtime.Static
+</code></pre>
+<h2 id="register-result-types">Register result types</h2>
+<p>Native AOT cannot generate code at run time. A tuple or a result type that is used as the result of a function has to be registered with <a class="xref" href="../api/Wasmtime.ReturnTypes.html">ReturnTypes</a> before its first use.</p>
+<pre><code class="nohighlight"><span class="cs-variable">ReturnTypes</span>.<span class="cs-function">RegisterTuple</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">long</span>&gt;();
+<span class="cs-variable">ReturnTypes</span>.<span class="cs-function">RegisterFunctionResult</span>&lt;<span class="cs-keyword">int</span>&gt;();
+
+<span class="cs-keyword">var</span> <span class="cs-variable">pair</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;(<span class="cs-keyword">int</span>, <span class="cs-keyword">long</span>)&gt;(<span class="cs-string">&quot;pair&quot;</span>);
+<span class="cs-keyword">var</span> <span class="cs-variable">divide</span> = <span class="cs-variable">instance</span>.<span class="cs-function">GetFunction</span>&lt;<span class="cs-keyword">int</span>, <span class="cs-keyword">int</span>, <span class="cs-type">FunctionResult</span>&lt;<span class="cs-keyword">int</span>&gt;&gt;(<span class="cs-string">&quot;divide&quot;</span>);
+</code></pre>
+<p>Register each type once, for example when the application starts. If a result type contains a tuple, register the tuple first. Your own result types are registered together with their builder.</p>
+<pre><code class="nohighlight"><span class="cs-variable">ReturnTypes</span>.<span class="cs-function">RegisterFunctionResult</span>&lt;<span class="cs-type">MyResult</span>, <span class="cs-keyword">int</span>, <span class="cs-type">MyResultBuilder</span>&gt;();
+<span class="cs-variable">ReturnTypes</span>.<span class="cs-function">RegisterActionResult</span>&lt;<span class="cs-type">MyAction</span>, <span class="cs-type">MyActionBuilder</span>&gt;();
+</code></pre>
+<p>Using a type that is not registered throws a <code>NotSupportedException</code> that names it. Single values, <a class="xref" href="../api/Wasmtime.ActionResult.html">ActionResult</a> and <code>Function.Invoke</code> need no registration, and without native AOT nothing has to be registered.</p>
+
+</article>
+  </main>
+  <dialog id="drawer" aria-label="Navigation">
+    <form method="dialog">Wasmtime for .NET <button aria-label="Close navigation">×</button></form>
+  </dialog>
+  <dialog id="lookup" aria-label="Search documentation">
+    <form method="dialog">
+      <input type="search" aria-label="Search docs" placeholder="Find a guide, type or member" autocomplete="off" autofocus>
+      <button>Esc</button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

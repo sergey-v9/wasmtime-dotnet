@@ -206,6 +206,16 @@ namespace Wasmtime.Tests
         }
 
         [Fact]
+        public void ItThrowsForUnsupportedCallbackTypes()
+        {
+            Action parameter = () => Function.FromCallback(Store, (Guid value) => { });
+            Action result = () => Function.FromCallback(Store, () => Guid.Empty);
+
+            parameter.Should().Throw<WasmtimeException>().WithMessage("*'System.Guid'*or a reference type such as 'object'.");
+            result.Should().Throw<WasmtimeException>().WithMessage("*'System.Guid'*or a reference type such as 'object'.");
+        }
+
+        [Fact]
         public void ItGetsArgumentsFromGenericSpecification()
         {
             var instance = Linker.Instantiate(Store, Fixture.Module);

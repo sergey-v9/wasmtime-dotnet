@@ -1,0 +1,95 @@
+name: Probe
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      with:
+        fetch-depth: 0
+    - uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+      with:
+        dotnet-version: '10.0.x'
+    - name: Pack main and the branch
+      run: |
+        git worktree add -q --detach ../before a27c551d110052f3085b77f9d9d908430af92480
+        git worktree add -q --detach ../after origin/linux-musl
+        pack() { (cd ../$1/src && dotnet pack -c Release -p:Packing=true $2 && dotnet pack ../static -c Release -p:Packing=true $2) > $1.log 2>&1 || { tail -40 $1.log; exit 1; }; }
+        pack before & a=$!
+        pack after -p:WasmtimeDotnetVersion=-musl.1 & b=$!
+        wait $a; wait $b
+        grep -h -i "warn" before.log after.log | sort -u | head
+        mkdir feed && cp ../after/src/bin/Release/*.nupkg ../after/static/bin/Release/*.nupkg feed/
+        for d in before after; do echo "== $d"; ls -l ../$d/src/bin/Release/*.nupkg ../$d/static/bin/Release/*.nupkg | awk '{print $5, $9}'; done
+        for f in feed/*.nupkg; do echo "== $f"; unzip -l $f | grep -E "runtimes/|staticlibs/" | awk '{print $1, $4}'; done
+        mkdir x && cd x && unzip -q ../feed/Wasmtime.51.0.2-musl.1.nupkg && sha256sum runtimes/linux*/native/*
+        cd ../../after/src/obj && sha256sum *linux-c-api/lib/libwasmtime.so *musl-c-api/lib/libwasmtime.so; sha256sum *musl-c-api.tar.xz
+    - uses: actions/upload-artifact@v4
+      with:
+        name: feed
+        path: feed
+        compression-level: 0
+        retention-days: 1
+
+  packages:
+    needs: pack
+    name: ${{ matrix.mode }} ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [jit, aot]
+        arch: [x64, arm64]
+    runs-on: ${{ matrix.arch == 'x64' && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+    - uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+      with:
+        dotnet-version: '10.0.x'
+    - uses: actions/download-artifact@v4
+      with:
+        name: feed
+        path: probe/feed
+    - run: bash probe/check.sh ${{ matrix.mode }} ${{ matrix.arch }}
+
+  repository:
+    name: repository, ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - name: tests, arm64
+          os: ubuntu-24.04-arm
+          run: dotnet test Wasmtime.sln -c release
+        - name: tests, x64 debug
+          run: dotnet test Wasmtime.sln -c debug
+        - name: tests, x64 without dynamic code
+          run: dotnet test Wasmtime.sln -c release -p:DynamicCodeSupport=false
+        - name: tests, x64, before the change
+          ref: a27c551d110052f3085b77f9d9d908430af92480
+          run: dotnet test Wasmtime.sln -c release
+        - name: tests, x64, .NET from Alpine
+          image: alpine:3.25
+          packages: dotnet10-sdk
+          run: dotnet msbuild src/Wasmtime.csproj -getProperty:NETCoreSdkRuntimeIdentifier -getProperty:NETCoreSdkPortableRuntimeIdentifier -getProperty:NETCoreSdkVersion && dotnet test Wasmtime.sln -c release
+        - name: examples, x64
+          run: sh probe/examples.sh
+        - name: static hello, x64
+          image: mcr.microsoft.com/dotnet/sdk:10.0-alpine-aot
+          run: sh probe/hello.sh
+        - name: static hello, arm64
+          os: ubuntu-24.04-arm
+          image: mcr.microsoft.com/dotnet/sdk:10.0-alpine-aot
+          run: sh probe/hello.sh
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      with:
+        ref: ${{ matrix.ref }}
+    - env:
+        RUN: ${{ matrix.run }}
+      run: docker run --rm -v "$PWD:/repo" -w /repo ${{ matrix.image || 'mcr.microsoft.com/dotnet/sdk:10.0-alpine' }} sh -c "apk add -q xz ${{ matrix.packages }} && $RUN; code=\$?; ls -l src/obj | grep -v total; exit \$code"

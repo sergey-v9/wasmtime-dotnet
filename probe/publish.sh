@@ -17,6 +17,7 @@ if [ "$mode" = jit ]; then
   publish new-portable "$new" &
   publish new-rid "$new" -r "$rid" --no-self-contained &
   publish new-selfcontained "$new" -r "$rid" --self-contained &
+  publish new-net8 "$new" -p:ProbeFramework=net8.0 &
 else
   publish aot-shared "$new" -r "$rid" -p:PublishAot=true &
   publish aot-static "$new" -r "$rid" -p:PublishAot=true -p:UseStatic=true &

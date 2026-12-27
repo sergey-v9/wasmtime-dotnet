@@ -18,10 +18,10 @@ const string Wat = """
 )
 """;
 
+var step = args[0];
 using var engine = new Engine();
 using var module = Module.FromText(engine, "probe", Wat);
 var watch = Stopwatch.StartNew();
-var step = args[0];
 
 switch (step)
 {
@@ -45,14 +45,7 @@ switch (step)
         break;
     case "parallel":
         // Pool threads trap at the same time while the garbage collector keeps stopping them.
-        using (var stop = new CancellationTokenSource())
-        {
-            var collector = Task.Run(() => { while (!stop.IsCancellationRequested) { GC.Collect(); Thread.Sleep(1); } });
-            ThreadPool.SetMinThreads(32, 32);
-            Parallel.For(0, 1000, new ParallelOptions { MaxDegreeOfParallelism = 32 }, _ => { Traps(); DotnetSignals(); });
-            stop.Cancel();
-            collector.Wait();
-        }
+        InParallel(() => Traps());
         break;
     case "nested":
         Task.Run(Nested).Wait();
@@ -108,6 +101,16 @@ void DotnetSignals()
     try { _ = 1 / Volatile.Read(ref Holder.Zero); throw new Exception("no DivideByZeroException"); } catch (DivideByZeroException) { }
 }
 
+void InParallel(Action action)
+{
+    using var stop = new CancellationTokenSource();
+    var collector = Task.Run(() => { while (!stop.IsCancellationRequested) { GC.Collect(); Thread.Sleep(1); } });
+    ThreadPool.SetMinThreads(32, 32);
+    Parallel.For(0, 1000, new ParallelOptions { MaxDegreeOfParallelism = 32 }, _ => action());
+    stop.Cancel();
+    collector.Wait();
+}
+
 void OnThread(Action action)
 {
     Exception? error = null;
@@ -120,7 +123,7 @@ void OnThread(Action action)
 string Library()
 {
     var path = File.ReadLines("/proc/self/maps").Where(l => l.Contains("wasmtime")).Select(l => l[l.IndexOf('/')..]).FirstOrDefault(p => p.EndsWith(".so"));
-    return path is null ? "no shared library loaded" : $"{path} sha256 {Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)))[..16]}";
+    return path is null ? "no shared library loaded" : $"{path} sha256 {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)))[..16].ToLowerInvariant()}";
 }
 
 static class Holder { public static string? Text; public static int Zero; }

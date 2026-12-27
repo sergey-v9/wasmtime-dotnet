@@ -20,6 +20,10 @@ if [ "$mode" = jit ]; then
   works "Alpine, new, framework-dependent" in_image $images/runtime:10.0-alpine sh /probe/steps.sh dotnet /probe/out/new-portable/app.dll
   works "Alpine, new, $rid" in_image $images/runtime:10.0-alpine sh /probe/steps.sh /probe/out/new-rid/app
   works "Alpine, new, $rid self-contained" in_image $images/runtime-deps:10.0-alpine sh /probe/steps.sh /probe/out/new-selfcontained/app
+  works "Alpine 3.18, .NET 8, new, framework-dependent" in_image $images/runtime:8.0-alpine3.18 sh /probe/steps.sh dotnet /probe/out/new-net8/app.dll
+  system='apk add -q --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing libwasmtime && apk info -v libwasmtime && ls -l /usr/lib/libwasmtime.so*'
+  works "Alpine with libwasmtime from apk, new" in_image $images/runtime:10.0-alpine sh -c "$system && sh /probe/steps.sh dotnet /probe/out/new-portable/app.dll"
+  echo "== Alpine with libwasmtime from apk, published 51.0.2 (for comparison)"; in_image $images/runtime:10.0-alpine sh -c "$system > /dev/null; dotnet /probe/out/old-portable/app.dll library" 2>&1 | head -8
   works "glibc host, the same framework-dependent output" sh steps.sh dotnet out/new-portable/app.dll
   cp -r app /tmp/glibc && dotnet publish /tmp/glibc -c Release -o out/new-glibc -r "linux-$arch" --no-self-contained -p:WasmtimePackage=$new -p:RestoreAdditionalProjectSources="$PWD/feed" > glibc.log 2>&1 || cat glibc.log
   works "glibc host, new, linux-$arch" sh steps.sh out/new-glibc/app

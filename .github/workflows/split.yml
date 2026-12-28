@@ -1,0 +1,54 @@
+name: Split packages
+on:
+  push:
+    branches: [split-packages-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+    - uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+      with:
+        dotnet-version: '10.0.x'
+    - run: |
+        cd src
+        dotnet pack -c Release -p:Packing=true
+        dotnet pack ../static -c Release -p:Packing=true
+        cd ..
+        python3 -I probe/pack.py src/bin/Release/Wasmtime.51.0.2.nupkg static/bin/Release/BytecodeAlliance.Wasmtime.Static.51.0.2.nupkg feed 51.0.2-split.1
+    - uses: actions/upload-artifact@v4
+      with:
+        name: feed
+        path: feed
+        compression-level: 0
+        retention-days: 1
+
+  apps:
+    needs: pack
+    name: ${{ matrix.libc }} ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        libc: [glibc, musl]
+        arch: [x64, arm64]
+    runs-on: ${{ matrix.arch == 'x64' && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+    - uses: actions/setup-dotnet@9a946fdbd5fb07b82b2f5a4466058b876ab72bb2 # v5.3.0
+      if: matrix.libc == 'glibc'
+      with:
+        dotnet-version: '10.0.x'
+    - uses: actions/download-artifact@v4
+      with:
+        name: feed
+        path: probe/feed
+    - if: matrix.libc == 'glibc'
+      run: sh probe/check.sh linux-${{ matrix.arch }}
+    - if: matrix.libc == 'musl'
+      run: docker run --rm -v "$PWD/probe:/probe" mcr.microsoft.com/dotnet/sdk:10.0-alpine-aot sh /probe/check.sh linux-musl-${{ matrix.arch }}

@@ -575,6 +575,8 @@ namespace Wasmtime
         internal static (IReadOnlyList<ValueKind> parameterKinds, IReadOnlyList<ValueKind> resultKinds)
             GetFunctionType(ReadOnlySpan<Type> parameterTypes, Type? returnType, bool allowCaller, bool allowTuple)
         {
+            const string SupportedTypes = "Use 'int', 'long', 'float', 'double', 'V128' or a reference type such as 'object'.";
+
             var hasCaller = parameterTypes.Length > 0 && parameterTypes[0] == typeof(Caller);
 
             if (hasCaller)
@@ -593,7 +595,7 @@ namespace Wasmtime
 
                 if (!Value.TryGetKind(parameterTypes[i], out var kind))
                 {
-                    throw new WasmtimeException($"Unable to create a callback with parameter of type '{parameterTypes[i]}'.");
+                    throw new WasmtimeException($"Unable to create a callback with parameter of type '{parameterTypes[i]}'. {SupportedTypes}");
                 }
 
                 parameterKinds[i] = kind;
@@ -603,7 +605,7 @@ namespace Wasmtime
             {
                 if (!Value.TryGetKind(t, out var kind))
                 {
-                    throw new WasmtimeException($"Unable to create a callback with a return type of type '{t}'.");
+                    throw new WasmtimeException($"Unable to create a callback with a return type of type '{t}'. {SupportedTypes}");
                 }
                 return kind;
             }).ToArray();

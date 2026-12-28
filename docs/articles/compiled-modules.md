@@ -8,9 +8,9 @@ Loading a compiled module is much faster than compiling it. You can compile a mo
 
 ## Know when to compile again
 
-A file only loads with the same major version of Wasmtime, on the same operating system and type of processor, and in an engine with the same settings. In any other case you get a `WasmtimeException`. Keep the original module, so that you can compile it again.
+A file only loads with exactly the same version of Wasmtime, on the same operating system and type of processor, and in an engine with the same settings. In any other case you get a `WasmtimeException`. Keep the original module, so that you can compile it again.
 
-Wasmtime doesn't notice a patch release. Code compiled by 51.0.1 still loads in 51.0.2, even if the update fixes a bug in the compiler. The example puts the version of the package in the file name, so an update never loads an old file.
+After an update, compile your modules again, even if it's only a patch release. The example puts the version of the package in the file name, so it never tries to load an old file.
 
 ## Only load files you made yourself
 
@@ -20,7 +20,7 @@ A compiled module is machine code, and Wasmtime doesn't check that code when it 
 
 ## Use the cache instead
 
-Wasmtime can also do this on its own. With <xref:Wasmtime.Config.WithCacheConfig(System.String)>, it saves every module that it compiles, and loads it from the cache the next time you create a module from the same bytes. The cache does notice patch releases.
+Wasmtime can also do this on its own. With <xref:Wasmtime.Config.WithCacheConfig(System.String)>, it saves every module that it compiles, and loads it from the cache the next time you create a module from the same bytes. After an update, it compiles the module again.
 
 The cache starts empty again after each new build of your application, because it depends on the file time of the executable. If you start the application with `dotnet app.dll`, that executable is `dotnet` itself, so the cache stays.
 

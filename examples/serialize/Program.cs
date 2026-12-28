@@ -4,8 +4,8 @@ using Wasmtime;
 
 using var engine = new Engine();
 
-// After a patch update, Wasmtime would still load the old file. With the
-// version in the name, the update needs a new one.
+// After an update, Wasmtime doesn't load the old file any more. With the
+// version in the name, the application looks for a new one.
 var version = typeof(Module).Assembly.GetName().Version;
 var path = Path.Combine(AppContext.BaseDirectory, $"gcd-{version}.cwasm");
 
